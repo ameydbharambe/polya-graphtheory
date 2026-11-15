@@ -1,0 +1,23 @@
+name = "my-content"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MyContent"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[require]]
+name = "polya-publisher"
+git = "https://github.com/klavins/polya-publisher"
+rev = "v0.8.0"
+
+[[lean_lib]]
+name = "MyContent"

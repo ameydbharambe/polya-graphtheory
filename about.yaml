@@ -1,0 +1,8 @@
+# What the library says about this repository, above its subjects (polya publish requires the
+# title and the description); `license` names the license its subjects carry unless their
+# @subject block says otherwise — each subject's directory holds the text in a LICENSE file.
+# An optional `subjects:` list of slugs is the order the library lists the subjects in; any
+# not named follow, by title.
+title: polya-graphtheory
+description: "An introduction to Graph Theory based on the curriculum from Chapter 10 of the book 'Discrete Mathematics and Its Applications' by Kenneth H. Rosen."
+license: CC-BY-4.0
