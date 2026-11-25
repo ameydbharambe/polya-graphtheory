@@ -1,0 +1,57 @@
+# Graph Theory: concept sizes
+
+The size of each concept's introduction, for the whole subject at once, in the order a student
+meets the concepts [R: polya-subject `reference/concepts.md`, "The sizing table"]. The author's
+commit of this file is its approval. The blind concept writer writes each introduction to its
+size, after the section's reviews (`reference/section.md` step 11a).
+
+- **Short**: a fact, or a small variation on notions the student has.
+- **Standard**: a new definition or construction built from known ones.
+- **Major**: a notion the subject is organized around, which a textbook would open a chapter
+  with.
+
+Slugs of §1 are as built; the others follow `plans/GRAPHTHEORY_PLAN.md` and are fixed at each
+section's build. §1's descriptions predate this table and are rewritten to it when §1 is next
+opened (decision 19).
+
+| § | concept | kind | size | why |
+|---|---|---|---|---|
+| 1 | `adjacency` | definition | Standard | a graph described by its adjacency relation, a relation as a two-input proposition; names neighbors |
+| 1 | `graph` | definition | Major | the subject's central notion: a simple graph, symmetric and loopless, defined by the student |
+| 1 | `finite_graph` | definition | Short | small graphs on `Fin n`, a variation on `graph` with numbered vertices |
+| 1 | `complete_empty` | definition | Short | the two extreme graphs on any vertex type, each a direct instance of `graph` |
+| 1 | `subgraph` | definition | Standard | a new relation between graphs, the one later sections compare graphs by |
+| 1 | `complement` | definition | Standard | a new construction, edges and non-edges exchanged |
+| 2 | `simple_graph` | definition | Standard | Mathlib's `SimpleGraph` and its correspondence with the student's `Graph` |
+| 3 | `finite_sets` | definition | Short | `Finset`, `filter` and `#` on numbers, the tools to count neighbors |
+| 3 | `neighborhoods` | theorem | Standard | a vertex's neighbors as a finite set, and Mathlib's version |
+| 3 | `degree` | theorem | Major | a chapter-opening notion; states the handshaking theorem and its double count, proved in §14 |
+| 4 | `walks` | theorem | Major | walks, reachability, and Rosen's names for trails, paths, circuits and cycles beside Mathlib's |
+| 4 | `connected_graphs` | theorem | Standard | connectedness, built from reachability |
+| 4 | `components` | theorem | Standard | components, the classes of reachability |
+| 5 | `bipartite_graphs` | definition | Standard | a bipartition, built from adjacency; read along walks of two steps |
+| 5 | `two_colorings` | theorem | Standard | proper colorings, Mathlib's version, and their equivalence with bipartitions |
+| 5 | `odd_cycles` | theorem | Short | a fact: the five-cycle is not bipartite |
+| 6 | `isomorphism` | definition | Major | when two graphs are the same up to relabeling; a chapter-opening notion |
+| 6 | `invariants` | theorem | Standard | properties isomorphisms carry, and why agreeing invariants are not enough |
+| 7 | `distance` | theorem | Standard | distance as the least walk length, with its convention for unreachable pairs |
+| 7 | `shortest_walks` | theorem | Standard | the method of an upper bound by a route and a lower bound against every shorter walk |
+| 8 | `hamilton` | theorem | Standard | Hamilton paths and cycles, built from §4's paths and cycles |
+| 8 | `euler_trails` | theorem | Standard | Euler trails and circuits, and the parity of degrees they force |
+| 9 | `images` | theorem | Standard | the image of a finite set under a map, and injectivity |
+| 9 | `disjoint_unions` | theorem | Short | a fact: disjoint sets add their sizes |
+| 9 | `pairs_and_swapping` | theorem | Standard | ordered pairs and the swap, new to the student |
+| 9 | `splitting_by_order` | theorem | Short | a fact: distinct pairs split by which end is smaller |
+| 10 | `colors_that_cannot_suffice` | theorem | Short | a fact: the complete graph needs a color per vertex, by injectivity |
+| 11 | `cycles` | theorem | Short | a fact about the cycle family of §5: two neighbors at every vertex |
+| 11 | `complete_bipartite` | definition | Short | a variation on §5's bipartite graphs |
+| 11 | `complements_and_regular` | theorem | Standard | the degrees of a graph and its complement, and regular graphs |
+| 12 | `degree_invariant` | theorem | Short | a fact: degree is an isomorphism invariant, proved for the student's `Iso` |
+| 13 | `calc` | theorem | Short | a chain of equalities, a device on counts already proved |
+| 13 | `indicators` | theorem | Short | a count written as a sum of ones |
+| 13 | `double_sums` | theorem | Standard | sums over pairs as sums of sums, new to the student |
+| 14 | `edges_as_pairs` | definition | Standard | an edge represented by an ordered pair with its smaller end first |
+| 14 | `handshaking` | theorem | Major | the handshaking theorem, proved by double counting; the subject's culminating proof |
+| 14 | `consequences` | theorem | Short | facts from the handshaking theorem: evenness and regular graphs; the `@goal` |
+
+37 concepts: 5 Major, 19 Standard, 13 Short; 12 asking mainly for definitions, 25 for theorems.
