@@ -1,0 +1,4 @@
+define_graph: Adj, loopless  # the fields of the structure this problem's stub asks the student to define
+define_succ_graph: loopless  # a field of Graph, which this problem's `where` fills in
+path4_adj_zero_iff: Adj  # the field of Graph that the prose's `d.Adj u v` names
+define_complete_graph: loopless  # a field of Graph, named in the prose about the given emptyGraph

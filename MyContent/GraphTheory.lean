@@ -1,3 +1,4 @@
+import MyContent.GraphTheory.Graphs
 /-! @subject graphtheory
 @title Graph Theory
 
