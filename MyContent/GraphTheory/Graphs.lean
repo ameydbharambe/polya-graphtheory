@@ -73,26 +73,63 @@ relation must behave as such lines do before it can be a graph's adjacency.
 -/
 
 /-!
+@problem define_is_adjacency
+@title Symmetric and Loopless Relations
+@concept graph
+@difficulty easy
+@preamble
+An edge has no direction, and its two ends differ. So the adjacency `R` of a graph must be
+*symmetric*: whenever `R u v` holds, so does `R v u`. And it must be *loopless*: `R v v` holds
+for no vertex `v`. A relation can fail either: `<` is not symmetric, and `=` relates every number
+to itself. A relation with both properties we call an *adjacency relation*. In `{V : Type}` the
+braces make `V`, the type of vertices, an implicit argument: Lean fills it in from `R`.
+
+An edge from a vertex to itself is a *loop*, and two or more edges joining the same two vertices
+are *multiple edges*. A graph in our sense, called a *simple graph*, has neither:
+```tikz Two drawings that are not simple graphs: a dot with a loop, and two dots with two edges.
+\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
+\node[v] (a) at (0, 0) {}; \draw (a) to[out=50, in=130, looseness=30] (a);
+\node[v] (b) at (1.6, 0) {}; \node[v] (c) at (3.2, 0) {};
+\draw (b) to[bend left=35] (c); \draw (b) to[bend right=35] (c); \end{tikzpicture}
+```
+Looplessness excludes the first. Multiple edges need no condition: a relation says only whether
+two vertices are joined, never how many times.
+@description
+Define `IsAdjacency R`, the proposition that the relation `R` is symmetric and loopless.
+-/
+
+def IsAdjacency {V : Type} (R : V → V → Prop) : Prop :=
+  (∀ u v, R u v → R v u) ∧ ∀ v, ¬ R v v
+
+/-- @spec -/
+example {V : Type} (R : V → V → Prop) :
+    IsAdjacency R ↔ (∀ u v, R u v → R v u) ∧ ∀ v, ¬ R v v := by
+  unfold IsAdjacency
+  grind
+
+/-! @end -/
+
+/-!
 @problem define_graph
 @title The Structure of a Graph
 @concept graph
 @difficulty medium
 @preamble
-An edge has no direction, and its two ends differ. So a *graph* on a type of vertices `V` is a
-relation on `V` that is *symmetric*, if `u` is adjacent to `v` then `v` is adjacent to `u`, and
-*loopless*, no vertex is adjacent to itself.
-
-In Lean a graph bundles its relation with a proof of each property in a `structure`: *fields*,
-each with a name and a type, where a later field may mention an earlier one. An interval `I`
-has fields `I.lo`, `I.hi` and `I.le`:
+A *graph* on a type of vertices `V` is an adjacency relation on `V`. In Lean a graph bundles the
+relation with a proof of each of its two properties in a `structure`: *fields*, each with a name
+and a type, where a later field may mention an earlier one. An interval `I` has fields `I.lo`,
+`I.hi` and `I.le`:
 ```lean
 structure Interval where
   lo : ℕ
   hi : ℕ
   le : lo ≤ hi
 ```
-`Graph` takes the type of vertices as a parameter, `(V : Type)`. Braces, as in `∀ {u v : V}, …`,
-mark implicit arguments, which Lean fills in.
+One field `IsAdjacency Adj` would do; two fields give each property its own name, so that a
+graph `G` has `G.symm` and `G.loopless`.
+
+`Graph` takes the type of vertices as a parameter, `(V : Type)`. The braces in `∀ {u v : V}, …`
+mark implicit arguments in the same way.
 @description
 Define the structure `Graph V`, with fields `Adj : V → V → Prop`; `symm`, that `Adj u v`
 implies `Adj v u`, with `u` and `v` implicit; and `loopless`, that `Adj v v` fails for every
@@ -176,17 +213,6 @@ example (m n : ℕ) : succGraph.Adj m n ↔ SuccAdj m n := by
 @concept graph
 @difficulty easy
 @preamble
-An edge from a vertex to itself is a *loop*, and two or more edges joining the same two vertices
-are *multiple edges*. A graph in our sense, called a *simple graph*, has neither:
-```tikz Two drawings that are not simple graphs: a dot with a loop, and two dots with two edges.
-\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
-\node[v] (a) at (0, 0) {}; \draw (a) to[out=50, in=130, looseness=30] (a);
-\node[v] (b) at (1.6, 0) {}; \node[v] (c) at (3.2, 0) {};
-\draw (b) to[bend left=35] (c); \draw (b) to[bend right=35] (c); \end{tikzpicture}
-```
-The definition of a graph excludes loops, and multiple edges need no condition: adjacency is a
-proposition, so two vertices are joined or not, never joined twice.
-
 Many arguments about a graph need to know that the two ends of an edge are different vertices.
 We prove it once, as a theorem, and cite it wherever it is needed. Its name is `Graph.ne_of_adj`,
 so for a graph `G` and `h : G.Adj u v` it is written `G.ne_of_adj h`, by the same dot notation as

@@ -52,10 +52,11 @@ only this repository needs. Read both before writing.
   size (the author, 2026-11-25: the student has never met graph theory, and a graph is a
   picture); polya-author's other figure rules hold. Each idea is drawn once in a section, so a
   particular graph that already shows a notion (the successor row shows adjacency, `path4` a
-  finite graph) is its figure, and no general one is added beside it. A term a concept defines
-  in a later problem is drawn there: the simple graph's loops and multiple edges are drawn in
-  `ne_of_adj`, where they are defined, since `define_graph`, which defines the graph and teaches
-  `structure`, has no room left in its 27 lines (§1 rubric round 3).
+  finite graph) is its figure, and no general one is added beside it. A defining problem
+  with no room for its figure in 27 lines is split, the mathematics and its figure first and the
+  new Lean after: `define_is_adjacency` (symmetry, looplessness, loops and multiple edges) comes
+  before `define_graph` (`structure`), which is also rule 14's one new thing at a time (the
+  author, 2026-11-26).
 - Every problem has a preamble (the author, 2026-11-24). A preamble for a short theorem says why the
   fact is worth stating and how it is cited, never the field or case that proves it: "that is its
   field `loopless`" in `ne_of_adj` was rule 15 (§1 round 9).
