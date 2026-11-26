@@ -255,13 +255,13 @@ The first part (§1–§7):
 
 | item | shown | practised | required |
 |---|---|---|---|
-| `structure`, `where` instances, implicit field binders | §1 P2 (`where`: §1 P3) | §1 P3 | §1 P5; §6 P1 |
+| `structure`, `where` instances; type parameters and implicit arguments | §1 P1a (`{V : Type}`, braces); §1 P2 (`structure`, field binders; `where`: §1 P3) | §1 P3 | §1 P5; §6 P1 |
 | `simp only [d] at h ⊢`, `⊢`; a negation as a function to `False` | §1 P3 | §1 P3 | §1 P5 |
 | `simp only [d]` unfolding a graph built with `where` | §1 P6 | §1 P6 | §5 P3 (unfolding `cycle`) |
 | `intro` and `.1`/`.2` through a definition | §1 P10, P11 | §1 P11 | §3 P4 |
 | two-input proposition-valued functions `ℕ → ℕ → Prop` (a relation) | §1 P1 preamble, on `≤` | §1 P1 | §1 P1 |
 | relation properties, symmetric and irreflexive; a simple graph | §1 P1a's preamble, with loops, multiple edges and *simple* | §1 P1a (`IsAdjacency`); §1 P2 (the structure's fields) | §1 P3 |
-| `Fin n`, its fields `val` and `isLt`, numerals in `Fin n`, `omega` over `.val` | §1 P5 (the `structure Fin` block) | §1 P6 | §5 P2 |
+| `Fin n`, its fields `val` and `isLt`, numerals in `Fin n`, the display `↑i` of `i.val`, `omega` over `.val` | §1 P5 (the `structure Fin` block) | §1 P6 | §5 P2 |
 | `cases` on a structure, `subst`, `congrArg` | §2 P3 | §2 P3 | — |
 | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, the `Std.Symm`/`Std.Irrefl` fields | §2 P1 | §2 P2 | §3 P4 (`≤`) |
 | `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2–P3 | §3 P6 | §11 P5; §14 P3 |

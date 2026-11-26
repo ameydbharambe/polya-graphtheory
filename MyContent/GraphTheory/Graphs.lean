@@ -116,9 +116,9 @@ example {V : Type} (R : V → V → Prop) :
 @difficulty medium
 @preamble
 A *graph* on a type of vertices `V` is an adjacency relation on `V`. In Lean a graph bundles the
-relation with a proof of each of its two properties in a `structure`: *fields*, each with a name
-and a type, where a later field may mention an earlier one. An interval `I` has fields `I.lo`,
-`I.hi` and `I.le`:
+relation with a proof of each of its two properties. The bundle is a `structure`, a list of
+*fields*, each with a name and a type; a later field may mention an earlier one. An interval
+`I` has fields `I.lo`, `I.hi` and `I.le`:
 ```lean
 structure Interval where
   lo : ℕ
@@ -128,8 +128,8 @@ structure Interval where
 One field `IsAdjacency Adj` would do; two fields give each property its own name, so that a
 graph `G` has `G.symm` and `G.loopless`.
 
-`Graph` takes the type of vertices as a parameter, `(V : Type)`. The braces in `∀ {u v : V}, …`
-mark implicit arguments in the same way.
+`Graph` takes the type of vertices as a parameter, `(V : Type)`. As in `{V : Type}`, the braces
+in `∀ {u v : V}, …` mark implicit arguments.
 @description
 Define the structure `Graph V`, with fields `Adj : V → V → Prop`; `symm`, that `Adj u v`
 implies `Adj v u`, with `u` and `v` implicit; and `loopless`, that `Adj v v` fails for every
@@ -247,7 +247,8 @@ structure Fin (n : ℕ) where
   val : ℕ
   isLt : val < n
 ```
-A numeral below `n`, such as `2 : Fin 4`, is the element with that value.
+A numeral below `n`, such as `2 : Fin 4`, is the element with that value. In a goal, Lean
+writes `i.val` as `↑i`.
 
 The path on four vertices joins 0 to 1, 1 to 2, and 2 to 3: two vertices are adjacent when their
 values differ by one.
@@ -292,7 +293,8 @@ The neighbors of a vertex are the vertices adjacent to it. In `path4` the two en
 and 3, have one neighbor each, and the vertices 1 and 2 have two.
 
 A graph built with `where` is a definition like any other, so `simp only [d]` unfolds it too:
-`d.Adj u v` becomes the relation its field `Adj` gives.
+`d.Adj u v` becomes the relation its field `Adj` gives, with any definition inside it still
+folded.
 
 Two elements of `Fin n` are equal exactly when their values are equal, and `omega` uses this: it
 proves `i = j` from `i.val = j.val`, and the converse.
@@ -472,9 +474,9 @@ example {V : Type} (G : Graph V) (u v : V) : G.compl.Adj u v ↔ (u ≠ v ∧ ¬
 Complementing a graph loses nothing: complementing it again gives back the adjacency relation we
 began with, so a graph is known from its complement.
 
-Lean sees through a definition: a hypothesis `h : G.compl.Adj u v` is a conjunction, so `h.1`,
-`h.2` and `rintro` patterns apply to it as they stand, and a goal `G.compl.Adj u v` is proved as
-a conjunction is.
+Lean sees through a definition. A hypothesis `h : G.compl.Adj u v` is a conjunction, so `h.1`,
+`h.2` and `rintro` patterns apply to it as they stand. A goal `G.compl.Adj u v` is proved as a
+conjunction is.
 @description
 Show that the complement of the complement of `G` has the same adjacency relation as `G`.
 -/
