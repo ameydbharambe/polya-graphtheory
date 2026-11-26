@@ -42,3 +42,26 @@ only this repository needs. Read both before writing.
   2026-11-17, reverted).
 - A theorem's name writes a predicate `IsX` as `isX`, as Mathlib does: `Graph.IsSubgraph` gives
   `Graph.compl_isSubgraph_compl` (plan decision 16).
+- A concept's introduction is one or two sentences of motivation: why the subject wants the
+  notion, with no definition, figure or Lean. The definition in words, its figure and the new
+  Lean it needs are in the preamble of the concept's first problem, which the student reads
+  beside the task (the author, 2026-11-26: a separate page introducing a definition that the
+  next problem states again is redundant). This overrides polya-author's concept sizes and
+  polya-subject's concept writer for this repository; the parser still requires the sentence.
+- Every new definition has a figure, in the preamble of the problem that introduces it, of any
+  size (the author, 2026-11-25: the student has never met graph theory, and a graph is a
+  picture); polya-author's other figure rules hold. Each idea is drawn once in a section, so a
+  particular graph that already shows a notion (the successor row shows adjacency, `path4` a
+  finite graph) is its figure, and no general one is added beside it. A term a concept defines
+  in a later problem is drawn there: the simple graph's loops and multiple edges are drawn in
+  `ne_of_adj`, where they are defined, since `define_graph`, which defines the graph and teaches
+  `structure`, has no room left in its 27 lines (§1 rubric round 3).
+- Every problem has a preamble (the author, 2026-11-24). A preamble for a short theorem says why the
+  fact is worth stating and how it is cited, never the field or case that proves it: "that is its
+  field `loopless`" in `ne_of_adj` was rule 15 (§1 round 9).
+- A figure goes after the sentence that names what it draws, never between a pronoun and the noun
+  it refers to: inserted after `emptyGraph`'s sentence, the complete graph's figure made "In its
+  fields" read as `completeGraph`'s (§1 round 9).
+- A concept brief (`brief.py`) lists no earlier subject here, since the student's first course is
+  outside this library: add `plans/STUDENT_BACKGROUND.md`'s Assumed list to every brief before a
+  writer reads it, or the writer teaches `Prop`, `def` and `fun` from scratch (§1, 2026-11-24).

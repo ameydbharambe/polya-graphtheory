@@ -260,7 +260,7 @@ The first part (§1–§7):
 | `simp only [d]` unfolding a graph built with `where` | §1 P6 | §1 P6 | §5 P3 (unfolding `cycle`) |
 | `intro` and `.1`/`.2` through a definition | §1 P10, P11 | §1 P11 | §3 P4 |
 | two-input proposition-valued functions `ℕ → ℕ → Prop` (a relation) | §1 P1 preamble, on `≤` | §1 P1 | §1 P1 |
-| relation properties, symmetric and irreflexive; a simple graph | §1, the `graph` concept's description, between P1 and P2 | §1 P2 (the structure's fields, named in its prose) | §1 P3 |
+| relation properties, symmetric and irreflexive; a simple graph | §1 P2's preamble (loops, multiple edges and *simple*: P4's) | §1 P2 (the structure's fields, named in its prose) | §1 P3 |
 | `Fin n`, its fields `val` and `isLt`, numerals in `Fin n`, `omega` over `.val` | §1 P5 (the `structure Fin` block) | §1 P6 | §5 P2 |
 | `cases` on a structure, `subst`, `congrArg` | §2 P3 | §2 P3 | — |
 | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, the `Std.Symm`/`Std.Irrefl` fields | §2 P1 | §2 P2 | §3 P4 (`≤`) |
@@ -365,12 +365,12 @@ graph is, builds one, and proves facts from its two axioms.
     through ℕ subtraction, which truncates; a correct definition through subtraction is accepted.
     Subtraction is not a prerequisite: the Assumed list is unchanged. Symmetry and irreflexivity
     are not in this problem.
-- **graph** — the ungraded passage between P1 and P2 is this concept's description, declared
-  after P1 and before P2: symmetry and irreflexivity of a relation, and a simple graph as a set of
-  vertices with a symmetric, irreflexive adjacency relation. Within rule 5's 400 characters, with
-  no worked example and no Lean.
+- **graph** — the concept's introduction is a sentence of motivation (the author, 2026-11-26:
+  each definition is introduced in its problem, `STYLE.md`). P2's preamble gives symmetry and
+  looplessness and a graph as a type of vertices with a symmetric, loopless adjacency relation;
+  P4's gives loops, multiple edges and *simple graph*, with their figure.
   - P2 [def, medium] `structure Graph (V : Type)`: the new Lean, `structure`, on the mathematics
-    the concept's description has already given. Spec accepts `symm` with explicit or implicit
+    its own preamble gives first. Spec accepts `symm` with explicit or implicit
     binders (compiled: both binder styles pass).
   - P3 [def, easy] `succGraph : Graph ℕ`.
   - P4 [ex, easy] `Graph.ne_of_adj`: adjacent vertices are distinct.
@@ -381,7 +381,7 @@ graph is, builds one, and proves facts from its two axioms.
 - **complete and empty graphs**: P7 [def, easy] `completeGraph V`, with `emptyGraph V` given and shown as
   the worked parallel (decision 15).
 - **subgraphs**: P8 [def, easy] `G.IsSubgraph H`. That every graph is a subgraph of the complete graph is
-  said in the concept's description (decision 15).
+  said in P8's preamble (decision 15).
 - **complement**: P9 [def, medium] `G.compl`; P10 [ex, medium] the complement of the complement
   has `G`'s adjacency (by `by_contra`; `by_cases` moves to §5 P3); P11 [ex, medium] complementing
   reverses the subgraph relation (decision 15). Compiled.
@@ -398,8 +398,9 @@ v`; `define_succ_graph`: `succGraph`; `ne_of_adj`: `Graph.ne_of_adj`); `finite_g
 `subgraph` (`define_is_subgraph`: `Graph.IsSubgraph`, `u` and `v` implicit); `complement`, the `@goal` until §2
 (`define_compl`: `Graph.compl`; `compl_compl_adj`: `Graph.compl_compl_adj`; `compl_is_subgraph_compl`:
 `Graph.compl_isSubgraph_compl`). There is no `Graph.le_complete`. Departures: P1 defines `SuccAdj`, not
-`succAdj` (decision 14). The ungraded passage between P1 and P2 is the `graph` concept's
-description. `define_empty` and `le_complete` were cut and `compl_le_compl` added (decision 15); decision 16 renamed it.
+`succAdj` (decision 14). Since 2026-11-26 every concept's introduction is one or two sentences of
+motivation, and each definition, its figure and its new Lean are in its first problem's preamble
+(the `graph` concept's figure in P4's, where loops and multiple edges are defined). `define_empty` and `le_complete` were cut and `compl_le_compl` added (decision 15); decision 16 renamed it.
 `Fin.ext_iff` is not used in §1: `omega` compares `Fin n` elements by value, so §7 introduces the
 lemma if a rewrite is needed there. `MyContent.GraphLemmas` holds `GraphTheory.reachable_closed`
 and is in every section's imports from §1; it sets `linter.style.header false`, since Mathlib's
