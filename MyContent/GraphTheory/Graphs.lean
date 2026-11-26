@@ -19,6 +19,19 @@ namespace GraphTheory
 Many questions ask which things are connected to which: which people know one another, which towns
 a direct road joins. Nothing else about the things enters such a question, and a graph is made to
 answer it.
+
+A *graph* has *vertices*, the things, and for any two vertices `v` and `w` it says whether an
+*edge* joins them. When one does, `v` is *adjacent* to `w`, and the two are *neighbors*. An edge
+has no direction, so `w` is then adjacent to `v` as well. Adjacency is thus a relation on the
+vertices, true of some pairs and false of others.
+
+Take the natural numbers as vertices, and join two numbers when they differ by one. Then 3 is
+adjacent to 2 and to 4, and not to 5:
+```tikz A row of circles numbered 0 to 5, each joined to the next, and dots where the row goes on.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\foreach \i in {0, ..., 5} \node[v] (v\i) at (1.1*\i, 0) {\i};
+\draw (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- ++(.9, 0) node[right] {…}; \end{tikzpicture}
+```
 -/
 
 /-!
@@ -27,23 +40,11 @@ answer it.
 @concept adjacency
 @difficulty easy
 @preamble
-A *graph* has *vertices*, and for any two vertices `v` and `w` it says whether an *edge* joins
-them. When one does, `v` is *adjacent* to `w`, and the two are *neighbors*. An edge has no
-direction, so `w` is then adjacent to `v` as well.
-
-Adjacency is thus a relation, true of some pairs and false of others. In Lean a relation on the
-natural numbers has type `ℕ → ℕ → Prop`. We write one as `fun m n => …`, and apply it to two
-numbers written after it. Here is `≤` written as one, so that `AtMost 2 5` is `2 ≤ 5`:
+In Lean a relation on the natural numbers has type `ℕ → ℕ → Prop`: given two numbers, it gives a
+proposition. We write one as `fun m n => …`, and apply it to two numbers written after it. Here is
+`≤` written as one, so that `AtMost 2 5` is `2 ≤ 5`:
 ```lean
 def AtMost : ℕ → ℕ → Prop := fun m n => m ≤ n
-```
-
-Take the natural numbers as vertices, and join two numbers when they differ by one: 3 is
-adjacent to 2 and to 4, and not to 5.
-```tikz A row of circles numbered 0 to 5, each joined to the next, and dots where the row goes on.
-\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
-\foreach \i in {0, ..., 5} \node[v] (v\i) at (1.1*\i, 0) {\i};
-\draw (v0) \foreach \i in {1, ..., 5} {-- (v\i)} -- ++(0.9, 0) node[right] {…}; \end{tikzpicture}
 ```
 @description
 Define `SuccAdj`, the relation that holds of `m` and `n` exactly when they differ by one.
@@ -70,6 +71,25 @@ example :
 @kind definition
 Not every relation describes a graph. An edge, as we draw it, is a line between two points, and a
 relation must behave as such lines do before it can be a graph's adjacency.
+
+An edge has no direction, and its two ends differ. So the adjacency `R` of a graph must be
+*symmetric*: whenever `R u v` holds, so does `R v u`. And it must be *loopless*: `R v v` holds for
+no vertex `v`. A relation can fail either: `<` is not symmetric, and `=` relates every number to
+itself. A relation with both properties we call an *adjacency relation*, and a *graph* on a type of
+vertices `V` is an adjacency relation on `V`.
+
+An edge from a vertex to itself is a *loop*, and two or more edges joining the same two vertices
+are *multiple edges*. A graph in our sense, called a *simple graph*, has neither. Here are two
+drawings that are not simple graphs:
+```tikz Two drawings that are not simple graphs: a dot with a loop, and two dots with two edges.
+\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
+\node[v] (a) at (0, 0) {}; \draw (a) to[out=50, in=130, looseness=30] (a);
+\node[v] (b) at (1.6, 0) {}; \node[v] (c) at (3.2, 0) {};
+\draw (b) to[bend left=35] (c); \draw (b) to[bend right=35] (c); \end{tikzpicture}
+```
+Looplessness excludes the first. Multiple edges need no condition: a relation says only whether two
+vertices are joined, never how many times. The successor relation, joining two numbers that differ
+by one, is symmetric and loopless, so the row of the natural numbers is a graph.
 -/
 
 /-!
@@ -78,22 +98,9 @@ relation must behave as such lines do before it can be a graph's adjacency.
 @concept graph
 @difficulty easy
 @preamble
-An edge has no direction, and its two ends differ. So the adjacency `R` of a graph must be
-*symmetric*: whenever `R u v` holds, so does `R v u`. And it must be *loopless*: `R v v` holds
-for no vertex `v`. A relation can fail either: `<` is not symmetric, and `=` relates every number
-to itself. A relation with both properties we call an *adjacency relation*. In `{V : Type}` the
-braces make `V`, the type of vertices, an implicit argument: Lean fills it in from `R`.
-
-An edge from a vertex to itself is a *loop*, and two or more edges joining the same two vertices
-are *multiple edges*. A graph in our sense, called a *simple graph*, has neither:
-```tikz Two drawings that are not simple graphs: a dot with a loop, and two dots with two edges.
-\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
-\node[v] (a) at (0, 0) {}; \draw (a) to[out=50, in=130, looseness=30] (a);
-\node[v] (b) at (1.6, 0) {}; \node[v] (c) at (3.2, 0) {};
-\draw (b) to[bend left=35] (c); \draw (b) to[bend right=35] (c); \end{tikzpicture}
-```
-Looplessness excludes the first. Multiple edges need no condition: a relation says only whether
-two vertices are joined, never how many times.
+A property of a relation is a definition whose value is a `Prop`, with the relation as its
+argument; `∀`, `∧`, `→` and `¬` state it as they would on paper. In `{V : Type}` the braces make
+`V`, the type of vertices, an implicit argument: Lean fills it in from `R`.
 @description
 Define `IsAdjacency R`, the proposition that the relation `R` is symmetric and loopless.
 -/
@@ -115,10 +122,9 @@ example {V : Type} (R : V → V → Prop) :
 @concept graph
 @difficulty medium
 @preamble
-A *graph* on a type of vertices `V` is an adjacency relation on `V`. In Lean a graph bundles the
-relation with a proof of each of its two properties. The bundle is a `structure`, a list of
-*fields*, each with a name and a type; a later field may mention an earlier one. An interval
-`I` has fields `I.lo`, `I.hi` and `I.le`:
+In Lean a graph bundles its adjacency relation with a proof of each of its two properties. The
+bundle is a `structure`, a list of *fields*, each with a name and a type; a later field may
+mention an earlier one. An interval `I` has fields `I.lo`, `I.hi` and `I.le`:
 ```lean
 structure Interval where
   lo : ℕ
@@ -230,7 +236,17 @@ theorem Graph.ne_of_adj {V : Type} (G : Graph V) {u v : V} (h : G.Adj u v) : u �
 @title Finite Graphs
 @kind definition
 The graphs of a network of machines or of the people in a room have finitely many vertices, and so
-does every graph we can draw in full.
+does every graph we can draw in full. A graph is *finite* when it has finitely many vertices. The
+graph `succGraph` that you defined is not: its vertices are all the natural numbers.
+
+The *path on four vertices* has the vertices 0, 1, 2 and 3, and joins 0 to 1, 1 to 2, and 2 to 3:
+two vertices are adjacent when they differ by one, as in `succGraph`. Its two ends, 0 and 3, have
+one neighbor each, and the vertices 1 and 2 have two:
+```tikz Four circles numbered 0 to 3 in a row, each joined by a line to the next.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\foreach \i in {0, 1, 2, 3} \node[v] (v\i) at (1.2*\i, 0) {\i};
+\draw (v0) -- (v1) -- (v2) -- (v3); \end{tikzpicture}
+```
 -/
 
 /-!
@@ -239,24 +255,15 @@ does every graph we can draw in full.
 @concept finite_graph
 @difficulty easy
 @preamble
-A graph is *finite* when it has finitely many vertices; `succGraph`, on all the natural numbers,
-is not. For `n` vertices we use the type `Fin n`, which holds the numbers 0, 1, …, n − 1. Lean
-defines it as a structure:
+For `n` vertices we use the type `Fin n`, which holds the numbers 0, 1, …, n − 1. Lean defines it
+as a structure:
 ```lean
 structure Fin (n : ℕ) where
   val : ℕ
   isLt : val < n
 ```
-A numeral below `n`, such as `2 : Fin 4`, is the element with that value. In a goal, Lean
-writes `i.val` as `↑i`.
-
-The path on four vertices joins 0 to 1, 1 to 2, and 2 to 3: two vertices are adjacent when their
-values differ by one.
-```tikz Four circles numbered 0 to 3 in a row, each joined by a line to the next.
-\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
-\foreach \i in {0, 1, 2, 3} \node[v] (v\i) at (1.2*\i, 0) {\i};
-\draw (v0) -- (v1) -- (v2) -- (v3); \end{tikzpicture}
-```
+A numeral below `n`, such as `2 : Fin 4`, is the element with that value. In a goal, Lean writes
+`i.val` as `↑i`.
 @description
 Define `path4`, the graph on `Fin 4` in which `i` and `j` are adjacent when
 `SuccAdj i.val j.val` holds.
@@ -289,9 +296,6 @@ example (i j : Fin 4) : path4.Adj i j ↔ SuccAdj i.val j.val := by
 @concept finite_graph
 @difficulty easy
 @preamble
-The neighbors of a vertex are the vertices adjacent to it. In `path4` the two ends of the row, 0
-and 3, have one neighbor each, and the vertices 1 and 2 have two.
-
 A graph built with `where` is a definition like any other, so `simp only [d]` unfolds it too:
 `d.Adj u v` becomes the relation its field `Adj` gives, with any definition inside it still
 folded.
@@ -310,7 +314,18 @@ theorem path4_adj_zero_iff (w : Fin 4) : path4.Adj 0 w ↔ w = 1 := by
 @title Complete and Empty Graphs
 @kind definition
 A graph on a given type of vertices can have as few edges as possible, or as many, and the two
-extremes are graphs worth naming.
+extremes are graphs worth naming. In the *empty graph* on `V`, no two vertices are adjacent. In
+the *complete graph* on `V`, every two distinct vertices are adjacent. You proved that the two ends
+of an edge are always distinct (`Graph.ne_of_adj`), so no graph on `V` has an edge that the
+complete graph lacks. We write them `emptyGraph V` and `completeGraph V`. On four vertices,
+`emptyGraph` has no edges and `completeGraph` has all six:
+```tikz Four dots in a square, twice: emptyGraph has no lines, completeGraph has all six.
+\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
+\foreach \x/\g in {0/e, 3.5/c} \foreach \i in {0, ..., 3}
+  \node[v] (\g\i) at ([xshift=\x cm] 135-90*\i:0.9) {};
+\draw (c0) -- (c1) -- (c2) -- (c3) -- (c0) -- (c2) (c1) -- (c3);
+\node at (0, -1.1) {emptyGraph}; \node at (3.5, -1.1) {completeGraph}; \end{tikzpicture}
+```
 -/
 
 /-!
@@ -319,22 +334,11 @@ extremes are graphs worth naming.
 @concept complete_empty
 @difficulty easy
 @preamble
-In the *empty graph* on `V`, no two vertices are adjacent. In the *complete graph* on `V`, every
-two distinct vertices are adjacent. The two ends of an edge are always distinct
-(`Graph.ne_of_adj`), so no graph on `V` has an edge that the complete graph lacks. We write them
-`emptyGraph V` and `completeGraph V`. On four vertices, `emptyGraph` has no edges and
-`completeGraph` has all six:
-```tikz Four dots in a square, twice: emptyGraph has no lines, completeGraph has all six.
-\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
-\foreach \x/\g in {0/e, 3.5/c} \foreach \i in {0, ..., 3}
-  \node[v] (\g\i) at ([xshift=\x cm] 135-90*\i:0.9) {};
-\draw (c0) -- (c1) -- (c2) -- (c3) -- (c0) -- (c2) (c1) -- (c3);
-\node at (0, -1.1) {emptyGraph}; \node at (3.5, -1.1) {completeGraph}; \end{tikzpicture}
-```
-We take `emptyGraph` as given; its adjacency relation is `False` for every pair.
+We take `emptyGraph` as given. Its field `Adj _ _ := False` makes the relation `False` for every
+pair; an argument that a field does not use is written `_`.
 
 In the fields `symm` and `loopless` of `emptyGraph`, the hypothesis `h` is a proof of `False`, and
-`False` is all that is left to prove. An argument that a field does not use is written `_`.
+`False` is all that is left to prove.
 @description
 Define `completeGraph V`, the graph on `V` in which two vertices are adjacent exactly when they are
 distinct.
@@ -368,17 +372,9 @@ example (V : Type) (u v : V) : (completeGraph V).Adj u v ↔ u ≠ v := by
 @title Subgraphs
 @kind definition
 So far each graph has stood alone. Often we want to compare two graphs, and the simplest
-comparison is by their edges.
--/
-
-/-!
-@problem define_is_subgraph
-@title The Subgraph Relation
-@concept subgraph
-@difficulty easy
-@preamble
-A graph `G` is a *subgraph* of a graph `H` on the same vertices when every edge of `G` is an edge
-of `H`. Here `G` has two of the four edges of `H`, so `G` is a subgraph of `H`:
+comparison is by their edges. A graph `G` is a *subgraph* of a graph `H` on the same vertices when
+every edge of `G` is an edge of `H`. Here `G` has two of the four edges of `H`, so `G` is a
+subgraph of `H`:
 ```tikz Four dots in a square, twice: H has all four sides, G only the top and bottom sides.
 \begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
 \foreach \x/\g in {0/G, 3/H} \foreach \i in {0, ..., 3}
@@ -387,10 +383,18 @@ of `H`. Here `G` has two of the four edges of `H`, so `G` is a subgraph of `H`:
 \node at (0, -1.1) {G}; \node at (3, -1.1) {H}; \end{tikzpicture}
 ```
 Every graph on `V` is a subgraph of itself and of `completeGraph V`, and `emptyGraph V` is a
-subgraph of every graph on `V`.
+subgraph of every graph on `V`. To be a subgraph is a proposition about two graphs, not a new
+graph.
+-/
 
-To be a subgraph is a proposition, not a new graph. We name it `Graph.IsSubgraph` and write
-`G.IsSubgraph H`, by the same dot notation as `G.ne_of_adj h`.
+/-!
+@problem define_is_subgraph
+@title The Subgraph Relation
+@concept subgraph
+@difficulty easy
+@preamble
+We name the proposition `Graph.IsSubgraph` and write `G.IsSubgraph H`, by the same dot notation as
+`G.ne_of_adj h`.
 @description
 Define `G.IsSubgraph H`, the proposition that `G` is a subgraph of `H`. Quantify over the two
 vertices in the body of the definition, and make them implicit, as in `symm`.
@@ -417,7 +421,20 @@ example {V : Type} (G H : Graph V) : G.IsSubgraph H ↔ ∀ u v, G.Adj u v → H
 @kind definition
 @goal
 A question about the pairs a graph leaves unjoined, such as which people in a room have not met,
-is a question about the edges of another graph.
+is a question about the edges of another graph. The *complement* of a graph `G` has the same
+vertices, and joins two distinct vertices exactly when `G` does not join them; we write it
+`G.compl`. When `G` joins five vertices in a ring, `G.compl` joins each vertex to the two it was
+not joined to, and draws a five-pointed star:
+```tikz Five dots twice: G joins them in a ring, and G dot compl joins them in a five-pointed star.
+\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
+\foreach \x/\g in {0/a, 3.2/b} \foreach \i in {0, ..., 4}
+  \node[v] (\g\i) at ([xshift=\x cm] 90-72*\i:1) {};
+\draw (a0) -- (a1) -- (a2) -- (a3) -- (a4) -- (a0) (b0) -- (b2) -- (b4) -- (b1) -- (b3) -- (b0);
+\node at (0, -1.4) {G}; \node at (3.2, -1.4) {G.compl}; \end{tikzpicture}
+```
+The condition that the vertices be distinct is needed. No vertex is adjacent to itself in `G`, so
+without it every vertex would be adjacent to itself in the complement, which would then not be a
+graph. The complete graph and the empty graph on `V` are complements of each other.
 -/
 
 /-!
@@ -426,22 +443,8 @@ is a question about the edges of another graph.
 @concept complement
 @difficulty medium
 @preamble
-The *complement* of a graph `G`, which we write `G.compl`, has the same vertices, and joins two
-distinct vertices exactly when `G` does not join them. When `G` joins five vertices in a ring,
-`G.compl` joins each vertex to the two it was not joined to, and draws a five-pointed star:
-```tikz Five dots twice: G joins them in a ring, and G dot compl joins them in a five-pointed star.
-\begin{tikzpicture}[v/.style={circle, fill, inner sep=1.5pt}]
-\foreach \x/\g in {0/a, 3.2/b} \foreach \i in {0, ..., 4}
-  \node[v] (\g\i) at ([xshift=\x cm] 90-72*\i:1) {};
-\draw (a0) -- (a1) -- (a2) -- (a3) -- (a4) -- (a0) (b0) -- (b2) -- (b4) -- (b1) -- (b3) -- (b0);
-\node at (0, -1.4) {G}; \node at (3.2, -1.4) {G.compl}; \end{tikzpicture}
-```
-The condition that the vertices be distinct is needed. No vertex is adjacent to itself in `G`,
-so without it every vertex would be adjacent to itself in the complement, which would then not be
-a graph. The complete graph and the empty graph on `V` are complements of each other.
-
-Like the complete graph, the complement is a graph, so its definition gives a relation and
-proves the two conditions for it.
+Like the complete graph, the complement is a graph, so its definition gives a relation and proves
+the two conditions for it.
 @description
 Define `G.compl`, the complement of `G`, in which two vertices are adjacent exactly when they are
 distinct and not adjacent in `G`.

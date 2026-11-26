@@ -260,7 +260,7 @@ The first part (§1–§7):
 | `simp only [d]` unfolding a graph built with `where` | §1 P6 | §1 P6 | §5 P3 (unfolding `cycle`) |
 | `intro` and `.1`/`.2` through a definition | §1 P10, P11 | §1 P11 | §3 P4 |
 | two-input proposition-valued functions `ℕ → ℕ → Prop` (a relation) | §1 P1 preamble, on `≤` | §1 P1 | §1 P1 |
-| relation properties, symmetric and irreflexive; a simple graph | §1 P1a's preamble, with loops, multiple edges and *simple* | §1 P1a (`IsAdjacency`); §1 P2 (the structure's fields) | §1 P3 |
+| relation properties, symmetric and irreflexive; a simple graph | §1, the `graph` concept's introduction, with loops, multiple edges and *simple* | §1 P1a (`IsAdjacency`); §1 P2 (the structure's fields) | §1 P3 |
 | `Fin n`, its fields `val` and `isLt`, numerals in `Fin n`, the display `↑i` of `i.val`, `omega` over `.val` | §1 P5 (the `structure Fin` block) | §1 P6 | §5 P2 |
 | `cases` on a structure, `subst`, `congrArg` | §2 P3 | §2 P3 | — |
 | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, the `Std.Symm`/`Std.Irrefl` fields | §2 P1 | §2 P2 | §3 P4 (`≤`) |
@@ -365,11 +365,11 @@ graph is, builds one, and proves facts from its two axioms.
     through ℕ subtraction, which truncates; a correct definition through subtraction is accepted.
     Subtraction is not a prerequisite: the Assumed list is unchanged. Symmetry and irreflexivity
     are not in this problem.
-- **graph** — the concept's introduction is a sentence of motivation (the author, 2026-11-26:
-  each definition is introduced in its problem, `STYLE.md`).
-  - P1a [def, easy] `IsAdjacency R`: a relation is symmetric and loopless. Its preamble gives the
-    two properties, `<` and `=` as relations that fail one each, loops, multiple edges and *simple
-    graph*, with their figure (decision 22). Spec: `IsAdjacency R ↔ (∀ u v, R u v → R v u) ∧ ∀ v,
+- **graph** — the concept's introduction gives symmetry, looplessness, the adjacency relation and
+  the simple graph, with the figure of a loop and a double edge (decision 23).
+  - P1a [def, easy] `IsAdjacency R`: a relation is symmetric and loopless, as the concept's
+    introduction defines it (with `<` and `=`, loops, multiple edges, *simple graph* and the
+    figure); its preamble gives the Lean, a `Prop`-valued property and `{V : Type}` (decision 23). Spec: `IsAdjacency R ↔ (∀ u v, R u v → R v u) ∧ ∀ v,
     ¬ R v v` by `unfold` and `grind`, which passes either binder style and either order.
   - P2 [def, medium] `structure Graph (V : Type)`: the new Lean, `structure`, on the mathematics
     its own preamble gives first. Spec accepts `symm` with explicit or implicit
@@ -383,7 +383,7 @@ graph is, builds one, and proves facts from its two axioms.
 - **complete and empty graphs**: P7 [def, easy] `completeGraph V`, with `emptyGraph V` given and shown as
   the worked parallel (decision 15).
 - **subgraphs**: P8 [def, easy] `G.IsSubgraph H`. That every graph is a subgraph of the complete graph is
-  said in P8's preamble (decision 15).
+  said in the `subgraph` concept's introduction (decisions 15, 23).
 - **complement**: P9 [def, medium] `G.compl`; P10 [ex, medium] the complement of the complement
   has `G`'s adjacency (by `by_contra`; `by_cases` moves to §5 P3); P11 [ex, medium] complementing
   reverses the subgraph relation (decision 15). Compiled.
@@ -402,9 +402,9 @@ v`; `define_succ_graph`: `succGraph`; `ne_of_adj`: `Graph.ne_of_adj`); `finite_g
 `subgraph` (`define_is_subgraph`: `Graph.IsSubgraph`, `u` and `v` implicit); `complement`, the `@goal` until §2
 (`define_compl`: `Graph.compl`; `compl_compl_adj`: `Graph.compl_compl_adj`; `compl_is_subgraph_compl`:
 `Graph.compl_isSubgraph_compl`). There is no `Graph.le_complete`. Departures: P1 defines `SuccAdj`, not
-`succAdj` (decision 14). Since 2026-11-26 every concept's introduction is one or two sentences of
-motivation, and each definition, its figure and its new Lean are in its first problem's preamble
-(the `graph` concept's in P1a's, decision 22). `define_empty` and `le_complete` were cut and `compl_le_compl` added (decision 15); decision 16 renamed it.
+`succAdj` (decision 14). Since 2026-11-26 (decision 23) each concept's introduction gives the
+mathematics, its definition, an example and its figure, and each problem's preamble gives the
+Lean. `define_empty` and `le_complete` were cut and `compl_le_compl` added (decision 15); decision 16 renamed it.
 `Fin.ext_iff` is not used in §1: `omega` compares `Fin n` elements by value, so §7 introduces the
 lemma if a rewrite is needed there. `MyContent.GraphLemmas` holds `GraphTheory.reachable_closed`
 and is in every section's imports from §1; it sets `linter.style.header false`, since Mathlib's
@@ -1069,6 +1069,13 @@ graded from its starting code, and the prose's claims.
     figure: "split define_graph into two problems so the figure fits". P1a, `define_is_adjacency`,
     takes the mathematics and the figure, and P2, `define_graph`, keeps the new Lean, `structure`:
     one new thing each (rule 14). §1 has 12 problems; the totals elsewhere in this plan count 11.
+23. 2026-11-26, **§1's concepts carry the mathematics**: "Since it is required to have a concept
+    section … introduce the concept and provide a diagram for the problem in the concept section.
+    Then in the problem where you apply the concept or write it in lean, you focus on the more
+    'lean' or programming components". Each introduction now gives the definition in words, an
+    example and the figure; each problem's preamble gives the Lean and no second telling of the
+    mathematics (`STYLE.md`). Decision 22's P1a stays, as the step from the two properties to
+    Lean. §2 onward is written this way.
 
 ## The prompts that produced this plan
 

@@ -2,5 +2,3 @@ define_graph: Adj, loopless  # the fields of the structure this problem's stub a
 define_succ_graph: loopless  # a field of Graph, which this problem's `where` fills in
 path4_adj_zero_iff: Adj  # the field of Graph that the prose's `d.Adj u v` names
 define_complete_graph: loopless  # a field of Graph, named in the prose about the given emptyGraph
-define_path4: succGraph  # the infinite graph of define_succ_graph, named as the example of a graph that is not finite
-define_complete_graph: Graph.ne_of_adj  # the theorem of problem 4, why the complete graph has every edge

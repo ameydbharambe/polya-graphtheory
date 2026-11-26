@@ -11,9 +11,9 @@ size, after the section's reviews (`reference/section.md` step 11a).
   with.
 
 Slugs of §1 are as built; the others follow `plans/GRAPHTHEORY_PLAN.md` and are fixed at each
-section's build. Since 2026-11-26 (`STYLE.md`) every introduction in this repository is one or two
-sentences of motivation, and its definition, figure and new Lean go in the first problem's
-preamble; the sizes below no longer govern the introductions.
+section's build. Since 2026-11-26 (`STYLE.md`, plan decision 23) every introduction in this repository gives the
+mathematics, its definition, an example and its figure, and the problems' preambles give the Lean;
+the sizes below no longer govern the introductions.
 
 | § | concept | kind | size | why |
 |---|---|---|---|---|

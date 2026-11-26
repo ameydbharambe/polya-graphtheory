@@ -42,21 +42,26 @@ only this repository needs. Read both before writing.
   2026-11-17, reverted).
 - A theorem's name writes a predicate `IsX` as `isX`, as Mathlib does: `Graph.IsSubgraph` gives
   `Graph.compl_isSubgraph_compl` (plan decision 16).
-- A concept's introduction is one or two sentences of motivation: why the subject wants the
-  notion, with no definition, figure or Lean. The definition in words, its figure and the new
-  Lean it needs are in the preamble of the concept's first problem, which the student reads
-  beside the task (the author, 2026-11-26: a separate page introducing a definition that the
-  next problem states again is redundant). This overrides polya-author's concept sizes and
-  polya-subject's concept writer for this repository; the parser still requires the sentence.
-- Every new definition has a figure, in the preamble of the problem that introduces it, of any
-  size (the author, 2026-11-25: the student has never met graph theory, and a graph is a
-  picture); polya-author's other figure rules hold. Each idea is drawn once in a section, so a
-  particular graph that already shows a notion (the successor row shows adjacency, `path4` a
-  finite graph) is its figure, and no general one is added beside it. A defining problem
-  with no room for its figure in 27 lines is split, the mathematics and its figure first and the
-  new Lean after: `define_is_adjacency` (symmetry, looplessness, loops and multiple edges) comes
-  before `define_graph` (`structure`), which is also rule 14's one new thing at a time (the
-  author, 2026-11-26).
+- A concept's introduction carries the mathematics: why the subject wants the notion, its
+  definition in words, an example, and its figure. The preamble of a problem that defines the
+  notion or applies it in Lean carries the Lean: how the definition is written, and each new Lean
+  device, never the mathematics again (the author, 2026-11-26, the last of that day's three
+  arrangements: the concept is the page the parser requires, so it teaches the idea, and the
+  problem teaches the programming). A theorem's preamble may still say, in a sentence, what the
+  theorem means. This overrides polya-author's concept sizes for this repository: an
+  introduction is as long as its definition, example and figure need.
+- Every concept's introduction has a figure, of any size (the author, 2026-11-25: the student has
+  never met graph theory, and a graph is a picture); polya-author's other figure rules hold, and a
+  problem's preamble has none. Each idea is drawn once in a section, so a particular graph that
+  shows the notion (the successor row shows adjacency, `path4` a finite graph) is its figure, and
+  no general one is added beside it. `define_is_adjacency`, split from `define_graph` when the
+  figure stood in the problems, stays: it is the step from the two properties to Lean, before
+  `structure` (rule 14).
+- An edge between drawn nodes is an explicit `--` between named nodes, as in
+  `\draw (v0) -- (v1) -- (v2)`. A `\foreach` inside a `\draw` path, `(v0) \foreach \i in {1, ..., 5}
+  {-- (v\i)}`, joins the nodes' centers, so the line crosses each circle after the first (§1's
+  successor row, published so, 2026-11-26). A figure is checked from the bundle's SVG drawn
+  large (900 px), where a line inside a circle shows; a review's small screenshot hid it.
 - Every problem has a preamble (the author, 2026-11-24). A preamble for a short theorem says why the
   fact is worth stating and how it is cited, never the field or case that proves it: "that is its
   field `loopless`" in `ne_of_adj` was rule 15 (§1 round 9).
