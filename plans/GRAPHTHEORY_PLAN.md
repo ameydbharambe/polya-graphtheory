@@ -201,7 +201,7 @@ of it [P, at the author's request].
 
 | notion | the student defines | the correspondence, proved by the student | supplied | Mathlib's used later? |
 |---|---|---|---|---|
-| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. Round trips, `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `emptyGraph ↦ ⊥`, `IsSubgraph ↦ ≤` hold by `rfl`: shown in prose | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph G).ne_of_adj`, in §3 P6 |
+| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction, each shown by `rfl` in the §3 preamble that first uses it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
 | neighborhood (§3) [P: a definition, not a structure] | `nbrs G v := univ.filter (G.Adj v)` | `nbrs_eq_neighborFinset` (§3 P3); the degree `#(nbrs G v)` is Mathlib's `G.degree v` by `card_neighborFinset_eq_degree`, shown in prose | `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | yes |
 | bipartite (§5) | `IsBipartition G P` | §5 P8–P9: a proper two-coloring gives a bipartition; a bipartition with decidable sides gives a proper two-coloring | `Colorable`, `Coloring.mk` | as `Colorable 2`, in §5's prose |
 | coloring (§5) | `IsProperColoring G k c` | `toColoring` (§5 P6) | `Coloring.mk`, `Colorable` | yes, §10 |
@@ -262,9 +262,11 @@ The first part (§1–§7):
 | two-input proposition-valued functions `ℕ → ℕ → Prop` (a relation) | §1 P1 preamble, on `≤` | §1 P1 | §1 P1 |
 | relation properties, symmetric and irreflexive; a simple graph | §1, the `graph` concept's introduction, with loops, multiple edges and *simple* | §1 P1a (`IsAdjacency`); §1 P2 (the structure's fields) | §1 P3 |
 | `Fin n`, its fields `val` and `isLt`, numerals in `Fin n`, the display `↑i` of `i.val`, `omega` over `.val` | §1 P5 (the `structure Fin` block) | §1 P6 | §5 P2 |
-| `cases` on a structure, `subst`, `congrArg` | §2 P3 | §2 P3 | — |
-| `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, the `Std.Symm`/`Std.Irrefl` fields | §2 P1 | §2 P2 | §3 P4 (`≤`) |
-| `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2–P3 | §3 P6 | §11 P5; §14 P3 |
+| `cases` on a structure and on an equation between structures; equal proofs | §2 P3 (the pattern on `Fin 4`) | §2 P3 | — |
+| `SimpleGraph`, the `Std.Symm`/`Std.Irrefl` fields (`class` blocks), a field of a field | §2 P1 (P2: `.irrefl`) | §2 P2 | §3 P3 |
+| `SimpleGraph.Adj.symm`, `.ne` (`h.symm`, `h.ne` on an adjacency) | §3 P6's preamble | §3 P6 | §3 P6 |
+| `⊤ ᶜ ≤` as Mathlib's names for §1's constructions | §2's introduction | §2 P1b (`≤`, `∀ ⦃u v⦄`), P1c (`ᶜ`, `SimpleGraph.compl_adj`), P3b (`⊤`, `SimpleGraph.top_adj`) | §3 P4 (`≤`); §3 P8 (`⊤`) |
+| `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2 | §3 P6 | §11 P5; §14 P3 |
 | `Finset`, `range`, `univ`, `filter`, `mem_filter`, `#` | §3 P1 | §3 P2 | §3 P5 |
 | `⊆` on finite sets, proved by membership | §3 P1 (preamble, `evensBelow n ⊆ range n`) | §3 P4 | §3 P6 |
 | `[DecidableRel G.Adj]` arguments; a given `instance` for a concrete graph | §3, prose; the instance in §4 P1 | §3 P2 | §6 P2 |
@@ -416,12 +418,39 @@ The handoff [R: rule 17]. Outcome: the student reads Mathlib's `SimpleGraph` as 
 
 - **Mathlib's simple graphs**
   - P1 [def, medium] `Graph.toSimpleGraph`; Mathlib's `Std.Symm` and `Std.Irrefl` fields shown.
-  - P2 [def, easy] `toGraph : SimpleGraph V → Graph V`, with `h.symm` and `h.ne`.
-  - Explained, one fenced block: both round trips, `compl ↦ ᶜ` (closes by `rfl`), `completeGraph ↦ ⊤`,
-    `emptyGraph ↦ ⊥`, `IsSubgraph ↦ ≤`; `G ≤ ⊤` closes by `simp`.
+  - P2 [def, easy] `toGraph : SimpleGraph V → Graph V`, from the `Std` fields of P1 (decision 24).
+  - Explained: `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` (each by
+    `rfl`); named in the introduction, the `rfl` shown in §3 (As built below).
+  - P1b [ex, easy] every graph is a subgraph of the complete graph, in Mathlib's `≤`
+    (`Graph.toSimpleGraph_le_complete`, by `intro` and `G.ne_of_adj`): §1's subgraph and complete
+    graph, applied (decision 25).
+  - P1c [ex, easy] in Mathlib's complement of `path4`, 0 is adjacent exactly to 2 and 3
+    (`path4_compl_adj_zero`, by `SimpleGraph.compl_adj` and §1 P6's `path4_adj_zero_iff`): §1's
+    complement, applied (decision 25).
   - P3 [ex, medium] a graph is determined by its adjacency (`toSimpleGraph_injective`). Compiled.
+  - P3b [ex, medium] `path4` is not Mathlib's `⊤` (`path4_ne_top`, by an equation of graphs
+    rewritten and `SimpleGraph.top_adj`): §1's complete graph and P3's equality of graphs, applied
+    (decision 25).
 
-3 problems.
+6 problems (3 before decision 25).
+
+**As built** (2026-11-26). `MyContent/GraphTheory/SimpleGraphs.lean`, 6 problems in one concept,
+`mathlib_graph` ("Simple Graphs in Mathlib"), which now carries the `@goal` (moved from §1's
+`complement`): `define_to_simple_graph` (`Graph.toSimpleGraph`, fields `⟨fun _ _ h => G.symm h⟩` and
+`⟨fun v h => G.loopless v h⟩`); `define_to_graph` (`toGraph`, root namespace of the subject, argument
+`S`, fields `S.symm.symm _ _ h` and `S.loopless.irrefl v h`, decision 24); `to_simple_graph_injective` (`Graph.toSimpleGraph_injective`, implicit
+`{G H}`); and the applications of decision 25, `to_simple_graph_le_complete`
+(`Graph.toSimpleGraph_le_complete`), `path4_compl_adj_zero`, `path4_ne_top`, in the order P1, P1b,
+P1c, P2, P3, P3b. Departures: P3's reference is `cases G`, `cases H`, `cases h`, `rfl`, shown once on a
+parallel case over `Fin 4`, so P3 brings one new device (`cases` on a structure and on an equation
+between structures) where the entry had three (`cases`, `subst`, `congrArg`). The parallel case
+is an equation `Fin.mk a ha = Fin.mk b hb`, so `cases` on an equation between two structures is
+shown, and the step of taking the graphs apart first is the student's (`cases h` alone fails). The
+correspondences `ᶜ`, `⊤`, `≤` are named in the concept's introduction (`⊥` is not: no section uses it) (decision 23); their
+`rfl` is Lean, so it goes in the §3 preamble that first uses each (P4 for `≤`, P8 for `⊤`), since no
+§2 problem's context holds §1's constructions (round 1, F3). The round trips are not shown: no
+problem needs them, and `toGraph` is not in P3's context. The specs of P1 and P2 accept the adjacency in
+either order. The concept's figure is `Graph V` and `SimpleGraph V` with the two translations.
 
 ### §3. Neighborhoods and Degree
 
@@ -449,20 +478,23 @@ concept).
   - P3 [ex, easy] `nbrs G v = G.neighborFinset v`, the handoff to Mathlib's neighborhood.
     Scratch-compiled; `simp [nbrs]` does not close it.
   - P4 [ex, easy] a subgraph has fewer neighbors: `G ≤ H → nbrs G v ⊆ nbrs H v` (§1's subgraph
-    relation, as Mathlib's `≤` since §2). Scratch-compiled; `simp [nbrs]` and `aesop` fail.
+    relation, as Mathlib's `≤` since §2, practised in §2 P1b). Scratch-compiled;
+    `simp [nbrs]` and `aesop` fail.
   - P5 [ex, medium] two vertices with the same neighborhood are not adjacent (one would be its
     own neighbor). Scratch-compiled; `simp [nbrs]`, `aesop` and `grind [nbrs]` fail. In computing
     terms: two machines with identical lists of links are not linked to each other.
 - **degree**
   - P6 [ex, medium] no vertex is its own neighbor: `nbrs G v ⊆ univ.erase v`, by §1's
-    `Graph.ne_of_adj` through `toGraph`, the first use of a §1 theorem on a `SimpleGraph`.
+    `Graph.ne_of_adj` through `toGraph`, the first use of a §1 theorem on a `SimpleGraph`. Its
+    preamble shows Mathlib's `h.symm` and `h.ne` for `h : G.Adj u v` (decision 24).
   - P7 [ex, medium] so a vertex has degree at most `n - 1`: `#(nbrs G v) ≤ n - 1`, from P6 by
     `card_le_card` and the count of `univ.erase v` (`card_erase_of_mem`, `card_univ`,
     `Fintype.card_fin`). Scratch-compiled; `simp [nbrs]` fails.
   - P8 [ex, medium] the bound is attained in the complete graph: `#(nbrs ⊤ v) = n - 1`, P7 for
     one inequality and the reverse inclusion `univ.erase v ⊆ nbrs ⊤ v` for the other. It returns
-    to §1's `completeGraph`, which §2 shows is Mathlib's `⊤`. Scratch-compiled; `simp [nbrs]`
-    fails.
+    to §1's `completeGraph`, which §2 names Mathlib's `⊤` (with `SimpleGraph.top_adj`, §2 P3b).
+    Scratch-compiled;
+    `simp [nbrs]` fails.
 
 8 problems. Not posed [R: rule 16]: a vertex has degree 0 exactly when it has no neighbor (closes
 by `simp [nbrs]`, and by `simp` with Mathlib's `degree_eq_zero_iff_notMem_support`); degree grows
@@ -856,22 +888,22 @@ Checked for each section against the ones before it; the bridges, with what they
 | §6 isomorphism, §9 images | §12 the invariant proved | §12 P2 |
 | §9, §13 counting | §14 the theorem stated in §3 | §14 P6, P9 |
 
-No gap found without a bridge. §2 (3 problems) is a handoff whose round trips are prose (the
-author's first review: "Do not artificially lengthen a definitional proof"); its uses are §3
+No gap found without a bridge. §2 (6 problems) is a handoff whose `rfl` correspondences are prose
+(the author's first review: "Do not artificially lengthen a definitional proof"); its uses are §3
 P3–P6 and §4 P1.
 
 ## Workload
 
 | § | title | problems | before decision 18 | change |
 |---|---|---|---|---|
-| 1 | Graphs | 11 | §1, 11 | — (built) |
-| 2 | Simple Graphs in Mathlib | 3 | §2, 3 | — |
+| 1 | Graphs | 12 | §1, 11 | `define_is_adjacency` (+1, decision 22) |
+| 2 | Simple Graphs in Mathlib | 6 | §2, 3 | three applications (+3, decision 25) |
 | 3 | Neighborhoods and Degree | 8 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21) |
 | 4 | Connectivity | 9 | §9, 8 | moved earlier; Rosen's vocabulary from §10; the isolated vertex (+1, decision 21) |
 | 5 | Bipartite Graphs and Two-Colorings | 10 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| | **first part** | **52** | | |
+| | **first part** | **56** | | |
 | 8 | Euler and Hamilton Paths | 4 | §10, 4 | — |
 | 9 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
 | 10 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
@@ -880,7 +912,7 @@ P3–P6 and §4 P1.
 | 13 | Finite Sums | 4 | §4, 4 | — |
 | 14 | The Handshaking Theorem | 13 | §6, 11 (+1 optional) | the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **96** | **78 (+1)** | +18: the splits (+8, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **100** | **78 (+1)** | +22, of which decisions 22 and 25 give 4: the splits (+8, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
 
 ## The goal
 
@@ -1076,6 +1108,19 @@ graded from its starting code, and the prose's claims.
     example and the figure; each problem's preamble gives the Lean and no second telling of the
     mathematics (`STYLE.md`). Decision 22's P1a stays, as the step from the two properties to
     Lean. §2 onward is written this way.
+24. 2026-11-26, **§2 P2 from P1's fields**: three reviewers (§2 rounds 1–2) found that P2's
+    preamble paired each field of `toGraph` with the Mathlib theorem that fills it (`h.symm`,
+    `h.ne`; rule 15). The author chose "Use P1's class fields": the reference is
+    `S.symm.symm _ _ h` and `S.loopless.irrefl v h`, the preamble shows a field of a field once on
+    `hr : Std.Irrefl R`, and Mathlib's `h.symm` and `h.ne` move to §3 P6's preamble, where they
+    are first needed. The check accepts either route.
+25. 2026-11-26, **§2's applications**: "for a module there should be more problems than 3 …
+    Perhaps more focus on application on concepts". Three problems apply §1's concepts through the
+    translation, in Mathlib's notation: every graph is a subgraph of the complete graph (`≤`, §1's
+    `ne_of_adj`); the neighbors of 0 in Mathlib's complement of `path4` (`ᶜ`, `compl_adj`); `path4`
+    is not `⊤` (an equation of graphs, `top_adj`). Each was tested against `simp`, `aesop`,
+    `decide` and `exact?` (rule 16); statements Mathlib's lemmas close alone (`Sᶜᶜ = S`,
+    `S ≤ ⊤`, `compl_le_compl`) were not used. §2 has 6 problems.
 
 ## The prompts that produced this plan
 

@@ -419,7 +419,6 @@ example {V : Type} (G H : Graph V) : G.IsSubgraph H ↔ ∀ u v, G.Adj u v → H
 @concept complement
 @title The Complement of a Graph
 @kind definition
-@goal
 A question about the pairs a graph leaves unjoined, such as which people in a room have not met,
 is a question about the edges of another graph. The *complement* of a graph `G` has the same
 vertices, and joins two distinct vertices exactly when `G` does not join them; we write it

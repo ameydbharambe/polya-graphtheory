@@ -16,4 +16,4 @@ After following the steps above, you can remove this section from the README fil
 
 | subject | slug | sections |
 |---|---|---|
-| Graph Theory | `graphtheory` | §1 Graphs |
+| Graph Theory | `graphtheory` | §1 Graphs, §2 Simple Graphs in Mathlib |
