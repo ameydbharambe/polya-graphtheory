@@ -17,7 +17,6 @@ namespace GraphTheory
 @concept mathlib_graph
 @title Simple Graphs in Mathlib
 @kind definition
-@goal
 Mathematicians who prove theorems in Lean share one library of them, Mathlib, and it defines
 simple graphs too, as `SimpleGraph V`. The mathematics is the one you know: a type of vertices `V`
 and an adjacency relation on it that is symmetric and loopless. Even the names of the fields are
@@ -51,7 +50,8 @@ structure SimpleGraph (V : Type) where
   symm : Std.Symm Adj
   loopless : Std.Irrefl Adj
 ```
-Each property is a structure of one field, from Lean's core, declared with `class`:
+Each property of a relation `r` on a type `α` is a structure of one field, from Lean's core,
+declared with `class`:
 ```lean
 class Std.Symm (r : α → α → Prop) : Prop where
   symm : ∀ a b, r a b → r b a
@@ -94,7 +94,7 @@ seen through by `intro`.
 Show that the translation of every graph on `V` is a subgraph of the translation of
 `completeGraph V`.
 -/
-theorem Graph.toSimpleGraph_le_complete {V : Type} (G : Graph V) :
+theorem Graph.toSimpleGraph_le_completeGraph {V : Type} (G : Graph V) :
     G.toSimpleGraph ≤ (completeGraph V).toSimpleGraph := by
   intro u v h
   exact G.ne_of_adj h
@@ -106,14 +106,14 @@ theorem Graph.toSimpleGraph_le_complete {V : Type} (G : Graph V) :
 @difficulty easy
 @preamble
 You found the neighbors of 0 in `path4` (`path4_adj_zero_iff`); its complement joins 0 to the
-vertices it was not joined to. Mathlib writes the complement of `S : SimpleGraph V` as `Sᶜ`, and
-states its adjacency in a theorem:
+other vertices it was not joined to. Mathlib writes the complement of `S : SimpleGraph V` as `Sᶜ`,
+and states its adjacency in a theorem:
 ```lean
 example (S : SimpleGraph V) (u v : V) : Sᶜ.Adj u v ↔ u ≠ v ∧ ¬ S.Adj u v :=
   SimpleGraph.compl_adj S u v
 ```
-Like any `↔`, it rewrites a goal: `rw [SimpleGraph.compl_adj]` replaces `Sᶜ.Adj u v` by the right
-side.
+Your `path4_adj_zero_iff` speaks of `path4.Adj`. `path4.toSimpleGraph.Adj 0 w` is the same
+proposition by definition, but `rw` finds only what is written.
 @description
 Show that in the complement of `path4.toSimpleGraph`, the vertex 0 is adjacent to `w` exactly when
 `w` is 2 or 3.
@@ -131,8 +131,8 @@ theorem path4_compl_adj_zero (w : Fin 4) :
 @difficulty easy
 @preamble
 The way back lets the theorems you proved about your graphs, such as `Graph.ne_of_adj`, speak
-about Mathlib's. A `SimpleGraph` keeps its two properties as values of the classes of the previous
-problem. For `S : SimpleGraph V`, `S.symm` has type `Std.Symm S.Adj`, and `S.loopless` has type
+about Mathlib's. A `SimpleGraph` keeps its two properties as values of the two classes in Mathlib's
+definition. For `S : SimpleGraph V`, `S.symm` has type `Std.Symm S.Adj`, and `S.loopless` has type
 `Std.Irrefl S.Adj`. A field of such a value is reached by dot notation once more. For
 `hr : Std.Irrefl R`, `hr.irrefl` is its field, so `hr.irrefl a` proves `¬ R a a`.
 @description

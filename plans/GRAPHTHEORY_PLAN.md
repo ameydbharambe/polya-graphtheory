@@ -201,8 +201,8 @@ of it [P, at the author's request].
 
 | notion | the student defines | the correspondence, proved by the student | supplied | Mathlib's used later? |
 |---|---|---|---|---|
-| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction, each shown by `rfl` in the §3 preamble that first uses it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
-| neighborhood (§3) [P: a definition, not a structure] | `nbrs G v := univ.filter (G.Adj v)` | `nbrs_eq_neighborFinset` (§3 P3); the degree `#(nbrs G v)` is Mathlib's `G.degree v` by `card_neighborFinset_eq_degree`, shown in prose | `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | yes |
+| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction and practised in §2's applications (decision 25); no later preamble shows the `rfl`, since no proof needs it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
+| neighborhood (§3) [P: a definition, not a structure] | `neighborhood G v := univ.filter (G.Adj v)` | `neighborhood_eq_neighborFinset` (§3 P3); the degree `#(neighborhood G v)` is Mathlib's `G.degree v` by `card_neighborFinset_eq_degree`, shown in prose | `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | yes |
 | bipartite (§5) | `IsBipartition G P` | §5 P8–P9: a proper two-coloring gives a bipartition; a bipartition with decidable sides gives a proper two-coloring | `Colorable`, `Coloring.mk` | as `Colorable 2`, in §5's prose |
 | coloring (§5) | `IsProperColoring G k c` | `toColoring` (§5 P6) | `Coloring.mk`, `Colorable` | yes, §10 |
 | isomorphism (§6) | `structure Iso G H` | `Iso.toRelIso` to Mathlib's `≃g`, given in §6 P3 (each field one term [R: STYLE.md]) and explained | `≃g`, `SimpleGraph.Iso.degree_eq` | yes, in §6 P3; the student proves the invariant for their own `Iso` in §12 |
@@ -267,11 +267,15 @@ The first part (§1–§7):
 | `SimpleGraph.Adj.symm`, `.ne` (`h.symm`, `h.ne` on an adjacency) | §3 P6's preamble | §3 P6 | §3 P6 |
 | `⊤ ᶜ ≤` as Mathlib's names for §1's constructions | §2's introduction | §2 P1b (`≤`, `∀ ⦃u v⦄`), P1c (`ᶜ`, `SimpleGraph.compl_adj`), P3b (`⊤`, `SimpleGraph.top_adj`) | §3 P4 (`≤`); §3 P8 (`⊤`) |
 | `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2 | §3 P6 | §11 P5; §14 P3 |
-| `Finset`, `range`, `univ`, `filter`, `mem_filter`, `#` | §3 P1 | §3 P2 | §3 P5 |
-| `⊆` on finite sets, proved by membership | §3 P1 (preamble, `evensBelow n ⊆ range n`) | §3 P4 | §3 P6 |
+| `Finset`, `range`, `filter`, `mem_filter`, `#(s)` (the grader refuses `#` before a bare name) | §3 P1 | §3 P2 | §3 P5 |
+| `rw [d]` unfolding a definition | §3 P1 (on `atLeastThreeBelow`) | §3 P2–P5 | §3 P4 |
+| `univ`; `mem_univ` | §3 P2; §3 P5 | §3 P5 | §3 P6 |
+| `⊆` on finite sets, proved by membership | §3's `finite_set` introduction (`A ⊆ B`); §3 P1 (preamble, `atLeastThreeBelow n ⊆ range n`) | §3 P4 | §3 P6 |
 | `[DecidableRel G.Adj]` arguments; a given `instance` for a concrete graph | §3, prose; the instance in §4 P1 | §3 P2 | §6 P2 |
-| `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | §3 P3 | §3 P3 | §14 P6 |
-| `mem_erase`, `card_le_card`, `card_erase_of_mem`, `card_univ`, `Fintype.card_fin` | §3 P6–P7 (prose names them) | §3 P7 | §3 P8 |
+| `neighborFinset_eq_filter` | §3 P3 | §3 P3 | — |
+| `G.degree v` as `#(neighborhood G v)` (`card_neighborFinset_eq_degree`, by name only in §14) | §3 P7, in words | §14 P6 | §14 P6 |
+| `#check`; `card_le_card`, `card_range` | §3 P1b (decision 26) | §3 P1b | §3 P7 |
+| `mem_erase`, `card_erase_of_mem`, `card_fin` (`Finset.card_fin`, decision 26) | §3 P6–P7 (prose names them) | §3 P7 | §3 P8 |
 | `decide` for a fact about named vertices | §4 P1 (adjacency steps) | §4 P2 | §6 P3 (degrees, shown in its preamble) |
 | `Walk.nil`, `Walk.cons`, type ascriptions | §4 P1 | §4 P1 | §7 P3 |
 | `Reachable` as `Nonempty (Walk …)`: `⟨w⟩`, `obtain ⟨w⟩` | §4 P1 | §4 P2 | §4 P5 |
@@ -323,8 +327,8 @@ Never used [P]: `classical` (§5's bipartition direction takes `[DecidablePred P
 hypotheses, `lt_trichotomy`, `Sym2`, `match` on walks, `induction` (only inside the supplied
 `reachable_closed`), `interval_cases`, `push_neg`.
 
-Hazards left for the section builds [P]: §3 P7 names four counting lemmas at once, on mathematics
-P6 gives; §5 P7 brings `if`, `by_cases` and `if_pos`/`if_neg` together (no new mathematics); §5 P8
+Hazards left for the section builds [P]: §3 P7 named four counting lemmas at once, on mathematics
+P6 gives (met by §3 P1b, decision 26); §5 P7 brings `if`, `by_cases` and `if_pos`/`if_neg` together (no new mathematics); §5 P8
 is the first required use of `Fin.ext_iff`, shown in P7's preamble; §9 P2 meets `image` and
 finite-set `ext` together (its preamble works an `ext` on `filter` first).
 
@@ -422,7 +426,7 @@ The handoff [R: rule 17]. Outcome: the student reads Mathlib's `SimpleGraph` as 
   - Explained: `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` (each by
     `rfl`); named in the introduction, the `rfl` shown in §3 (As built below).
   - P1b [ex, easy] every graph is a subgraph of the complete graph, in Mathlib's `≤`
-    (`Graph.toSimpleGraph_le_complete`, by `intro` and `G.ne_of_adj`): §1's subgraph and complete
+    (`Graph.toSimpleGraph_le_completeGraph`, by `intro` and `G.ne_of_adj`): §1's subgraph and complete
     graph, applied (decision 25).
   - P1c [ex, easy] in Mathlib's complement of `path4`, 0 is adjacent exactly to 2 and 3
     (`path4_compl_adj_zero`, by `SimpleGraph.compl_adj` and §1 P6's `path4_adj_zero_iff`): §1's
@@ -440,15 +444,15 @@ The handoff [R: rule 17]. Outcome: the student reads Mathlib's `SimpleGraph` as 
 `⟨fun v h => G.loopless v h⟩`); `define_to_graph` (`toGraph`, root namespace of the subject, argument
 `S`, fields `S.symm.symm _ _ h` and `S.loopless.irrefl v h`, decision 24); `to_simple_graph_injective` (`Graph.toSimpleGraph_injective`, implicit
 `{G H}`); and the applications of decision 25, `to_simple_graph_le_complete`
-(`Graph.toSimpleGraph_le_complete`), `path4_compl_adj_zero`, `path4_ne_top`, in the order P1, P1b,
+(`Graph.toSimpleGraph_le_completeGraph`), `path4_compl_adj_zero`, `path4_ne_top`, in the order P1, P1b,
 P1c, P2, P3, P3b. Departures: P3's reference is `cases G`, `cases H`, `cases h`, `rfl`, shown once on a
 parallel case over `Fin 4`, so P3 brings one new device (`cases` on a structure and on an equation
 between structures) where the entry had three (`cases`, `subst`, `congrArg`). The parallel case
 is an equation `Fin.mk a ha = Fin.mk b hb`, so `cases` on an equation between two structures is
 shown, and the step of taking the graphs apart first is the student's (`cases h` alone fails). The
 correspondences `ᶜ`, `⊤`, `≤` are named in the concept's introduction (`⊥` is not: no section uses it) (decision 23); their
-`rfl` is Lean, so it goes in the §3 preamble that first uses each (P4 for `≤`, P8 for `⊤`), since no
-§2 problem's context holds §1's constructions (round 1, F3). The round trips are not shown: no
+`rfl` is not shown anywhere: §2's applications practise `≤`, `ᶜ` and `⊤` through Mathlib's theorems
+(decision 25), and no proof in §3 needs the `rfl` (§3 round 1, F9). The round trips are not shown: no
 problem needs them, and `toGraph` is not in P3's context. The specs of P1 and P2 accept the adjacency in
 either order. The concept's figure is `Graph V` and `SimpleGraph V` with the two translations.
 
@@ -461,46 +465,73 @@ the prose explains: `filter` keeps the vertices for which it can decide adjacenc
 finite-set tools that define and count neighbors are taught here; the rest of the counting
 preparation is §9 and §13, beside the proofs that use it.
 
-Explained, never posed: `#(nbrs G v)` is Mathlib's `G.degree v` (P3 with
+Explained, never posed: `#(neighborhood G v)` is Mathlib's `G.degree v` (P3 with
 `card_neighborFinset_eq_degree`); and the **handshaking theorem**, `∑ v, G.degree v = 2 · (number
 of edges)`, with the double count behind it: summing the degrees counts every edge once from each
 of its two ends. The student proves it in §14, the last section; nothing before §14 uses it. The
 explanation lives in the `degree` concept's introduction (`plans/CONCEPT_SIZES.md`, a Major
 concept).
 
-- **finite sets**: P1 [warm-up, easy] `evensBelow n := (range n).filter (fun k => k % 2 = 0)`
-  (§3 P1 before decision 18). Its preamble shows `#` and `⊆` on it, the parallel case for P4
-  and P7.
+- **finite sets**
+  - P1 [warm-up, easy] `evensBelow n := (range n).filter (fun k => k % 2 = 0)` (§3 P1 before
+    decision 18). Its preamble shows `#` and `⊆` on a parallel set, the case for P1b and P4.
+  - P1b [ex, easy] `#(evensBelow n) ≤ n` (`card_evensBelow_le`, decision 26): a subset by
+    membership, then `card_le_card` and `card_range`, the pattern of P7 on numbers. `simp
+    [evensBelow]`, `aesop` and `exact?` fail; `grind [evensBelow]` closes it (STYLE.md: not a
+    rule-16 shortcut).
 - **neighborhoods**
-  - P2 [def, easy] `nbrs G v := univ.filter (fun w => G.Adj v w)`: Finset's `filter` on a notion
-    the student has (§1's adjacency concept names neighbors, and §1 P6 finds the neighbors of `0`
-    in `path4`).
-  - P3 [ex, easy] `nbrs G v = G.neighborFinset v`, the handoff to Mathlib's neighborhood.
-    Scratch-compiled; `simp [nbrs]` does not close it.
-  - P4 [ex, easy] a subgraph has fewer neighbors: `G ≤ H → nbrs G v ⊆ nbrs H v` (§1's subgraph
-    relation, as Mathlib's `≤` since §2, practised in §2 P1b). Scratch-compiled;
-    `simp [nbrs]` and `aesop` fail.
+  - P2 [def, easy] `neighborhood G v := univ.filter (fun w => G.Adj v w)`: Finset's `filter` on a
+    notion the student has (§1's adjacency concept names neighbors, and §1 P6 finds the neighbors
+    of `0` in `path4`).
+  - P3 [ex, easy] `neighborhood G v = G.neighborFinset v`, the handoff to Mathlib's neighborhood.
+    Scratch-compiled; `simp [neighborhood]` does not close it.
+  - P4 [ex, easy] a subgraph has fewer neighbors: `G ≤ H → neighborhood G v ⊆ neighborhood H v`
+    (§1's subgraph relation, as Mathlib's `≤` since §2, practised in §2 P1b). Scratch-compiled;
+    `simp [neighborhood]` and `aesop` fail.
   - P5 [ex, medium] two vertices with the same neighborhood are not adjacent (one would be its
-    own neighbor). Scratch-compiled; `simp [nbrs]`, `aesop` and `grind [nbrs]` fail. In computing
-    terms: two machines with identical lists of links are not linked to each other.
+    own neighbor). Scratch-compiled; `simp [neighborhood]`, `aesop` and `grind [neighborhood]`
+    fail. In computing terms: two machines with identical lists of links are not linked to each
+    other.
 - **degree**
-  - P6 [ex, medium] no vertex is its own neighbor: `nbrs G v ⊆ univ.erase v`, by §1's
+  - P6 [ex, medium] no vertex is its own neighbor: `neighborhood G v ⊆ univ.erase v`, by §1's
     `Graph.ne_of_adj` through `toGraph`, the first use of a §1 theorem on a `SimpleGraph`. Its
     preamble shows Mathlib's `h.symm` and `h.ne` for `h : G.Adj u v` (decision 24).
-  - P7 [ex, medium] so a vertex has degree at most `n - 1`: `#(nbrs G v) ≤ n - 1`, from P6 by
-    `card_le_card` and the count of `univ.erase v` (`card_erase_of_mem`, `card_univ`,
-    `Fintype.card_fin`). Scratch-compiled; `simp [nbrs]` fails.
-  - P8 [ex, medium] the bound is attained in the complete graph: `#(nbrs ⊤ v) = n - 1`, P7 for
-    one inequality and the reverse inclusion `univ.erase v ⊆ nbrs ⊤ v` for the other. It returns
-    to §1's `completeGraph`, which §2 names Mathlib's `⊤` (with `SimpleGraph.top_adj`, §2 P3b).
-    Scratch-compiled;
-    `simp [nbrs]` fails.
+  - P7 [ex, medium] so a vertex has degree at most `n - 1`: `#(neighborhood G v) ≤ n - 1`, from
+    P6 by `card_le_card` (met in P1b) and the count of `univ.erase v` (`card_erase_of_mem`,
+    `card_fin`). Scratch-compiled; `simp [neighborhood]` fails.
+  - P8 [ex, medium] the bound is attained in the complete graph: `#(neighborhood ⊤ v) = n - 1`,
+    P7 for one inequality and the reverse inclusion `univ.erase v ⊆ neighborhood ⊤ v` for the
+    other. It returns to §1's `completeGraph`, which §2 names Mathlib's `⊤` (with
+    `SimpleGraph.top_adj`, §2 P3b). Scratch-compiled; `simp [neighborhood]` fails.
 
-8 problems. Not posed [R: rule 16]: a vertex has degree 0 exactly when it has no neighbor (closes
-by `simp [nbrs]`, and by `simp` with Mathlib's `degree_eq_zero_iff_notMem_support`); degree grows
-with the subgraph relation (Mathlib's `degree_le_of_le`, a one-token wrapper); Mathlib's
-`degree` of `⊤` (closes by `simp`; P8 asks it of the student's `nbrs`). Hazard: P7 names four
-counting lemmas at once, on mathematics P6 gives.
+9 problems. Not posed [R: rule 16]: a vertex has degree 0 exactly when it has no neighbor (closes
+by `simp [neighborhood]`, and by `simp` with Mathlib's `degree_eq_zero_iff_notMem_support`);
+degree grows with the subgraph relation (Mathlib's `degree_le_of_le`, a one-token wrapper);
+Mathlib's `degree` of `⊤` (closes by `simp`; P8 asks it of the student's `neighborhood`). The
+hazard of P7 naming four counting lemmas at once is met by P1b (decision 26).
+
+**As built** (2026-11-27). `MyContent/GraphTheory/Degree.lean`, 9 problems in three concepts,
+with `open Finset` at file level (a student's `range`, `univ`, `#` pass `check.py` unprefixed):
+`finite_set` (`define_evens_below`: `evensBelow`; `card_evens_below_le`: `card_evensBelow_le`),
+`neighborhood` (`define_neighborhood`: `neighborhood`, on `G : SimpleGraph (Fin n)` with
+`[DecidableRel G.Adj]`; `neighborhood_eq_neighbor_finset`: `neighborhood_eq_neighborFinset`;
+`neighborhood_subset_of_le`; `not_adj_of_neighborhood_eq`), and `degree`, which carries the
+`@goal` (moved from §2): `neighborhood_subset_erase`, `card_neighborhood_le`,
+`card_neighborhood_top`. Under decision 23 each introduction gives the mathematics and a figure
+(the evens circled among 0–9; a vertex `v` with neighbors `a`, `b`, `c` and a vertex `d` that is
+not one; `path4` with its degrees), and the `degree` introduction gives Rosen's definition (the
+edges at a vertex), its equality with the neighborhood's size in a simple graph, and the
+handshaking theorem with its double count. Departures: P1's preamble shows `#`, `filter` and a
+subset by membership on a parallel set, `atLeastThreeBelow n`, not on `evensBelow` (the answer); P1's
+description takes the set from `range n`, so an `image` form, which no spec `grind` proves
+accepts, is outside it (decision 26); P1b introduces `#check`, `card_le_card`, `card_range` and
+the `#(s)` warning, so P7 shows only its two new lemmas (`card_fin` for `card_univ` and `Fintype.card_fin`, round 1); P3's preamble says that Lean displays
+`univ.filter p` as `{w | p w}`, the form of `SimpleGraph.neighborFinset_eq_filter`; P6's
+reference uses `(toGraph G).ne_of_adj`, so `toGraph` is in its context, and its preamble names
+Mathlib's `h.symm`, `h.ne` as well (decision 24). Mathlib's `G.degree v` is named in P7, as
+`#(neighborhood G v)`; the theorem `card_neighborFinset_eq_degree` waits for §14. The spec of P1
+accepts `2 ∣ k`, `Even k` and `k % 2 ≠ 1`; that of P2 the adjacency in either order, Mathlib's
+`G.neighborFinset v`, and a filter of `univ.erase v`.
 
 ### §4. Connectivity
 
@@ -729,7 +760,7 @@ proves that fewer colors cannot do, by relating a coloring of the complete graph
 Rosen 10.2. Outcome: the student proves the structure of the standard families for every size,
 and relates the degrees of a graph and its complement, returning to §1's complement and §3's
 neighborhoods (decisions 18, 21). Explained: Mathlib's degrees in `⊤` are `n - 1` (closes by
-`simp`; §3 P8 proved it of `nbrs`).
+`simp`; §3 P8 proved it of `neighborhood`).
 
 - **cycles**: P1 [ex, hard] every vertex of `cycle n` has exactly two neighbors, for all `n`, by
   cases on the vertex (first, last, between). Compiled (§7 P2 before).
@@ -757,7 +788,7 @@ Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 to
 - **degree is an invariant** (§8 P3–P4 before, the second split)
   - P1 [warm-up, easy] an isomorphism's map is injective. Compiled.
   - P2 [ex, medium] the neighbors of `e v` are the image of the neighbors of `v`:
-    `nbrs H (e.toFun v) = (nbrs G v).image e.toFun` (§9 P2's method).
+    `neighborhood H (e.toFun v) = (neighborhood G v).image e.toFun` (§9 P2's method).
   - P3 [ex, easy] so the degrees agree, by `card_image_of_injective` with P1 and P2.
 
   The whole compiled as `Iso.degree_eq` (18 lines); the split statements are proposed. If the
@@ -798,7 +829,7 @@ and swapping gives the other orientation of each.
 **Supplied, general**, each practiced in §9 and §13: `card_filter`, `Fintype.sum_prod_type`,
 `card_union_of_disjoint`, `card_image_of_injective`, `Prod.swap_injective`,
 `Finset.Subset.antisymm`, the membership lemmas. **Supplied, about graphs**: symmetry of `G.Adj`
-(`h.symm`); the student's own `nbrs_eq_neighborFinset` (§3 P3, with
+(`h.symm`); the student's own `neighborhood_eq_neighborFinset` (§3 P3, with
 `card_neighborFinset_eq_degree`) and `ne_of_adj` (§1, through `toGraph`). **Proved by the
 student**: P1–P13; Mathlib's theorem is outside the environment.
 
@@ -898,12 +929,12 @@ P3–P6 and §4 P1.
 |---|---|---|---|---|
 | 1 | Graphs | 12 | §1, 11 | `define_is_adjacency` (+1, decision 22) |
 | 2 | Simple Graphs in Mathlib | 6 | §2, 3 | three applications (+3, decision 25) |
-| 3 | Neighborhoods and Degree | 8 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21) |
+| 3 | Neighborhoods and Degree | 9 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21); counting the even numbers (+1, decision 26) |
 | 4 | Connectivity | 9 | §9, 8 | moved earlier; Rosen's vocabulary from §10; the isolated vertex (+1, decision 21) |
 | 5 | Bipartite Graphs and Two-Colorings | 10 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| | **first part** | **56** | | |
+| | **first part** | **57** | | |
 | 8 | Euler and Hamilton Paths | 4 | §10, 4 | — |
 | 9 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
 | 10 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
@@ -912,7 +943,7 @@ P3–P6 and §4 P1.
 | 13 | Finite Sums | 4 | §4, 4 | — |
 | 14 | The Handshaking Theorem | 13 | §6, 11 (+1 optional) | the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **100** | **78 (+1)** | +22, of which decisions 22 and 25 give 4: the splits (+8, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **101** | **78 (+1)** | +23, of which decisions 22, 25 and 26 give 5: the splits (+8, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
 
 ## The goal
 
@@ -1121,6 +1152,18 @@ graded from its starting code, and the prose's claims.
     is not `⊤` (an equation of graphs, `top_adj`). Each was tested against `simp`, `aesop`,
     `decide` and `exact?` (rule 16); statements Mathlib's lemmas close alone (`Sᶜᶜ = S`,
     `S ≤ ⊤`, `compl_le_compl`) were not used. §2 has 6 problems.
+26. 2026-11-27, **the vibe-proving review of §2 and §3**: the author asked for §1's review of
+    2026-11-17 (the LeanPIMS26 "Vibe Proving" rubric, five alternatives per `grind` spec, one
+    isolated editor per problem, at most three rounds) on §2 and §3, adding problems where needed
+    (`.lake/polya/reviews/graphtheory/vibe23/`). Before the rounds: `nbrs` became `neighborhood`
+    (Rosen's word and the concept's; §3's slugs follow, since §3 was never published), and §2's
+    `Graph.toSimpleGraph_le_complete` became `…_le_completeGraph` (its slug stays: §2 is
+    published); `neighborhood`'s spec accepts Mathlib's `G.neighborFinset v` and a filter of
+    `univ.erase v`; `evensBelow`'s description says the set is taken from `range n`, since a
+    correct `image` form fails any spec `grind` can prove; the degree concept gives Rosen's
+    definition (edges at a vertex) before the neighborhood's size; and `card_evens_below_le`
+    is added, so the degree bound's four counting lemmas arrive two at a time (the round's editor
+    also replaced `card_univ` and `Fintype.card_fin` by Mathlib's one `card_fin`).
 
 ## The prompts that produced this plan
 
