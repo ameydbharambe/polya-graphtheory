@@ -291,9 +291,12 @@ The first part (§1–§7):
 | `reachable_closed` (library module) | §4 P7 (prose, docstring) | §4 P7 | §4 P9 |
 | `connectedComponentMk`, `ConnectedComponent.eq` | §4 P8 | §4 P8 | §4 P9 |
 | trail, path, circuit, cycle, with Rosen's names (the words: §4's `walk` introduction); `IsTrail`, `IsPath`, `IsCircuit`, `IsCycle` (the Lean: a §8 preamble, decision 23) | §4, prose; §8 | §8 P2 | — |
-| `if … then … else`, `by_cases`, `if_pos`, `if_neg` | §5 P7 (a parallel case in its preamble) | §5 P7 | §5 P9 |
-| `Fin.ext_iff`; `isLt` as a hypothesis | §5 P7 (preamble, on `Fin 2`) | §5 P8 | §11 P1 |
-| `IsProperColoring`, `Coloring.mk`, `Colorable` | §5 P5–P6 | §5 P9 | §10 P1 |
+| `if … then … else`, `by_cases`, `if_pos`, `if_neg`, through `simp only` inside a `fun` applied to a vertex (where `rw` does not find the `if`) | §5 P7 (a parallel case in its preamble) | §5 P7 | §5 P9 |
+| `not_not` | §5 P4 (preamble) | §5 P4 | — |
+| `Colorable` (Mathlib's definition shown), `⟨col⟩` | §5 E3 (`p4_colorable_two`) | §5 E3 | §10 P1 |
+| `Fin.ext_iff`; `isLt` as a hypothesis | §11, before P1 (§5 does not need them: `omega` reads `Fin 2` directly, §5 round 1) | §11 P1 | §11 P1 |
+| `IsProperColoring`, `Coloring.mk` | §5 P5–P6 | §5 P6 (`Coloring.mk`), P9 (`IsProperColoring`) | §10 P1 |
+| `Coloring.valid` (`col.valid h`) | §5 P10b (`not_colorable_two_of_forall_not_is_bipartition`) | §5 P10b | §10 P1 |
 | `[DecidablePred P]` | §5 P9 (the `DecidableRel` of §3, for a predicate) | §5 P9 | — |
 | `Iff.trans` | §5 P10 (preamble) | §5 P10 | §6 P5 |
 | `Iso.toRelIso`, `≃g`, `SimpleGraph.Iso.degree_eq` (supplied) | §6 P3 preamble | §6 P3 | — |
@@ -332,8 +335,8 @@ hypotheses, `lt_trichotomy`, `Sym2`, `match` on walks, `induction` (only inside 
 `reachable_closed`), `interval_cases`, `push_neg`.
 
 Hazards left for the section builds [P]: §3 P7 named four counting lemmas at once, on mathematics
-P6 gives (met by §3 P1b, decision 26); §5 P7 brings `if`, `by_cases` and `if_pos`/`if_neg` together (no new mathematics); §5 P8
-is the first required use of `Fin.ext_iff`, shown in P7's preamble; §9 P2 meets `image` and
+P6 gives (met by §3 P1b, decision 26); §5 P7 brings `if`, `by_cases` and `if_pos`/`if_neg` together (no new mathematics); §5 needs
+no `Fin.ext_iff` (`omega` reads `Fin 2`), so §11 P1 is its first use; §9 P2 meets `image` and
 finite-set `ext` together (its preamble works an `ext` on `filter` first).
 
 ## The sections
@@ -651,12 +654,11 @@ on `cycle 2`.
   - P6 [def, easy] `toColoring`, the handoff to Mathlib's `G.Coloring (Fin k)` (§12 P2 before).
   - P7 [warm-up, medium] the parity coloring `fun v => if v.val % 2 = 0 then 0 else 1` of
     `cycle (2m + 1)` is proper. The mathematics is P3's; the new Lean is `if … then … else`,
-    `by_cases` and `if_pos`/`if_neg`, shown on a parallel case in the preamble, with `Fin.ext_iff`
-    on `Fin 2` for P8. Replaces §12 P3 before (even cycles `Colorable 2` through Mathlib).
+    `by_cases` and `if_pos`/`if_neg`, shown on a parallel case in the preamble. Replaces §12 P3 before (even cycles `Colorable 2` through Mathlib).
     Scratch-compiled; `decide` and `simp [IsProperColoring, cycle]; omega` fail.
   - P8 [ex, medium] a proper two-coloring gives a bipartition:
-    `IsProperColoring G 2 c → IsBipartition G (fun v => c v = 0)`, by `Fin.ext_iff` and the
-    bound `isLt` of §1 P5's `Fin` block. Scratch-compiled; it also closes by
+    `IsProperColoring G 2 c → IsBipartition G (fun v => c v = 0)`, by `omega`, which reads
+    `Fin 2` directly (as built; the entry had `Fin.ext_iff` and `isLt`). Scratch-compiled; it also closes by
     `grind [IsProperColoring, IsBipartition]`, which STYLE.md accepts (`grind` given the
     problem's own definitions).
   - P9 [ex, medium] a bipartition whose sides are decidable (`[DecidablePred P]`) gives the proper
@@ -672,8 +674,41 @@ on `cycle 2`.
 
 10 problems. Gate 3: P2, P3, P10 (the first section to use the cycle encoding). In §11: the
 complete bipartite graphs and the fact that every vertex of a cycle has two neighbors; neither is
-needed here. Hazards: P7 brings three pieces of Lean together, though no new mathematics; P8 is
-the first required use of `Fin.ext_iff`, which P7's preamble shows.
+needed here. Hazards: P7 brings three pieces of Lean together, though no new mathematics; P8
+closes by `omega` on `Fin 2` (round 1), so §5 needs no `Fin.ext_iff`.
+
+**As built** (2026-11-28). `MyContent/GraphTheory/Bipartition.lean` (the name avoids Mathlib's
+`…SimpleGraph.Bipartite`, which this subject never imports), 14 problems in three concepts.
+`bipartite` ("Bipartite Graphs", the hexagon with its sides filled and open): `define_is_bipartition`
+(`IsBipartition G P := ∀ u v, G.Adj u v → (P u ↔ ¬ P v)`; spec by `unfold` and `grind`, accepting
+`¬ (P u ↔ P v)`, `(P u ∧ ¬ P v) ∨ (¬ P u ∧ P v)` and implicit binders, rejecting `P u → ¬ P v`),
+`define_cycle` (`cycle n : SimpleGraph (Fin (n + 3))`, adjacency
+`i.val + 1 = j.val ∨ j.val + 1 = i.val ∨ (i.val = 0 ∧ j.val = n + 2) ∨ (j.val = 0 ∧ i.val = n + 2)`;
+spec `grind [cycle, SuccAdj]`, accepting the disjuncts in any order and a form through `SuccAdj`,
+rejecting the path without its closing edge), `cycle_two_mul_add_one_is_bipartition` (`cycle_two_mul_add_one_isBipartition`; named `cycle_is_bipartition` until the vibe-proving review, BP3: the old name claimed every cycle graph),
+E2 `star_is_bipartition` (`@kind example`), `is_bipartition_iff_of_adj_of_adj`
+(`IsBipartition.iff_of_adj_of_adj`, P4, by `rw` and `not_not`); `two_coloring` ("Two-Colorings",
+`path4` colored 0, 1, 0, 1): `define_is_proper_coloring` (`IsProperColoring`, spec as P1's),
+`cycle_two_mul_add_one_is_proper_coloring` (P7, renamed with P3), `is_bipartition_of_is_proper_coloring` (P8, three lines, closed
+by `omega`), `is_proper_coloring_of_is_bipartition` (P9, `[DecidablePred P]`),
+`define_to_coloring` (P6, moved to just before its first use, round 1; `toColoring c h :=
+SimpleGraph.Coloring.mk c (fun hadj => h _ _ hadj)`, spec `rfl` on a vertex), E3 `p4_colorable_two`
+(`P4.colorable_two`, Mathlib's `Colorable 2` through `toColoring` and P9, `@kind example`);
+`odd_cycle` ("Odd Cycles", the five-cycle), which carries the `@goal` (moved from §4's
+`component`): `cycle_two_not_bipartite` (a block whose `@given` is `cycle 2`'s `DecidableRel`
+instance), P10b `not_colorable_two_of_forall_not_is_bipartition` (a graph with no bipartition is
+not `Colorable 2`, through `col.valid` and P8; added 2026-11-29 at the author's request so that every
+student proves the bipartition argument: on a concrete graph counting colors with `omega` proves
+the same, since a proper two-coloring and a bipartition carry the same information, while for an
+abstract `G` known only to have no bipartition there is nothing to count), E1
+`top_three_not_colorable_two` (Mathlib's `⊤` on `Fin 3` is not `Colorable 2`, through P10b and
+P4; `@kind example`; counting colors still proves it, and is accepted; round 1 replaced
+`top_three_not_bipartite`, which repeated P10's shape). The graphs are "cycle graphs" throughout, since §4 made a cycle a walk (round 1). The vibe-proving review (2026-11-29, `.lake/polya/reviews/graphtheory/vibe5/SCORES.md`, 139/139 after two rounds) renamed P3 and P7 (their names claimed every cycle graph), made the titles "Even Cycle Graphs …" and "The Cycle Graph on Five Vertices Is Not Bipartite", and E3's "The Path Is Two-Colorable in Mathlib"; P2 says `cycle 0` is the triangle. Departures:
+P7 and P9 rewrite the `if` with `simp only [if_pos h, if_neg h']`, since `rw` does not see inside
+`(fun v => …) u`, which P7's preamble says, and close with `omega`; P8 states `hne : ¬ c u = c v`
+so that `Ne` is not needed; the descriptions of P1 and P5 name the expected form (`↔`, explicit
+`u v`), which later problems rely on (round 1); P4 introduces `not_not`; three applications added (decision 28), none drawing a new graph
+(the star, `P4` and the triangle are drawn in §1–§3).
 
 ### §6. Isomorphism
 
@@ -701,7 +736,7 @@ by two invariants, degree and bipartiteness, the second where every degree agree
   - P5 [ex, medium] agreeing degrees do not make graphs isomorphic: with `twoTriangles` given (two
     disjoint triangles on `Fin 6`), it is not isomorphic to the hexagon `cycle 3`, though both
     have six vertices, six edges and every degree 2. The hexagon is bipartite (§5 P3), P4 would
-    carry its bipartition across, and a triangle, like §5 P10's five-cycle, has none (§5 P4).
+    carry its bipartition across, and a triangle, like §5 P10's cycle graph on five vertices, has none (§5 P4).
     Scratch-compiled. New, decision 21; it makes an exercise of what decision 18 left to prose.
 
 5 problems (§8 P1, P2 and P5 before, and two new; §8 P3–P4 there are now §12).
@@ -940,7 +975,7 @@ each lemma's dependencies:
 | the handshaking theorem (§14) | P1–P8 as listed | §9, §13, §3 P3, §1 `ne_of_adj` | P9, a `calc` of P6, the partition, P8 and P7 |
 | degrees of `G` and `Gᶜ` (§11) | P4 disjoint neighborhoods; P5 their union is `univ.erase v` | P4: `compl_adj`. P5: `by_cases`, `ne_of_adj` | P6: `card_union_of_disjoint` and §3 P7's count |
 | degree under isomorphism (§12) | P1 the map is injective; P2 neighbors go to neighbors, as an image | P1: `left_inv`. P2: `map_adj`, §9 P2's method | P3: `card_image_of_injective`, or prose if one step |
-| bipartite iff two-colorable (§5) | P8 colorings to bipartitions; P9 bipartitions with decidable sides to colorings | P8: `Fin.ext_iff`. P9: `if`, `by_cases` (P7) | prose: Mathlib's `Colorable 2` through `toColoring` |
+| bipartite iff two-colorable (§5) | P8 colorings to bipartitions; P9 bipartitions with decidable sides to colorings | P8: `omega` on `Fin 2`. P9: `if`, `by_cases` (P7) | prose: Mathlib's `Colorable 2` through `toColoring` |
 | the degree bound and its sharpness (§3) | P6 no vertex is its own neighbor | P6: §1's `ne_of_adj` through `toGraph` | P7 the count; P8 the reverse inclusion in `⊤` |
 
 Not split [P]: every vertex of a cycle has two neighbors (§11 P1, 10 lines in three parallel
@@ -979,10 +1014,10 @@ P3–P6 and §4 P1.
 | 2 | Simple Graphs in Mathlib | 7 | §2, 3 | three applications (+3, decision 25); one more (+1, decision 28) |
 | 3 | Neighborhoods and Degree | 11 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21); counting the even numbers (+1, decision 26); the star network (+2, decision 28) |
 | 4 | Connectivity | 13 | §9, 8 | moved earlier; Rosen's vocabulary from §10; the isolated vertex (+1, decision 21); `fin_cases` split from connectedness (+1, §4 As built); three applications (+3, decision 28) |
-| 5 | Bipartite Graphs and Two-Colorings | 10 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition |
+| 5 | Bipartite Graphs and Two-Colorings | 14 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition; three applications (+3, decision 28); the bridge from no bipartition to no two-coloring (+1, 2026-11-29) |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| | **first part** | **65** | | |
+| | **first part** | **69** | | |
 | 8 | Euler and Hamilton Paths | 4 | §10, 4 | — |
 | 9 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
 | 10 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
@@ -991,7 +1026,7 @@ P3–P6 and §4 P1.
 | 13 | Finite Sums | 4 | §4, 4 | — |
 | 14 | The Handshaking Theorem | 13 | §6, 11 (+1 optional) | the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **109** | **78 (+1)** | +31 (decision 28's seven applications among them), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **113** | **78 (+1)** | +35 (decision 28's applications among them, three of them §5's), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
 
 ## The goal
 

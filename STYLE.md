@@ -90,3 +90,20 @@ only this repository needs. Read both before writing.
   unfold a graph built with `where` (decision 28, review of the application problems).
 - An application problem (plan decision 28) carries `@kind example`: Polya infers `example` only
   for a block with a `@given`, several targets, or directives alone.
+- A definition problem whose check accepts several forms says in its description which form to
+  write, when later problems rely on the reference's form: `IsBipartition` stated with `↔` and
+  explicit `u v`, since later references apply `h u v huv` and take `.mp` (§5 round 1, where two
+  students wrote a disjunction and failed later).
+- A term the course has fixed in one sense keeps it everywhere a student reads: prose, titles,
+  and compounds. §4 made a *cycle* a walk, so the graphs are *cycle graphs*, and neither "Even
+  Cycles Are Bipartite" nor "the five-cycle" may name one (§5 vibe-proving review, after round 1
+  of §5's review fixed the prose and missed three titles and three compounds).
+- A theorem's name claims no more than its statement: `cycle_isBipartition`, stated for
+  `cycle (2 * m + 1)` only, read as every cycle graph, false for the triangle; it is
+  `cycle_two_mul_add_one_isBipartition` (§5 vibe-proving review, BP3).
+- A family of graphs whose vertex count is not its parameter (`cycle n` on n + 3 vertices,
+  `star n` on n + 2) is defined with a worked instance and the rule for the count: `star 3` with
+  its figure; `cycle 0` the triangle, `cycle 3` the cycle graph on six vertices, and the cycle
+  graph on k vertices is `cycle (k - 3)`. A later problem on a member such as
+  `cycle (2 * m + 1)` then states its vertex count in a sentence of its own (the author, after
+  §5's review, found problem 51's description unclear without one).

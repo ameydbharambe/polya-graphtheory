@@ -2,6 +2,7 @@ import MyContent.GraphTheory.Graphs
 import MyContent.GraphTheory.SimpleGraphs
 import MyContent.GraphTheory.Degree
 import MyContent.GraphTheory.Connectivity
+import MyContent.GraphTheory.Bipartition
 /-! @subject graphtheory
 @title Graph Theory
 

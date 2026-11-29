@@ -362,7 +362,6 @@ theorem star_connected (n : ℕ) : (star n).Connected := by
 @concept component
 @title Components
 @kind theorem
-@goal
 A graph that is not connected falls into pieces. The *component* of a vertex `v` consists of the
 vertices reachable from `v`. Rosen's *connected component* is a graph: these vertices, with the
 edges between them. A walk can be reversed, and two walks joined, so two vertices lie in the same

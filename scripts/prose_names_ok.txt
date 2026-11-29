@@ -3,3 +3,5 @@ define_succ_graph: loopless  # a field of Graph, which this problem's `where` fi
 succ_graph_no_triangle: Adj  # the field of Graph that the prose's `d.Adj u v` names (moved here from path4_adj_zero_iff, decision 28)
 define_complete_graph: loopless  # a field of Graph, named in the prose about the given emptyGraph
 define_to_graph: Graph.ne_of_adj  # §1's theorem (problem 5), named as what the way back is for; not offered as a route, and through `toGraph` it holds, `(toGraph S).ne_of_adj h`
+define_cycle: loopless  # a field of SimpleGraph, which this problem's `where` fills in
+define_to_coloring: valid  # the argument of SimpleGraph.Coloring.mk, shown in this problem's #check
