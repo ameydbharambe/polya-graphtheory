@@ -201,7 +201,7 @@ of it [P, at the author's request].
 
 | notion | the student defines | the correspondence, proved by the student | supplied | Mathlib's used later? |
 |---|---|---|---|---|
-| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction and practised in §2's applications (decision 25); no later preamble shows the `rfl`, since no proof needs it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ⊥ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
+| graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction and practised in §2's applications (decision 25); no later preamble shows the `rfl`, since no proof needs it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
 | neighborhood (§3) [P: a definition, not a structure] | `neighborhood G v := univ.filter (G.Adj v)` | `neighborhood_eq_neighborFinset` (§3 P3); the degree `#(neighborhood G v)` is Mathlib's `G.degree v` by `card_neighborFinset_eq_degree`, shown in prose | `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | yes |
 | bipartite (§5) | `IsBipartition G P` | §5 P8–P9: a proper two-coloring gives a bipartition; a bipartition with decidable sides gives a proper two-coloring | `Colorable`, `Coloring.mk` | as `Colorable 2`, in §5's prose |
 | coloring (§5) | `IsProperColoring G k c` | `toColoring` (§5 P6) | `Coloring.mk`, `Colorable` | yes, §10 |
@@ -257,7 +257,7 @@ The first part (§1–§7):
 |---|---|---|---|
 | `structure`, `where` instances; type parameters and implicit arguments | §1 P1a (`{V : Type}`, braces); §1 P2 (`structure`, field binders; `where`: §1 P3) | §1 P3 | §1 P5; §6 P1 |
 | `simp only [d] at h ⊢`, `⊢`; a negation as a function to `False` | §1 P3 | §1 P3 | §1 P5 |
-| `simp only [d]` unfolding a graph built with `where` | §1 P6 | §1 P6 | §5 P3 (unfolding `cycle`) |
+| `simp only [d]` unfolding a graph built with `where` | §1 E1 (`succ_graph_no_triangle`, decision 28; it was §1 P6's before decision 28) | §1 P6 | §2 P3b (`path4_ne_top`) |
 | `intro` and `.1`/`.2` through a definition | §1 P10, P11 | §1 P11 | §3 P4 |
 | two-input proposition-valued functions `ℕ → ℕ → Prop` (a relation) | §1 P1 preamble, on `≤` | §1 P1 | §1 P1 |
 | relation properties, symmetric and irreflexive; a simple graph | §1, the `graph` concept's introduction, with loops, multiple edges and *simple* | §1 P1a (`IsAdjacency`); §1 P2 (the structure's fields) | §1 P3 |
@@ -265,29 +265,32 @@ The first part (§1–§7):
 | `cases` on a structure and on an equation between structures; equal proofs | §2 P3 (the pattern on `Fin 4`) | §2 P3 | — |
 | `SimpleGraph`, the `Std.Symm`/`Std.Irrefl` fields (`class` blocks), a field of a field | §2 P1 (P2: `.irrefl`) | §2 P2 | §3 P3 |
 | `SimpleGraph.Adj.symm`, `.ne` (`h.symm`, `h.ne` on an adjacency) | §3 P6's preamble | §3 P6 | §3 P6 |
-| `⊤ ᶜ ≤` as Mathlib's names for §1's constructions | §2's introduction | §2 P1b (`≤`, `∀ ⦃u v⦄`), P1c (`ᶜ`, `SimpleGraph.compl_adj`), P3b (`⊤`, `SimpleGraph.top_adj`) | §3 P4 (`≤`); §3 P8 (`⊤`) |
+| `⊤ ᶜ ≤` as Mathlib's names for §1's constructions | §2's introduction | §2 P1b (`≤`, `∀ ⦃u v⦄`), P1c (`ᶜ`, `SimpleGraph.compl_adj`), P3b (`⊤`, `SimpleGraph.top_adj`), E1 (`ᶜ`, `compl_adj`, decision 28) | §3 P4 (`≤`); §3 P8 (`⊤`) |
 | `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2 | §3 P6 | §11 P5; §14 P3 |
 | `Finset`, `range`, `filter`, `mem_filter`, `#(s)` (the grader refuses `#` before a bare name) | §3 P1 | §3 P2 | §3 P5 |
 | `rw [d]` unfolding a definition | §3 P1 (on `atLeastThreeBelow`) | §3 P2–P5 | §3 P4 |
 | `univ`; `mem_univ` | §3 P2; §3 P5 | §3 P5 | §3 P6 |
 | `⊆` on finite sets, proved by membership | §3's `finite_set` introduction (`A ⊆ B`); §3 P1 (preamble, `atLeastThreeBelow n ⊆ range n`) | §3 P4 | §3 P6 |
-| `[DecidableRel G.Adj]` arguments; a given `instance` for a concrete graph | §3, prose; the instance in §4 P1 | §3 P2 | §6 P2 |
+| `[DecidableRel G.Adj]` arguments; a given `instance` for a concrete graph | §3, prose; the instance first in §3 E1 (`star n`, decision 28), then §4 P1 | §3 P2 | §6 P2 |
 | `neighborFinset_eq_filter` | §3 P3 | §3 P3 | — |
 | `G.degree v` as `#(neighborhood G v)` (`card_neighborFinset_eq_degree`, by name only in §14) | §3 P7, in words | §14 P6 | §14 P6 |
 | `#check`; `card_le_card`, `card_range` | §3 P1b (decision 26) | §3 P1b | §3 P7 |
 | `mem_erase`, `card_erase_of_mem`, `card_fin` (`Finset.card_fin`, decision 26) | §3 P6–P7 (prose names them) | §3 P7 | §3 P8 |
-| `decide` for a fact about named vertices | §4 P1 (adjacency steps) | §4 P2 | §6 P3 (degrees, shown in its preamble) |
-| `Walk.nil`, `Walk.cons`, type ascriptions | §4 P1 | §4 P1 | §7 P3 |
-| `Reachable` as `Nonempty (Walk …)`: `⟨w⟩`, `obtain ⟨w⟩` | §4 P1 | §4 P2 | §4 P5 |
-| `Walk.reverse` | §4 P2 | §4 P2 | §4 P6 |
-| `Walk.append`, `length_append` | §4 P3 | §4 P3 | §7 P1 |
-| `getVert`, `getVert_zero`, `adj_getVert_succ`; `revert`, `generalize`, then `decide` over a vertex | §4 P4 | §4 P5 | §7 P4–P5 |
+| `decide` for a fact about named vertices | §4 P1 (adjacency steps) | §4 P1 | §4 P5b |
+| `Walk.nil`, `Walk.cons`, type ascriptions | §4 P1 | §4 P1 | §4 P5b |
+| `Nonempty`; `Reachable` as `Nonempty (Walk …)`: `⟨w⟩` | §4 P1 | §4 P1 | §4 P5b |
+| `obtain ⟨w⟩` on a reachability | §4 P2 | §4 P2 | §4 P5 |
+| `Walk.reverse` | §4 P2 | §4 P2 | §4 P3 |
+| `Walk.append`, `length_append`, `length_reverse` | §4 P3 | §4 P3 | §7 P1 |
+| `getVert`, `getVert_zero`, `adj_getVert_succ` | §4 P4 | §4 P4 | §4 P5 |
+| `revert`, `generalize`, then `decide` over a vertex (moved from §4 P4, which uses §1's `path4_adj_zero_iff`) | §7, before P5 | §7 P5 | — |
 | `Walk.eq_of_length_eq_zero` (supplied) | §4 P5, prose | §4 P5 | §7 P5 |
-| `Reachable.refl`, `.symm`, `.trans` (supplied) | §4 P6, prose | §4 P6 | — |
-| `fin_cases` | §4 P6 | §8 P1 | §8 P2 |
+| `Reachable.refl` (supplied) | §4 P5b, prose | §4 P5b | §4 E3 (`star_connected`) |
+| `Reachable.symm`, `.trans` (supplied) | §4 P6, prose | §4 P6 | §4 E3 (`star_connected`) |
+| `fin_cases` | §4 P5b | §8 P1 | §8 P2 |
 | `reachable_closed` (library module) | §4 P7 (prose, docstring) | §4 P7 | §4 P9 |
 | `connectedComponentMk`, `ConnectedComponent.eq` | §4 P8 | §4 P8 | §4 P9 |
-| `IsTrail`, `IsPath`, `IsCircuit`, `IsCycle`, with Rosen's names | §4, prose | §8 P2 | — |
+| trail, path, circuit, cycle, with Rosen's names (the words: §4's `walk` introduction); `IsTrail`, `IsPath`, `IsCircuit`, `IsCycle` (the Lean: a §8 preamble, decision 23) | §4, prose; §8 | §8 P2 | — |
 | `if … then … else`, `by_cases`, `if_pos`, `if_neg` | §5 P7 (a parallel case in its preamble) | §5 P7 | §5 P9 |
 | `Fin.ext_iff`; `isLt` as a hypothesis | §5 P7 (preamble, on `Fin 2`) | §5 P8 | §11 P1 |
 | `IsProperColoring`, `Coloring.mk`, `Colorable` | §5 P5–P6 | §5 P9 | §10 P1 |
@@ -311,11 +314,12 @@ The second part (§8–§14), which uses the rows above freely:
 | `Disjoint`, `disjoint_left` | §9 P5 | §9 P6 | §11 P4 |
 | `card_union_of_disjoint`, `mem_union` | §9 P6 | §13 P1 | §11 P6 |
 | pairs `V × V`, `.1`/`.2`, `Prod.mk.injEq`, `Prod.swap`, `Prod.swap_prod_mk`, `Prod.swap_injective` | §9 P7 | §9 P8, P10 | §14 P4 |
+| the case split `obtain h \| h : P ∨ Q := by omega` (on `u = v ∨ u ≠ v`, decision 28) | §4 E2 (`top_exists_walk_length_le_one`) | §4 E3 (`star_connected`) | — |
 | order case split: from `a ≠ b`, `obtain h \| h : a < b ∨ b < a := by omega` | §9 P9 | §9 P10 | §14 P3 |
 | `Or.inl`, `Or.inr` as terms | §9 P9 | §9 P10 | §14 P3 |
 | `Finset.Subset.antisymm` | §9, prose after P11 | §14 P9 | — |
 | `Fintype.card_le_of_injective` (supplied) | §10 P2 | §10 P2 | — |
-| `compl_adj` | §11 P4, prose | §11 P4 | §11 P5 |
+| `compl_adj` | §2 P1c (block) | §2 E1; §11 P4 | §11 P5 |
 | `calc` | §13 P1 | §13 P4 | §14 P6 |
 | `∑` over a `Finset` and over `Fin n`; `if … then 1 else 0`; `card_filter` | §13 P2 | §13 P4 | §14 P6 |
 | double sums: `Fintype.sum_prod_type` | §13 P3 | §13 P4 | §14 P6 |
@@ -394,11 +398,14 @@ graph is, builds one, and proves facts from its two axioms.
   has `G`'s adjacency (by `by_contra`; `by_cases` moves to §5 P3); P11 [ex, medium] complementing
   reverses the subgraph relation (decision 15). Compiled.
 
-12 problems (11 before decision 22, which added P1a; the other numbers are unchanged). Gate 3:
+Application (decision 28, `@kind example`): E1 `succ_graph_no_triangle`, after P4: the successor graph has
+no triangle (the term defined in its preamble).
+
+13 problems (11 before decision 22, which added P1a, and 12 before decision 28; the other numbers are unchanged). Gate 3:
 P2, P6, P10. §1's build also writes
 `MyContent/GraphLemmas.lean`.
 
-**As built** (2026-11-15; P1a 2026-11-26). `MyContent/GraphTheory/Graphs.lean`, 12 problems in 6
+**As built** (2026-11-15; P1a 2026-11-26). `MyContent/GraphTheory/Graphs.lean`, 13 problems in 6
 concepts: `adjacency` (`define_succ_adj`: `SuccAdj`); `graph` (`define_is_adjacency`:
 `IsAdjacency`; `define_graph`: `structure Graph (V : Type)`
 with `Adj : V → V → Prop`, `symm : ∀ {u v : V}, Adj u v → Adj v u`, `loopless : ∀ v : V, ¬ Adj v
@@ -415,6 +422,7 @@ Lean. `define_empty` and `le_complete` were cut and `compl_le_compl` added (deci
 lemma if a rewrite is needed there. `MyContent.GraphLemmas` holds `GraphTheory.reachable_closed`
 and is in every section's imports from §1; it sets `linter.style.header false`, since Mathlib's
 header linter asks for a Mathlib copyright notice.
+Decision 28 (2026-11-28) adds `succ_graph_no_triangle` (`succGraph_no_triangle`, `@kind example`) after `ne_of_adj`, in `graph`; it now carries the paragraph on `simp only [d]` unfolding a graph built with `where`, and `path4_adj_zero_iff` keeps a one-line back-reference to it.
 
 ### §2. Simple Graphs in Mathlib
 
@@ -436,16 +444,19 @@ The handoff [R: rule 17]. Outcome: the student reads Mathlib's `SimpleGraph` as 
     rewritten and `SimpleGraph.top_adj`): §1's complete graph and P3's equality of graphs, applied
     (decision 25).
 
-6 problems (3 before decision 25).
+Application (decision 28, `@kind example`): E1 `succ_graph_compl_triangle`, last: in Mathlib's complement of
+the translated successor graph, 0, 2 and 4 form a triangle.
 
-**As built** (2026-11-26). `MyContent/GraphTheory/SimpleGraphs.lean`, 6 problems in one concept,
+7 problems (3 before decision 25, 6 before decision 28).
+
+**As built** (2026-11-26). `MyContent/GraphTheory/SimpleGraphs.lean`, 7 problems in one concept,
 `mathlib_graph` ("Simple Graphs in Mathlib"), which now carries the `@goal` (moved from §1's
 `complement`): `define_to_simple_graph` (`Graph.toSimpleGraph`, fields `⟨fun _ _ h => G.symm h⟩` and
 `⟨fun v h => G.loopless v h⟩`); `define_to_graph` (`toGraph`, root namespace of the subject, argument
 `S`, fields `S.symm.symm _ _ h` and `S.loopless.irrefl v h`, decision 24); `to_simple_graph_injective` (`Graph.toSimpleGraph_injective`, implicit
 `{G H}`); and the applications of decision 25, `to_simple_graph_le_complete`
 (`Graph.toSimpleGraph_le_completeGraph`), `path4_compl_adj_zero`, `path4_ne_top`, in the order P1, P1b,
-P1c, P2, P3, P3b. Departures: P3's reference is `cases G`, `cases H`, `cases h`, `rfl`, shown once on a
+P1c, P2, P3, P3b, E1 (`succ_graph_compl_triangle`, decision 28). Departures: P3's reference is `cases G`, `cases H`, `cases h`, `rfl`, shown once on a
 parallel case over `Fin 4`, so P3 brings one new device (`cases` on a structure and on an equation
 between structures) where the entry had three (`cases`, `subst`, `congrArg`). The parallel case
 is an equation `Fin.mk a ha = Fin.mk b hb`, so `cases` on an equation between two structures is
@@ -455,6 +466,7 @@ correspondences `ᶜ`, `⊤`, `≤` are named in the concept's introduction (`�
 (decision 25), and no proof in §3 needs the `rfl` (§3 round 1, F9). The round trips are not shown: no
 problem needs them, and `toGraph` is not in P3's context. The specs of P1 and P2 accept the adjacency in
 either order. The concept's figure is `Graph V` and `SimpleGraph V` with the two translations.
+Decision 28 (2026-11-28) adds `succ_graph_compl_triangle` (`succGraph_compl_triangle`, `@kind example`), last.
 
 ### §3. Neighborhoods and Degree
 
@@ -504,13 +516,18 @@ concept).
     other. It returns to §1's `completeGraph`, which §2 names Mathlib's `⊤` (with
     `SimpleGraph.top_adj`, §2 P3b). Scratch-compiled; `simp [neighborhood]` fails.
 
-9 problems. Not posed [R: rule 16]: a vertex has degree 0 exactly when it has no neighbor (closes
+Applications (decision 28, `@kind example`), after P8: `star n` (hub 0 joined to every other vertex of
+`Fin (n + 2)`, Rosen 10.2 Example 16's star topology, K_{1,n+1}) and its `DecidableRel` instance are
+`@given`s of E1 `star_leaf_neighbor` (a leaf's only neighbor is the hub); E2
+`card_neighborhood_star_hub` (the hub, a vertex `u` with `u.val = 0`, has degree n + 1).
+
+11 problems (9 before decision 28). Not posed [R: rule 16]: a vertex has degree 0 exactly when it has no neighbor (closes
 by `simp [neighborhood]`, and by `simp` with Mathlib's `degree_eq_zero_iff_notMem_support`);
 degree grows with the subgraph relation (Mathlib's `degree_le_of_le`, a one-token wrapper);
 Mathlib's `degree` of `⊤` (closes by `simp`; P8 asks it of the student's `neighborhood`). The
 hazard of P7 naming four counting lemmas at once is met by P1b (decision 26).
 
-**As built** (2026-11-27). `MyContent/GraphTheory/Degree.lean`, 9 problems in three concepts,
+**As built** (2026-11-27). `MyContent/GraphTheory/Degree.lean`, 11 problems in three concepts,
 with `open Finset` at file level (a student's `range`, `univ`, `#` pass `check.py` unprefixed):
 `finite_set` (`define_evens_below`: `evensBelow`; `card_evens_below_le`: `card_evensBelow_le`),
 `neighborhood` (`define_neighborhood`: `neighborhood`, on `G : SimpleGraph (Fin n)` with
@@ -532,6 +549,7 @@ Mathlib's `h.symm`, `h.ne` as well (decision 24). Mathlib's `G.degree v` is name
 `#(neighborhood G v)`; the theorem `card_neighborFinset_eq_degree` waits for §14. The spec of P1
 accepts `2 ∣ k`, `Even k` and `k % 2 ≠ 1`; that of P2 the adjacency in either order, Mathlib's
 `G.neighborFinset v`, and a filter of `univ.erase v`.
+Decision 28 (2026-11-28) adds, last, in `degree`: `star_leaf_neighbor` (a block whose `@given`s are `star n`, adjacency `(i.val = 0 ∨ j.val = 0) ∧ i.val ≠ j.val` on `Fin (n + 2)`, and its `DecidableRel` instance; `mem_neighborhood_star_leaf`) and `card_neighborhood_star_hub` (the hub as `u` with `hu : u.val = 0`), both `@kind example`. The `@goal` moved on to §4.
 
 ### §4. Connectivity
 
@@ -577,7 +595,37 @@ list, to be tested with `decide` at the build before any is posed.
 - **components**: P8 [ex, easy] `0` and `1` lie in the same component of `twoEdges`; P9 [ex,
   medium] `0` and `2` lie in different ones. Compiled.
 
-9 problems (§9 before decision 18 had 8; P5 is new, decision 21). Gate 3: P1, P6, P7.
+Applications (decision 28, `@kind example`), after P7: E1 `empty_graph_fin_two_not_connected` (the translation of
+§1's `emptyGraph (Fin 2)`, by P5); E2 `top_exists_walk_length_le_one` (in Mathlib's `⊤` on `Fin n`
+every two vertices are joined by a walk of length at most 1; it introduces the split
+`obtain h | h : P ∨ Q := by omega`); E3 `star_connected` (§3's star, through the hub).
+
+13 problems (10 as first built; 9 in this entry before the build; decision 28 adds 3). Gate 3: P1, P6, P7.
+
+**As built** (2026-11-27). `MyContent/GraphTheory/Connectivity.lean`, 13 problems in three
+concepts. `walk` ("Walks"): `p4_reachable_zero_three` (a block: `P4 := path4.toSimpleGraph` and
+its `DecidableRel` instance, `fun _ _ => inferInstanceAs (Decidable (_ ∨ _))`, are `@given`s;
+`P4.reachable_zero_three`), `p4_reachable_three_zero` (`P4.reachable_three_zero`),
+`exists_closed_walk_length_two_mul`, `p4_get_vert_one` (`P4.getVert_one`),
+`not_reachable_of_forall_not_adj` (`G` explicit, `{u v}` implicit), and `p4_reachable_zero`
+(`P4.reachable_zero`, P5b); `connected` ("Connected Graphs"): `p4_connected` (`P4.connected`),
+`two_edges_not_connected` (a block: `twoEdges`, adjacency `i.val + j.val = 1 ∨ i.val + j.val = 5`,
+is a `@given`; `twoEdges_not_connected`); `component` ("Components"), which carries the `@goal`
+(moved from §3's `degree`): `two_edges_component_zero_eq_one` (a block, whose `@given` is `twoEdges`'s
+`DecidableRel` instance: P8 is the first problem whose reference uses it, round 1),
+`two_edges_component_zero_ne_two`. Each title states its fact (round 1). The vocabulary table (trail, circuit, path, cycle, with
+Rosen's names) is in the `walk` introduction; the method of a property every edge carries over is
+in the `connected` introduction, and `reachable_closed`'s statement in P7's preamble. Departures:
+P3 asks for a closed walk of twice a walk's length (`p.append p.reverse`, with `length_append` and
+`length_reverse`), not for the join of two walks, which named its own witness; P4 applies §1's
+`path4_adj_zero_iff` (Lean sees through `P4`), so `revert`, `generalize` and `decide` over a vertex
+wait for §7; P6 was split, since it brought connectedness and `fin_cases` together (rule 14): P5b
+(`P4.reachable_zero`, every vertex reachable from 0, by `fin_cases` and `Reachable.refl`) is a
+warm-up in `walk`, and P6 is `⟨h⟩` from `h : P4.Preconnected`, by `.symm` and `.trans` through 0;
+P7's prose does not give the property (`v.val < 2`), which is the proof's idea (rule 15); P9 opens
+with `intro h` and rewrites `at h`, so `Ne` is not needed. Gate 3: `p4_reachable_zero_three`,
+`p4_connected`, `two_edges_not_connected`.
+Decision 28 (2026-11-28) adds, in `connected` after `two_edges_not_connected`: `empty_graph_fin_two_not_connected` (`emptyGraph_fin_two_not_connected`), `top_exists_walk_length_le_one` (on `Fin n`; it introduces `obtain h | h : P ∨ Q := by omega`), `star_connected` (the hub named by `obtain ⟨u, hu⟩ : ∃ u : Fin (n + 2), u.val = 0`), all `@kind example`.
 
 ### §5. Bipartite Graphs and Two-Colorings
 
@@ -919,7 +967,7 @@ Checked for each section against the ones before it; the bridges, with what they
 | §6 isomorphism, §9 images | §12 the invariant proved | §12 P2 |
 | §9, §13 counting | §14 the theorem stated in §3 | §14 P6, P9 |
 
-No gap found without a bridge. §2 (6 problems) is a handoff whose `rfl` correspondences are prose
+No gap found without a bridge. §2 (7 problems) is a handoff whose `rfl` correspondences are prose
 (the author's first review: "Do not artificially lengthen a definitional proof"); its uses are §3
 P3–P6 and §4 P1.
 
@@ -927,14 +975,14 @@ P3–P6 and §4 P1.
 
 | § | title | problems | before decision 18 | change |
 |---|---|---|---|---|
-| 1 | Graphs | 12 | §1, 11 | `define_is_adjacency` (+1, decision 22) |
-| 2 | Simple Graphs in Mathlib | 6 | §2, 3 | three applications (+3, decision 25) |
-| 3 | Neighborhoods and Degree | 9 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21); counting the even numbers (+1, decision 26) |
-| 4 | Connectivity | 9 | §9, 8 | moved earlier; Rosen's vocabulary from §10; the isolated vertex (+1, decision 21) |
+| 1 | Graphs | 13 | §1, 11 | `define_is_adjacency` (+1, decision 22); an application (+1, decision 28) |
+| 2 | Simple Graphs in Mathlib | 7 | §2, 3 | three applications (+3, decision 25); one more (+1, decision 28) |
+| 3 | Neighborhoods and Degree | 11 | §3 P1; §5 P1–P2 | neighborhoods and a degree bound replace `deg` and its handoff (+4); the bound attained in `⊤` (+1, decision 21); counting the even numbers (+1, decision 26); the star network (+2, decision 28) |
+| 4 | Connectivity | 13 | §9, 8 | moved earlier; Rosen's vocabulary from §10; the isolated vertex (+1, decision 21); `fin_cases` split from connectedness (+1, §4 As built); three applications (+3, decision 28) |
 | 5 | Bipartite Graphs and Two-Colorings | 10 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| | **first part** | **57** | | |
+| | **first part** | **65** | | |
 | 8 | Euler and Hamilton Paths | 4 | §10, 4 | — |
 | 9 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
 | 10 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
@@ -943,7 +991,7 @@ P3–P6 and §4 P1.
 | 13 | Finite Sums | 4 | §4, 4 | — |
 | 14 | The Handshaking Theorem | 13 | §6, 11 (+1 optional) | the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **101** | **78 (+1)** | +23, of which decisions 22, 25 and 26 give 5: the splits (+8, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **109** | **78 (+1)** | +31 (decision 28's seven applications among them), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
 
 ## The goal
 
@@ -1164,6 +1212,34 @@ graded from its starting code, and the prose's claims.
     definition (edges at a vertex) before the neighborhood's size; and `card_evens_below_le`
     is added, so the degree bound's four counting lemmas arrive two at a time (the round's editor
     also replaced `card_univ` and `Fintype.card_fin` by Mathlib's one `card_fin`).
+27. 2026-11-28, **the vibe-proving review of §4**: the author asked for the same review on §4
+    (`.lake/polya/reviews/graphtheory/vibe4/`). §4 defines nothing and no reference uses `grind`,
+    so each problem's evidence is two or three alternative solutions and a wrong control, with
+    `decide`, `aesop` and `exact?` alone tried for rule 16 (all fail). Before the rounds (§4 is
+    unpublished, so slugs follow names): `exists_closed_walk_length` became
+    `exists_closed_walk_length_two_mul` and `twoEdges_component_zero_one` became
+    `twoEdges_component_zero_eq_one` (BP3); `P4.reachable_zero_three` begins ` := by` (BP6); the
+    `connected` introduction says Rosen asks only for walks between distinct vertices, since his
+    graphs always have a vertex (10.1, Definition 1), and the `component` introduction that Rosen's
+    connected component is a graph, these vertices with the edges between them; §4 round
+    3's three wording suggestions were taken. Round 1's editors (one per problem) scored all ten
+    at 11/11; merged: P28's worked example walks 1 to 0, sharing no step with the answer, and the
+    `connected` introduction's "an empty graph" (§1's edgeless graph) became "a graph with no
+    vertices". A targeted editor pass on the changes since §4's clean round 3 then found both
+    Rosen sentences inexact (Rosen's graphs are never empty; his subgraphs drop vertices, §1's do
+    not) and confirmed that P37 needs the relation between components and reachability: both
+    sentences were rewritten as above, and P37 kept (the author, 2026-11-28).
+28. 2026-11-28, **application problems**: the author found the subject almost all definitions and
+    theorems ("between these 4 [sections] there are only 3-4 problems labeled as examples from the
+    37 problems") and asked for example problems, "application problems where you use the concepts
+    you just learned such as the mathlib library equivalent and use them to solve a problem which
+    will be a proof", reviewed as the others were. Polya labels a problem `example` when its block
+    has a `@given`, several targets, or only directives, or when it says `@kind example`; these
+    carry `@kind example`. The author chose seven (§1 one, §2 one, §3 two, §4 three; the entries
+    above), with a new given, the star network of §3. Two were restated at the build, since one
+    tactic closed them (rule 16): Mathlib's `⊥` on two vertices (`not_connected_bot`) became the
+    translation of §1's `emptyGraph`, and "`⊤` is connected" (`simp`) became "every two vertices of
+    `⊤` are at most one step apart". Reviewed under `.lake/polya/reviews/graphtheory/vibeEx/`.
 
 ## The prompts that produced this plan
 

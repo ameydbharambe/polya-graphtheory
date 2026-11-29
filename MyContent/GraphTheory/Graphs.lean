@@ -231,6 +231,30 @@ theorem Graph.ne_of_adj {V : Type} (G : Graph V) {u v : V} (h : G.Adj u v) : u �
   rw [e] at h
   exact G.loopless v h
 
+/--
+@problem succ_graph_no_triangle
+@title The Successor Graph Has No Triangle
+@concept graph
+@kind example
+@difficulty easy
+@preamble
+Three vertices form a *triangle* when each is adjacent to the other two, as three machines are
+when each is linked to both others. In the successor graph a number is adjacent only to the
+numbers one above and one below it, and the successor graph has no triangle.
+
+A graph built with `where` is a definition like any other, so `simp only [d]` unfolds it too:
+`d.Adj u v` becomes the relation its field `Adj` gives, with any definition inside it still
+folded.
+@description
+Show that if `a` is adjacent to `b` and `b` to `c` in `succGraph`, then `a` is not adjacent to
+`c`.
+-/
+theorem succGraph_no_triangle (a b c : ℕ) (hab : succGraph.Adj a b) (hbc : succGraph.Adj b c) :
+    ¬ succGraph.Adj a c := by
+  intro hac
+  simp only [succGraph, SuccAdj] at hab hbc hac
+  omega
+
 /-!
 @concept finite_graph
 @title Finite Graphs
@@ -296,9 +320,7 @@ example (i j : Fin 4) : path4.Adj i j ↔ SuccAdj i.val j.val := by
 @concept finite_graph
 @difficulty easy
 @preamble
-A graph built with `where` is a definition like any other, so `simp only [d]` unfolds it too:
-`d.Adj u v` becomes the relation its field `Adj` gives, with any definition inside it still
-folded.
+A graph built with `where` unfolds with `simp only`, as the successor graph does.
 
 Two elements of `Fin n` are equal exactly when their values are equal, and `omega` uses this: it
 proves `i = j` from `i.val = j.val`, and the converse.

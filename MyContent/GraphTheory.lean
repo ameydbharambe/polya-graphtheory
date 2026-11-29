@@ -1,6 +1,7 @@
 import MyContent.GraphTheory.Graphs
 import MyContent.GraphTheory.SimpleGraphs
 import MyContent.GraphTheory.Degree
+import MyContent.GraphTheory.Connectivity
 /-! @subject graphtheory
 @title Graph Theory
 

@@ -201,4 +201,23 @@ theorem path4_ne_top : path4.toSimpleGraph ≠ ⊤ := by
   simp only [Graph.toSimpleGraph, path4, SuccAdj] at h02
   omega
 
+/--
+@problem succ_graph_compl_triangle
+@title The Complement of the Successor Graph Has a Triangle
+@concept mathlib_graph
+@kind example
+@difficulty easy
+@preamble
+The successor graph has no triangle, but its complement has many. In Mathlib's complement of the
+translated successor graph, 0, 2 and 4 are pairwise adjacent: no two of them differ by one.
+Mathlib's `SimpleGraph.compl_adj` states the adjacency of a complement.
+@description
+Show that 0, 2 and 4 form a triangle in the complement of `succGraph.toSimpleGraph`.
+-/
+theorem succGraph_compl_triangle :
+    succGraph.toSimpleGraphᶜ.Adj 0 2 ∧ succGraph.toSimpleGraphᶜ.Adj 2 4 ∧
+      succGraph.toSimpleGraphᶜ.Adj 0 4 := by
+  simp only [SimpleGraph.compl_adj, Graph.toSimpleGraph, succGraph, SuccAdj]
+  omega
+
 end GraphTheory

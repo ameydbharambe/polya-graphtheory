@@ -71,3 +71,18 @@ only this repository needs. Read both before writing.
 - A concept brief (`brief.py`) lists no earlier subject here, since the student's first course is
   outside this library: add `plans/STUDENT_BACKGROUND.md`'s Assumed list to every brief before a
   writer reads it, or the writer teaches `Prop`, `def` and `fun` from scratch (§1, 2026-11-24).
+- A theorem of the library module `MyContent.GraphLemmas` is named, where a problem first needs it,
+  with where it comes from ("This subject's library proves the theorem `reachable_closed`, which
+  you use and never prove"): shown as a bare statement, it left two students unsure whether to
+  prove it, which needs induction on walks (§4 round 1).
+- A `@given` goes in the block of the first problem whose *reference* uses it, since a problem's
+  context holds only what its reference uses: `twoEdges`'s `DecidableRel` instance, given with
+  `twoEdges_not_connected`, whose reference never calls `decide`, was missing from the context of
+  `twoEdges_component_zero_ne_two`, where the route by `decide` the prose offered failed (§4
+  round 1; it is now given with `twoEdges_component_zero_eq_one`).
+- A problem inserted among published ones may become the first to rely on a device a later
+  problem explains: move the explanation into the inserted problem, and leave the later one a
+  back-reference. `succ_graph_no_triangle`, placed before `path4_adj_zero_iff`, was the first to
+  unfold a graph built with `where` (decision 28, review of the application problems).
+- An application problem (plan decision 28) carries `@kind example`: Polya infers `example` only
+  for a block with a `@given`, several targets, or directives alone.

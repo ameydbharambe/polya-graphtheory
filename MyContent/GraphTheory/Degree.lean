@@ -207,7 +207,6 @@ theorem not_adj_of_neighborhood_eq {n : ℕ} (G : SimpleGraph (Fin n)) [Decidabl
 @concept degree
 @title Degree
 @kind definition
-@goal
 The *degree* of a vertex is the number of edges at it. In a simple graph each of these edges joins
 it to a different neighbor, so the degree is the size of its neighborhood. In the
 graph where `v` is joined to `a`, `b` and `c`, and `c` to `d`, the vertex `v` has degree 3, `c`
@@ -291,6 +290,68 @@ theorem card_neighborhood_top {n : ℕ} (v : Fin n) : #(neighborhood ⊤ v) = n 
     exact ⟨mem_univ w, hw.1.symm⟩
   have h2 := card_le_card hsub
   rw [card_erase_of_mem (mem_univ v), card_fin] at h2
+  omega
+
+/-!
+@problem star_leaf_neighbor
+@title A Leaf of a Star Has Only the Hub as Neighbor
+@concept degree
+@kind example
+@difficulty medium
+@preamble
+A *star* network has one hub linked to every other machine, and no other links, as a home
+network has around its router. `star n`, given below, is the star on the vertices 0, …, n + 1
+with hub 0: two vertices are adjacent when they differ and one of them has value 0. Its instance
+lets Lean decide adjacency, as `neighborhood` requires. A vertex other than the hub is a *leaf*.
+@description
+Show that the only neighbor of a leaf `v` of `star n` is the hub: a vertex `w` is in the
+neighborhood of `v` exactly when the value of `w` is 0.
+-/
+
+/-- @given -/
+def star (n : ℕ) : SimpleGraph (Fin (n + 2)) where
+  Adj i j := (i.val = 0 ∨ j.val = 0) ∧ i.val ≠ j.val
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+instance (n : ℕ) : DecidableRel (star n).Adj := fun _ _ => inferInstanceAs (Decidable (_ ∧ _))
+
+theorem mem_neighborhood_star_leaf {n : ℕ} {v : Fin (n + 2)} (hv : v.val ≠ 0) (w : Fin (n + 2)) :
+    w ∈ neighborhood (star n) v ↔ w.val = 0 := by
+  rw [neighborhood, mem_filter]
+  simp only [star]
+  constructor
+  · intro h
+    omega
+  · intro h
+    exact ⟨mem_univ w, by omega⟩
+
+/-! @end -/
+
+/--
+@problem card_neighborhood_star_hub
+@title The Hub of a Star Has Degree n + 1
+@concept degree
+@kind example
+@difficulty medium
+@preamble
+The hub of `star n` is linked to all the other n + 1 vertices, so it attains the bound of
+`card_neighborhood_le`. Here the hub is a vertex `u` whose value is 0.
+@description
+Show that the hub of `star n` has degree n + 1.
+-/
+theorem card_neighborhood_star_hub (n : ℕ) (u : Fin (n + 2)) (hu : u.val = 0) :
+    #(neighborhood (star n) u) = n + 1 := by
+  have h1 := card_neighborhood_le (star n) u
+  have hsub : univ.erase u ⊆ neighborhood (star n) u := by
+    intro w hw
+    rw [mem_erase] at hw
+    rw [neighborhood, mem_filter]
+    simp only [star]
+    exact ⟨mem_univ w, by omega⟩
+  have h2 := card_le_card hsub
+  rw [card_erase_of_mem (mem_univ u), card_fin] at h2
   omega
 
 end GraphTheory
