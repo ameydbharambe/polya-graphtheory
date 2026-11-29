@@ -345,7 +345,8 @@ vertices, `0` to `4`:
 `cycle 2` is the cycle graph on five vertices, and its instance, given below, lets `decide` prove
 an adjacency of it. Your `IsBipartition.iff_of_adj_of_adj` is cited by dot notation,
 `h.iff_of_adj_of_adj h1 h2` for `h : IsBipartition G P`. Two equivalences chain: for
-`e1 : a ↔ b` and `e2 : b ↔ c`, `e1.trans e2 : a ↔ c`.
+`e1 : a ↔ b` and `e2 : b ↔ c`, `e1.trans e2 : a ↔ c`. Chained around the ring, the
+equivalences make `P 0` equivalent to its own negation.
 @description
 Show that no property `P` of the vertices of `cycle 2` is a bipartition of it.
 -/
