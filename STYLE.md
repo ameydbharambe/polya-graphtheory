@@ -52,7 +52,11 @@ only this repository needs. Read both before writing.
   introduction is as long as its definition, example and figure need.
 - Every concept's introduction has a figure, of any size (the author, 2026-11-25: the student has
   never met graph theory, and a graph is a picture); polya-author's other figure rules hold, and a
-  problem's preamble has none. Each idea is drawn once in a section, so a particular graph that
+  problem's preamble has none, with one exception: an application problem (`@kind example`)
+  that brings in a graph or a notion not drawn before draws it in its preamble, after the sentence
+  that names it, so the student sees what they are working with (the author, 2026-11-28: the
+  triangle of `succ_graph_no_triangle`, the complement of `succ_graph_compl_triangle`, the star
+  of `star_leaf_neighbor`). Each idea is drawn once in a section, so a particular graph that
   shows the notion (the successor row shows adjacency, `path4` a finite graph) is its figure, and
   no general one is added beside it. `define_is_adjacency`, split from `define_graph` when the
   figure stood in the problems, stays: it is the step from the two properties to Lean, before

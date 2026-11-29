@@ -208,8 +208,14 @@ theorem path4_ne_top : path4.toSimpleGraph ≠ ⊤ := by
 @kind example
 @difficulty easy
 @preamble
-The successor graph has no triangle, but its complement has many. In Mathlib's complement of the
-translated successor graph, 0, 2 and 4 are pairwise adjacent: no two of them differ by one.
+The successor graph has no triangle, but its complement has many: there, two numbers are
+adjacent when they differ by more than one. Here is the complement on the numbers 0 to 4:
+```tikz Five circles 0 to 4 on a pentagon, two joined when their numbers differ by more than one.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\foreach \i in {0, 1, 2, 3, 4} \node[v] (v\i) at ({90 - 72*\i}:1.3) {\i};
+\draw (v0) -- (v2) (v0) -- (v3) (v0) -- (v4) (v1) -- (v3) (v1) -- (v4) (v2) -- (v4);
+\end{tikzpicture}
+```
 Mathlib's `SimpleGraph.compl_adj` states the adjacency of a complement.
 @description
 Show that 0, 2 and 4 form a triangle in the complement of `succGraph.toSimpleGraph`.

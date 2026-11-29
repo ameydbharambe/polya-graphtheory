@@ -239,8 +239,15 @@ theorem Graph.ne_of_adj {V : Type} (G : Graph V) {u v : V} (h : G.Adj u v) : u â
 @difficulty easy
 @preamble
 Three vertices form a *triangle* when each is adjacent to the other two, as three machines are
-when each is linked to both others. In the successor graph a number is adjacent only to the
-numbers one above and one below it, and the successor graph has no triangle.
+when each is linked to both others. Here `a`, `b` and `c` form one:
+```tikz Three dots a, b and c, each joined to the other two.
+\begin{tikzpicture}[p/.style={circle, fill, inner sep=1.5pt}]
+\node[p, label=left:a] (a) at (0, 0) {}; \node[p, label=right:b] (b) at (1.6, 0) {};
+\node[p, label=above:c] (c) at (0.8, 1.2) {};
+\draw (a) -- (b) (b) -- (c) (c) -- (a); \end{tikzpicture}
+```
+In the successor graph a number is adjacent only to the numbers one above and one below it, and
+the successor graph has no triangle.
 
 A graph built with `where` is a definition like any other, so `simp only [d]` unfolds it too:
 `d.Adj u v` becomes the relation its field `Adj` gives, with any definition inside it still

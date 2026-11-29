@@ -300,9 +300,16 @@ theorem card_neighborhood_top {n : ℕ} (v : Fin n) : #(neighborhood ⊤ v) = n 
 @difficulty medium
 @preamble
 A *star* network has one hub linked to every other machine, and no other links, as a home
-network has around its router. `star n`, given below, is the star on the vertices 0, …, n + 1
-with hub 0: two vertices are adjacent when they differ and one of them has value 0. Its instance
-lets Lean decide adjacency, as `neighborhood` requires. A vertex other than the hub is a *leaf*.
+network has around its router. A vertex other than the hub is a *leaf*. `star n`, given below, is
+the star on the vertices 0, …, n + 1 with hub 0: two vertices are adjacent when they differ and
+one of them has value 0. Its instance lets Lean decide adjacency, as `neighborhood` requires.
+Here is `star 3`, with hub 0 and leaves 1, 2, 3 and 4:
+```tikz Circle 0 in the middle joined to circles 1, 2, 3 and 4 around it, with no other edges.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\node[v] (h) at (0, 0) {0};
+\foreach \i/\a in {1/45, 2/135, 3/225, 4/315} \node[v] (v\i) at (\a:1.4) {\i};
+\draw (h) -- (v1) (h) -- (v2) (h) -- (v3) (h) -- (v4); \end{tikzpicture}
+```
 @description
 Show that the only neighbor of a leaf `v` of `star n` is the hub: a vertex `w` is in the
 neighborhood of `v` exactly when the value of `w` is 0.
