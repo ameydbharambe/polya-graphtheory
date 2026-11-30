@@ -102,7 +102,6 @@ theorem twoEdges_dist_not_triangle :
 @concept shortest_walks
 @title Shortest Walks
 @kind theorem
-@goal
 A walk from `u` to `v` whose length is the distance from `u` to `v` is a *shortest walk*: no walk
 between them is shorter. To know a distance exactly takes two arguments. A walk of length `k` shows
 that the distance is at most `k`, and one walk is enough. To show that the distance is at least

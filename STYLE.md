@@ -118,3 +118,9 @@ only this repository needs. Read both before writing.
   in the student's answer by a pattern ending in a word boundary, which never matches after
   `'`, so a given named `P4'` failed every answer, the reference among them ("the problem provides
   `P4'` in its starting code"; §6, renamed `otherPath`; the fix to the publisher was handed over).
+- A reference proof uses only devices the student has met, since the reveal shows it as the proof to
+  write: `refine` is on `STUDENT_BACKGROUND.md`'s "not assumed" list and no problem has taught it, so
+  a reference builds a conjunction with `have` and `⟨…, …⟩`; the tactic `;` and a vertex written
+  `⟨k, h⟩` inside an `omega` step are avoided too (name the vertex first, §4's
+  `star_connected`). Specs, which the student never sees, may use anything (§8 round 2, four
+  references).

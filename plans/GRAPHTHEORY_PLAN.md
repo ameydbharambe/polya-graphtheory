@@ -315,7 +315,7 @@ The first part (§1–§8):
 | `Iso.toRelIso`, `≃g`, `SimpleGraph.Iso.degree_eq` (supplied) | §6 P3 preamble | §6 P3 | — |
 | `e.invFun`, `right_inv`, rewriting with `map_adj` | §6 P2 (the fields the student fills) | §6 P4 | §13 P2 |
 | `dist` and its supplied lemmas; `Walk.adj_of_length_eq_one` (supplied) | §7, prose | §7 P1–P2, P5 | §7 P6 |
-| `Walk.IsCycle`, `IsPath`; `cons_isCycle_iff`, `cons_isPath_iff` on a concrete walk | §8 P3 preamble | §8 P3 | §8 P4 |
+| `Walk.IsCycle` (the student never proves a walk a cycle: the library's `isCycle_triangle` does, §8 As built) | §8 P1 preamble | §8 P3 | §8 P5 |
 | `Walk.mapLe`, `IsCycle.mapLe` (a walk carried into a larger graph) | §8 P5 preamble | §8 P5 | — |
 | `noCycle_of_rank` (library module) | §8 P6 (prose, docstring) | §8 P6 | §8 P7 |
 | `Fin.ext` (two vertices equal by value) | §8 P7 preamble | §8 P7 | §12 P1 |
@@ -909,6 +909,32 @@ the level of a vertex of a rooted tree is its distance from the root (§7).
 the student's `Digraph`). Probe: `plans/probes/Trees.lean`, which compiles every statement and
 reference above except P10, and the library criterion's proof.
 
+**As built** (2026-11-29). `MyContent/GraphTheory/Trees.lean`, 12 problems in four concepts; the
+library module `MyContent.GraphLemmas` gains `noCycle_of_rank` and `isCycle_triangle`. `tree`
+("Trees", a tree on six vertices): `define_is_acyclic` (`IsAcyclic G := ∀ v (c : G.Walk v v),
+¬ c.IsCycle`; spec by `unfold` and `grind`, accepting `¬ ∃`, `→ False`, implicit `v`; rejecting
+`IsPath` and `∃`), `define_is_tree` (`IsTree G := G.Connected ∧ IsAcyclic G`, either order),
+`not_is_acyclic_of_triangle` (`not_isAcyclic_of_triangle`, through the library's
+`isCycle_triangle`), E `top_three_not_is_tree`, `is_acyclic_of_le` (`IsAcyclic.of_le`, by
+`Walk.mapLe` and `IsCycle.mapLe`), E `p4_is_tree` (`P4.isTree`, the rank `v.val`), E `star_is_tree`
+(`star_isTree`, the rank `min v.val 1`, so no `if`; `omega` closes `a = b` in `Fin`); `spanning_tree`
+("Spanning Trees", the cycle graph on four vertices with three edges thick): `define_is_spanning_tree`
+(`IsSpanningTree T G := T ≤ G ∧ IsTree T`), E `p4_is_spanning_tree_cycle_one` (`P4` is a spanning tree
+of `cycle 1`; it was `⊤` until round 1, where `⟨le_top, P4.isTree⟩` closed it); `rooted_tree` ("Rooted
+Trees", the tree drawn in levels): E `star_dist_hub_leaf` (rooted at the hub, every other vertex is
+at distance 1, by §7's `dist_eq_one_iff_adj`); `directed_graph` ("Directed Graphs", three vertices
+with arrows and a loop; the `@goal`, moved from §7's `shortest_walks`): `define_in_neighborhood`
+(`inNeighborhood D v := univ.filter (fun u => D.Adj u v)`, rejecting the out-neighborhood; the
+one-field `structure Digraph` a `@given` of its block since round 1, its definition teaching
+nothing [R: STYLE.md, one-token definitions]), E `dpath_unique_in_neighbor`
+(`dpath_exists_unique_inNeighbor`: every vertex but the root has exactly one in-neighbor, its
+parent; `dpath n` and its instance given; it was a membership `↔` until round 1, which `simp` with
+the definitions closed).
+Departures: P3's cycle check is the library's `isCycle_triangle`, since proving a walk a cycle by
+`cons_isCycle_iff` shows the student `Sym2` edges, which the course never teaches; the star's rank
+is `min v.val 1`, which `omega` reads, where an `if` left `True ∨ …` goals `omega` cannot close.
+Graded alternatives and controls: `.lake/polya/reviews/graphtheory/trees8-alts/`.
+
 ### §9. Euler and Hamilton Paths
 
 Rosen 10.5, the first section of the course's second part (decision 21). Outcome: the student
@@ -1155,8 +1181,8 @@ P3–P6 and §4 P1.
 | 5 | Bipartite Graphs and Two-Colorings | 14 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition; three applications (+3, decision 28); the bridge from no bipartition to no two-coloring (+1, 2026-11-29) |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| 8 | Trees | 13 | — | new (decision 29): trees, spanning trees, rooted trees; directed graphs, brief |
-| | **first part** | **82** | | |
+| 8 | Trees | 12 | — | new (decision 29): trees, spanning trees, rooted trees; directed graphs, brief (13 planned; `Digraph` became a given at the build) |
+| | **first part** | **81** | | |
 | 9 | Euler and Hamilton Paths | 4 | §10, 4 | — |
 | 10 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
 | 11 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
@@ -1164,10 +1190,10 @@ P3–P6 and §4 P1.
 | 13 | Isomorphism Invariants | 3 | §8 P3–P4 | degree under isomorphism in two (+1) |
 | 14 | The Handshaking Theorem | 17 | §6, 11 (+1 optional); §4, 4 | finite sums merged in as its first concept, S1–S4 (decision 29; §13 until then); the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **126** | **78 (+1)** | +48: §8 Trees (+13, decision 29), and +35 before it (decision 28's applications among them, three of them §5's), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **125** | **78 (+1)** | +47: §8 Trees (+12, decision 29), and +35 before it (decision 28's applications among them, three of them §5's), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
 
-§1–§6, 63 problems, are built and published (v19, 2026-11-29); 63 remain: §7 (6), §8 (13), and the
-second part (44).
+§1–§7, 69 problems, are built and published (v20, 2026-11-29); 56 remain: §8 (12) and the second
+part (44).
 
 ## The goal
 

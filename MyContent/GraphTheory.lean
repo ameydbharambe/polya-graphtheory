@@ -5,6 +5,7 @@ import MyContent.GraphTheory.Connectivity
 import MyContent.GraphTheory.Bipartition
 import MyContent.GraphTheory.Isomorphism
 import MyContent.GraphTheory.Distance
+import MyContent.GraphTheory.Trees
 /-! @subject graphtheory
 @title Graph Theory
 
