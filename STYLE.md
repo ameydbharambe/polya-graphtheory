@@ -12,7 +12,7 @@ only this repository needs. Read both before writing.
   loads `DegreeSum`, Mathlib's handshaking theorem, which the student proves; neither does the
   library module `MyContent.GraphLemmas`, whose imports reach every section's environment too.
 - A cycle's adjacency is written without `%` by a variable (`omega` cannot reason about it): the
-  path plus the closing edge, on `Fin (n + 3)`.
+  path graph plus the closing edge, on `Fin (n + 3)`.
 - Bipartitions and closed sets of vertices are predicates `V → Prop`, never `Set V`.
 - `push_neg` is deprecated in this Mathlib: write `push Not`, or avoid it. `interval_cases` is
   outside the fence; split small cases with `obtain h | h : … := by omega`.
@@ -97,7 +97,13 @@ only this repository needs. Read both before writing.
 - A term the course has fixed in one sense keeps it everywhere a student reads: prose, titles,
   and compounds. §4 made a *cycle* a walk, so the graphs are *cycle graphs*, and neither "Even
   Cycles Are Bipartite" nor "the five-cycle" may name one (§5 vibe-proving review, after round 1
-  of §5's review fixed the prose and missed three titles and three compounds).
+  of §5's review fixed the prose and missed three titles and three compounds). The same holds of
+  *path*: §4 made a path a walk, so `path4`, `P4` and `otherPath` are *path graphs*, the term §1's
+  `finite_graph` introduction defines, and every title says "The Path Graph …" (§6 round 1, the
+  editor; the author, 2026-11-29). Where a term changes, the prose says so at the change, naming
+  the Lean the student can look back at: §4's `walk` introduction says that `path4` and `P4` keep
+  the name *path graph* now that a path is a walk, and §6 calls `P4` "your `path4` translated to
+  Mathlib".
 - A theorem's name claims no more than its statement: `cycle_isBipartition`, stated for
   `cycle (2 * m + 1)` only, read as every cycle graph, false for the triangle; it is
   `cycle_two_mul_add_one_isBipartition` (§5 vibe-proving review, BP3).
@@ -107,3 +113,7 @@ only this repository needs. Read both before writing.
   graph on k vertices is `cycle (k - 3)`. A later problem on a member such as
   `cycle (2 * m + 1)` then states its vertex count in a sentence of its own (the author, after
   §5's review, found problem 51's description unclear without one).
+- A `@given` declaration's name ends in a letter or a digit, never a prime: the grader finds a given
+  in the student's answer by a pattern ending in a word boundary, which never matches after
+  `'`, so a given named `P4'` failed every answer, the reference among them ("the problem provides
+  `P4'` in its starting code"; §6, renamed `otherPath`; the fix to the publisher was handed over).

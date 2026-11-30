@@ -45,7 +45,9 @@ name of its own, and books disagree on the names. We follow Mathlib:
 | cycle | is a circuit repeating no vertex but its ends | (no name) |
 
 Rosen's *Discrete Mathematics and Its Applications* calls every walk a path, so its "simple path"
-is a trail here, not a path.
+is a trail here, not a path. Since a path is now a walk, the graph `path4` of the first section
+and `P4`, its translation to Mathlib below, keep the name *path graph*: their edges form one path
+through all their vertices.
 -/
 
 /-!
@@ -179,7 +181,7 @@ theorem not_reachable_of_forall_not_adj {V : Type} (G : SimpleGraph V) {u v : V}
 
 /--
 @problem p4_reachable_zero
-@title Every Vertex of the Path Is Reachable from 0
+@title Every Vertex of the Path Graph Is Reachable from 0
 @concept walk
 @difficulty easy
 @preamble
@@ -219,7 +221,7 @@ from one with the property has it.
 
 /--
 @problem p4_connected
-@title The Path Is Connected
+@title The Path Graph Is Connected
 @concept connected
 @difficulty medium
 @preamble

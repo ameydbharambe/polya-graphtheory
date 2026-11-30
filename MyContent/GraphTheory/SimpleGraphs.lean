@@ -101,7 +101,7 @@ theorem Graph.toSimpleGraph_le_completeGraph {V : Type} (G : Graph V) :
 
 /--
 @problem path4_compl_adj_zero
-@title The Complement of the Path in Mathlib
+@title The Complement of the Path Graph in Mathlib
 @concept mathlib_graph
 @difficulty easy
 @preamble
@@ -183,7 +183,7 @@ theorem Graph.toSimpleGraph_injective {V : Type} {G H : Graph V}
 
 /--
 @problem path4_ne_top
-@title The Path Is Not Complete
+@title The Path Graph Is Not Complete
 @concept mathlib_graph
 @difficulty medium
 @preamble

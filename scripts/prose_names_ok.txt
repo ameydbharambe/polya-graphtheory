@@ -5,3 +5,8 @@ define_complete_graph: loopless  # a field of Graph, named in the prose about th
 define_to_graph: Graph.ne_of_adj  # §1's theorem (problem 5), named as what the way back is for; not offered as a route, and through `toGraph` it holds, `(toGraph S).ne_of_adj h`
 define_cycle: loopless  # a field of SimpleGraph, which this problem's `where` fills in
 define_to_coloring: valid  # the argument of SimpleGraph.Coloring.mk, shown in this problem's #check
+define_iso: left_inv  # a field of Iso, which this problem's description asks the student to define
+define_iso: right_inv  # a field of Iso, which this problem's description asks the student to define
+define_iso: map_adj  # a field of Iso, which this problem's description asks the student to define
+define_iso: toFun  # a field of Iso, which this problem's description asks the student to define
+define_iso: invFun  # a field of Iso, which this problem's description asks the student to define

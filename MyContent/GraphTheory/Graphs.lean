@@ -270,9 +270,9 @@ The graphs of a network of machines or of the people in a room have finitely man
 does every graph we can draw in full. A graph is *finite* when it has finitely many vertices. The
 graph `succGraph` that you defined is not: its vertices are all the natural numbers.
 
-The *path on four vertices* has the vertices 0, 1, 2 and 3, and joins 0 to 1, 1 to 2, and 2 to 3:
-two vertices are adjacent when they differ by one, as in `succGraph`. Its two ends, 0 and 3, have
-one neighbor each, and the vertices 1 and 2 have two:
+The *path graph on four vertices* has the vertices 0, 1, 2 and 3, and joins 0 to 1, 1 to 2, and
+2 to 3: two vertices are adjacent when they differ by one, as in `succGraph`. Its two ends, 0 and
+3, have one neighbor each, and the vertices 1 and 2 have two:
 ```tikz Four circles numbered 0 to 3 in a row, each joined by a line to the next.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \foreach \i in {0, 1, 2, 3} \node[v] (v\i) at (1.2*\i, 0) {\i};
@@ -282,7 +282,7 @@ one neighbor each, and the vertices 1 and 2 have two:
 
 /-!
 @problem define_path4
-@title The Path on Four Vertices
+@title The Path Graph on Four Vertices
 @concept finite_graph
 @difficulty easy
 @preamble

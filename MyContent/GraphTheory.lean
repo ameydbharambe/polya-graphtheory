@@ -3,6 +3,7 @@ import MyContent.GraphTheory.SimpleGraphs
 import MyContent.GraphTheory.Degree
 import MyContent.GraphTheory.Connectivity
 import MyContent.GraphTheory.Bipartition
+import MyContent.GraphTheory.Isomorphism
 /-! @subject graphtheory
 @title Graph Theory
 

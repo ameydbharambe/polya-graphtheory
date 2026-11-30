@@ -66,10 +66,10 @@ example {V : Type} (G : SimpleGraph V) (P : V → Prop) :
 @difficulty medium
 @preamble
 The cycle graph `cycle n` has the n + 3 vertices of `Fin (n + 3)`, so at least three. Its edges
-are those of the path on 0, …, n + 2, each number joined to the next, and one more, joining
+are those of the path graph on 0, …, n + 2, each number joined to the next, and one more, joining
 n + 2 back to 0. So `cycle 0` is the triangle on 0, 1, 2, and `cycle 3` is the cycle graph on
 six vertices, 0 to 5, with 5 joined back to 0. The cycle graph on k vertices is `cycle (k - 3)`.
-State adjacency over `.val`, as for the path on four vertices, with `+`, `=`, `∧` and `∨`:
+State adjacency over `.val`, as for `path4`, with `+`, `=`, `∧` and `∨`:
 `omega` cannot reason about `%` by a variable such as `n + 3`. The fields `symm` and `loopless`
 are built as in your translation of graphs to Mathlib's, with `omega` proving each.
 @description
@@ -295,7 +295,7 @@ example {V : Type} {G : SimpleGraph V} {k : ℕ} (c : V → Fin k) (h : IsProper
 
 /--
 @problem p4_colorable_two
-@title The Path Is Two-Colorable in Mathlib
+@title The Path Graph Is Two-Colorable in Mathlib
 @concept two_coloring
 @kind example
 @difficulty medium
@@ -322,7 +322,6 @@ theorem P4.colorable_two : P4.Colorable 2 := by
 @concept odd_cycle
 @title Odd Cycles
 @kind theorem
-@goal
 Along a walk in a bipartite graph the sides alternate, so after an odd number of steps a walk is
 on the other side from where it started. A cycle graph with an odd number of vertices has a cycle
 of odd length, so it has no bipartition, and no proper two-coloring. In fact a graph is bipartite
