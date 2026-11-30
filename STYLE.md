@@ -16,8 +16,9 @@ only this repository needs. Read both before writing.
 - Bipartitions and closed sets of vertices are predicates `V → Prop`, never `Set V`.
 - `push_neg` is deprecated in this Mathlib: write `push Not`, or avoid it. `interval_cases` is
   outside the fence; split small cases with `obtain h | h : … := by omega`.
-- A fact about one named vertex of a small graph is checked by `revert`, `generalize`, then
-  `decide` over the vertex; a problem never consists of that alone (rule 16).
+- A fact about every vertex of a small graph is checked by `decide` on the statement with the
+  vertex bound, `∀ m, …` (taught in §6's `define_iso_p4`), not by `revert` and `generalize`,
+  which no problem teaches; a problem never consists of that alone (rule 16; §7 round 1).
 - `G.dist u v` is `0` when `v` cannot be reached from `u`: say so before a problem could trip on
   it.
 - A route the prose offers is compiled exactly as the prose states it, with nothing added: "`simp

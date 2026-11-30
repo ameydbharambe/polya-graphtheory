@@ -10,3 +10,5 @@ define_iso: right_inv  # a field of Iso, which this problem's description asks t
 define_iso: map_adj  # a field of Iso, which this problem's description asks the student to define
 define_iso: toFun  # a field of Iso, which this problem's description asks the student to define
 define_iso: invFun  # a field of Iso, which this problem's description asks the student to define
+define_cycle: path4  # §1's definition, named as the Lean the student looks back at (the author, 2026-11-29: say where a name changes)
+exists_adj_adj_of_length_eq_two: getVert, getVert_zero, adj_getVert_succ  # Mathlib's, met in §4's p4_get_vert_one; the reference uses them by dot notation

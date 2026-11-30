@@ -128,7 +128,6 @@ def isoP4 : Iso P4 otherPath where
 @concept invariant
 @title Invariants
 @kind theorem
-@goal
 An isomorphism carries every feature of a graph that does not depend on the names of its
 vertices: the number of vertices, the number of edges, being connected, being bipartite. Such a
 feature is an *invariant*. An isomorphism also keeps degrees: each vertex has the degree of its
