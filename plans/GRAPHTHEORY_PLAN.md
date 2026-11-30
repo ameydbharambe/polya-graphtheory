@@ -326,8 +326,8 @@ The second part (§9–§14), which uses the rows above freely:
 | item | shown | practised | required |
 |---|---|---|---|
 | `IsHamiltonian`, `IsHamiltonianCycle`; `isCycle_def`, `isTrail_def` | §9 P1 | §9 P1, P2 | — |
-| `Even` | §9 P3 | §9 P3 | §14 P10 |
-| `IsEulerian`, `even_degree_iff`, `card_filter_odd_degree` (supplied) | §9, prose | §9 P3 | §9 P4 |
+| `Even` (decided for a number by `decide`) | §9 P4 | §9 P4 | §14 P10 |
+| `IsEulerian`, `even_degree_iff` (supplied; `card_filter_odd_degree` not used, §9 As built) | §9 P4 preamble | §9 P4 | — |
 | `Function.Injective` | §10 P1 | §10 P3 | §11 P1 |
 | `ext` on finite sets (shown on `filter` first), `rintro` with `rfl` | §10 P2 | §10 P4, P7 | §10 P10 |
 | `image`, `mem_image`, `refine` with `?_` | §10 P2 | §10 P4, P7 | §13 P2 |
@@ -956,6 +956,23 @@ Ore (decision 10).
   degree is 3 (§3 P8), so four vertices have odd degree. Compiled.
 
 4 problems (§10 before).
+
+**As built** (2026-11-30). `MyContent/GraphTheory/Euler.lean`, 4 problems in two concepts.
+`hamilton` ("Hamilton Paths and Cycles", a square with a roof and a Hamilton cycle thick):
+E `p4_exists_hamilton_path` (`P4.exists_isHamiltonian`, a walk the student builds, its counts by
+`fin_cases`), `ring4_is_cycle` (`ring4_isCycle`; `ring4`, the walk around `cycle 1`, and `cycle 1`'s
+`DecidableRel` instance given; by `isCycle_def`, `isTrail_def` and `decide`, the edges shown as
+`s(u, v)` in one sentence), `ring4_is_hamiltonian_cycle` (`ring4_isHamiltonianCycle`, by
+`⟨ring4_isCycle, …⟩` and the tail's counts); `euler_trails` ("Euler Trails", the same graph with
+its degrees and an Euler trail from 0 to 1 in prose; the `@goal`, moved from §8's `directed_graph`):
+E `top_four_not_is_eulerian` (`top_four_not_isEulerian`). Departures: P3 (even degrees along an Euler
+circuit) is cut, since `exact?` closes it [R: rule 16], and its fact is the concept's prose; P2 is
+split in two, the cycle and then the Hamilton cycle, since together they brought the Hamilton
+definition and the list checks at once [R: rule 14]; P4 uses `even_degree_iff` at a vertex that is
+neither end of the trail, in place of `card_filter_odd_degree`, whose statement shows Mathlib's
+`{v | …}` finite-set notation, which the course never uses. `decide` cannot check
+`IsHamiltonian` or `IsCycle` directly (no instance); the counts and lists it can. Graded alternatives
+and controls: `.lake/polya/reviews/graphtheory/euler9-alts/`.
 
 ### §10. Finite Sets and Counting
 

@@ -6,6 +6,7 @@ import MyContent.GraphTheory.Bipartition
 import MyContent.GraphTheory.Isomorphism
 import MyContent.GraphTheory.Distance
 import MyContent.GraphTheory.Trees
+import MyContent.GraphTheory.Euler
 /-! @subject graphtheory
 @title Graph Theory
 

@@ -297,7 +297,6 @@ theorem star_dist_hub_leaf {n : ℕ} (u v : Fin (n + 2)) (hu : u.val = 0) (hv : 
 @concept directed_graph
 @title Directed Graphs
 @kind definition
-@goal
 A link from one web page to another runs one way: the second page need not link back. A *directed
 graph* has arrows in place of edges, and an arrow from `u` to `v` says nothing of one from `v` to
 `u`; an arrow may also run from a vertex to itself. The *in-degree* of a vertex is the number of

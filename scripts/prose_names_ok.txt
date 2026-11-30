@@ -13,3 +13,4 @@ define_iso: invFun  # a field of Iso, which this problem's description asks the 
 define_cycle: path4  # §1's definition, named as the Lean the student looks back at (the author, 2026-11-29: say where a name changes)
 exists_adj_adj_of_length_eq_two: getVert, getVert_zero, adj_getVert_succ  # Mathlib's, met in §4's p4_get_vert_one; the reference uses them by dot notation
 define_in_neighborhood: Graph  # §1's structure, named as the model a directed graph drops two properties from
+ring4_is_hamiltonian_cycle: P4.exists_isHamiltonian  # problem 82's theorem, named as the pattern to check the tail by (help that fades), not a route
