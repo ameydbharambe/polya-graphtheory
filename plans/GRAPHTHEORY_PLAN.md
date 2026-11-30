@@ -47,7 +47,7 @@ Checked against polya-subject's `SKILL.md`, `reference/plan.md`, `reference/sect
   section, after its summary. The agent commits only when told to in that session.
 - **Testing in the app** [R: SKILL.md gate 3; section.md step 12]: the first section that uses a
   running example's encoding names three of its problems for the author to solve in the app
-  before that section's commit: §1, §4, §5 and §14 here (decision 18). How (decision 11,
+  before that section's commit: §1, §4, §5, §8 and §14 here (decisions 18, 29). How (decision 11,
   settled): the author publishes the subject privately, as it stands. Verified, by reading the guide and the
   tools' code (not by publishing):
   - **Uncommitted drafts publish.** `polya publish` reads the working tree; git only supplies the
@@ -75,13 +75,15 @@ Checked against polya-subject's `SKILL.md`, `reference/plan.md`, `reference/sect
 ## What the subject is
 
 A first course in graph theory on simple graphs, ordered for an undergraduate in computer science
-(decisions 18, 21). Every section is part of the course, and the order is the priority. The first
-part, §1–§7, is what a general audience needs first: what a graph is (the student's own `Graph`),
-Mathlib's `SimpleGraph`, neighborhoods and degree, walks and connectivity, bipartite graphs and
-two-colorings, isomorphism, and distance. The second part, §8–§14, comes after it: Euler and
-Hamilton paths, counting, coloring, the special families of graphs, isomorphism invariants, finite
-sums, and the student's proof of the handshaking theorem, whose last concept is the goal ("Order
-and the goal", below). "Thorough" (decision 4) means the selected foundations treated thoroughly,
+(decisions 18, 21, 29). Every section is part of the course, and the order is the priority. The
+first part, §1–§8, is what a computer science student needs first: what a graph is (the student's
+own `Graph`), Mathlib's `SimpleGraph`, neighborhoods and degree, walks and connectivity, bipartite
+graphs and two-colorings, isomorphism, distance, and trees, with spanning trees, rooted trees and
+directed graphs (decision 29; every CS curriculum puts trees in its core). The second part,
+§9–§14, comes after it: Euler and Hamilton paths, counting, coloring, the special families of
+graphs, isomorphism invariants, and, in one long last section, finite sums and the student's proof
+of the handshaking theorem, whose last concept is the goal ("Order and the goal", below).
+Planarity, matching and hypercubes are left out (decision 29). "Thorough" (decision 4) means the selected foundations treated thoroughly,
 not every result of Rosen's chapter: a topic whose mathematics or Lean needs substantial machinery,
 long proofs or extra lessons is left out, with at most a sentence where it would naturally arise
 (decision 10). It is this library's first subject.
@@ -90,7 +92,7 @@ long proofs or extra lessons is left out, with at most a sentence where it would
 
 A student who knows basic Lean and no graph theory (decision 2). `plans/STUDENT_BACKGROUND.md`'s
 **Assumed** list is authoritative; everything else a problem uses is taught before it is needed
-[R: rule 14]. Besides the Lean particular to graphs, the first part (§1–§7) teaches general Lean
+[R: rule 14]. Besides the Lean particular to graphs, the first part (§1–§8) teaches general Lean
 the background does not hold: `structure`, `Fin n`, finite sets (`Finset`, `filter`, `#`, `⊆`,
 `erase`), `if … then … else`, `by_cases`, decidability arguments, `Iff.trans`, `fin_cases`. The
 second part adds images, injective maps, disjoint unions, pairs and `Prod.swap`, order case
@@ -100,7 +102,8 @@ ledger** has each.
 ## The source
 
 Kenneth H. Rosen, *Discrete Mathematics and Its Applications*, 8th ed. (McGraw-Hill, 2019),
-Chapter 10, Graphs, as a syllabus only [R: polya-author, "Sources and licenses"]. The subject's
+Chapter 10, Graphs, and Chapter 11, Trees (11.1 and 11.4 only, decision 29), as a syllabus
+only [R: polya-author, "Sources and licenses"]. The subject's
 `@reference` line carries the citation and the publisher's URL (decision 8).
 
 | Rosen | topic | here |
@@ -109,15 +112,18 @@ Chapter 10, Graphs, as a syllabus only [R: polya-author, "Sources and licenses"]
 | 10.2 | neighbors, degree | §3 |
 | 10.2 | the handshaking theorem | stated, with the idea of its proof, in §3; proved by the student in §14 |
 | 10.2 | bipartite graphs | §5 |
-| 10.2 | C_n | defined in §5; every vertex has two neighbors, §11 |
-| 10.2 | K_n, K_{m,n}, regular graphs, complements' degrees | K_n defined in §1, its degrees in §3; the rest §11 |
-| 10.2 | subgraphs, complements | §1; neighborhoods in a subgraph, §3; complements' degrees, §11 |
-| 10.3 | isomorphism, invariants | §6; the student's proof that degree is an invariant, §12 |
+| 10.2 | C_n | defined in §5; every vertex has two neighbors, §12 |
+| 10.2 | K_n, K_{m,n}, regular graphs, complements' degrees | K_n defined in §1, its degrees in §3; the rest §12 |
+| 10.2 | subgraphs, complements | §1; neighborhoods in a subgraph, §3; complements' degrees, §12 |
+| 10.3 | isomorphism, invariants | §6; the student's proof that degree is an invariant, §13 |
 | 10.4 | walks (Rosen's paths), connectedness, components | §4 |
-| 10.5 | Euler and Hamilton paths | §8; the vocabulary of trails, paths, circuits and cycles, §4 |
+| 10.5 | Euler and Hamilton paths | §9; the vocabulary of trails, paths, circuits and cycles, §4 |
 | 10.6 | distance, unweighted | §7 (decision 5) |
-| 10.8 | coloring | two-colorings, §5; fewer colors that cannot suffice, §10 |
-| omitted | representations and matrices (10.3), counting walks (10.4), cut vertices and bridges (10.4), the odd-degree corollary (10.2), the converse Euler theorem and Dirac/Ore (10.5), weighted shortest paths (10.6), planarity (10.7) | decisions 4 and 10 |
+| 10.8 | coloring | two-colorings, §5; fewer colors that cannot suffice, §11 |
+| 10.1 | directed graphs | §8's last concept, brief (decision 29): the student's `Digraph`, in-neighborhoods and in-degree |
+| 11.1 | trees, rooted trees | §8 (decision 29); the facts that need induction or edge counting (n − 1 edges, unique paths) explained |
+| 11.4 | spanning trees | §8, the definition and an example; existence explained (decision 29) |
+| omitted | representations and matrices (10.3), counting walks (10.4), cut vertices and bridges (10.4), the odd-degree corollary (10.2), the converse Euler theorem and Dirac/Ore (10.5), weighted shortest paths (10.6), planarity (10.7), matching (10.2), hypercubes Q_n (10.2), m-ary trees and tree traversal (11.1–11.3), minimum spanning trees (11.5) | decisions 4, 10 and 29 |
 
 ## The environment: one fence for the whole subject
 
@@ -145,8 +151,9 @@ import MyContent.GraphLemmas
 
 **`MyContent.GraphLemmas`** [R: guide §3, "The library"] is a library module: under `MyContent/`,
 imported by the library root `MyContent.lean` before `MyContent.GraphTheory`, with no
-annotations. It holds one lemma, `reachable_closed` (§4), with a docstring, and imports only
-`Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected`. It is written in §1's build, so that
+annotations. It holds `reachable_closed` (§4) and, from §8's build, `noCycle_of_rank` (§8: no walk is a cycle
+when each vertex has at most one neighbor of smaller rank; compiled in `plans/probes/Trees.lean`),
+each with a docstring, and imports only `Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected`. It is written in §1's build, so that
 every section carries the same imports from the start [P]; adding it only at §4 would mean either
 §1–§3 carrying different imports from §4–§14, against the guide's sentence, or reopening
 committed sections. Being in the environment from §1 is harmless: the student meets a library
@@ -164,7 +171,9 @@ proves it, `Mathlib.Combinatorics.SimpleGraph.DegreeSum`, is not loaded; a scan 
 `SimpleGraph` declaration whose name joins degree with sums, darts, parity or edge counts finds no
 sum-of-degrees theorem (the only degree-parity facts are the Euler lemmas, which need an Eulerian
 walk). Of the modules this subject could use, only `Mathlib.Combinatorics.SimpleGraph.Bipartite`
-loads `DegreeSum` (compiled, module by module). Policy: **no section and no library module ever
+loads `DegreeSum` (compiled, module by module), and `Mathlib.Combinatorics.SimpleGraph.Acyclic`,
+Mathlib's trees, which imports `Bipartite` and `DegreeSum` both (read, 2026-11-29): §8's trees are
+the student's own (decision 29). Policy: **no section and no library module ever
 imports `Bipartite` or `DegreeSum`**, so the theorem stays out of every section, the section
 that proves it (§14) included. The parity-of-sums lemma behind Rosen's odd-degree corollary
 (`Mathlib.Algebra.BigOperators.Ring.Nat`) is not loaded either, which is why that corollary is
@@ -181,9 +190,11 @@ Compiled in `plans/probes/Course.lean`. The cost is what the student touches per
 | small graphs on `Fin n` | `path4 : Graph (Fin 4)` over `.val`; as a `SimpleGraph`, `P4 := path4.toSimpleGraph`, given in §4 P1 with its `DecidableRel` instance | §1; as `SimpleGraph` §4 | `.val`, and `omega` comparing `Fin n` by value; `decide` on named vertices |
 | walks | Mathlib's `G.Walk u v`; each step's adjacency written with its type, `(by decide : P4.Adj 0 1)` | §4 | the ascription; `⟨w⟩` for reachability |
 | the cycle `C_{n+3}` | `cycle n : SimpleGraph (Fin (n + 3))`: the path `0 … n+2` and the edge from `n+2` back to `0` | §5 | `omega`; case split on the vertex |
+| rank functions | `f : V → ℕ` changing by one along each edge, at most one lower neighbor per vertex, for `noCycle_of_rank` | §8 | `omega`; `by_cases` and `if_pos` for a rank by cases |
+| the directed path | `dpath n : Digraph (Fin (n + 1))`, `i.val + 1 = j.val`, on the student's `Digraph` | §8 | `.val`, `omega` |
 | edges as ordered pairs | `edges G` = adjacent pairs `(u, v)` with `u < v`, on `Fin n` | §14 | `Prod.swap`, membership bookkeeping |
 
-Gate 3 falls on the first section of each: §1, §4, §5, §14.
+Gate 3 falls on the first section of each: §1, §4, §5, §8, §14.
 
 Encodings rejected [P]: a cycle's adjacency by `%` (`omega` cannot reason about `%` by a
 variable); `K_{m,n}` on `Fin m ⊕ Fin n` (sum types are new Lean for no mathematics; decision 6
@@ -204,11 +215,13 @@ of it [P, at the author's request].
 | graph (§1–§2) | `Graph` (structure), `completeGraph`, `emptyGraph`, `Graph.IsSubgraph`, `Graph.compl` | `toSimpleGraph`, `toGraph` (definitions); a graph is determined by its adjacency. `compl ↦ ᶜ`, `completeGraph ↦ ⊤`, `IsSubgraph ↦ ≤` hold by `rfl`: named in §2's introduction and practised in §2's applications (decision 25); no later preamble shows the `rfl`, since no proof needs it; the round trips are not shown (§2 As built) | `SimpleGraph`, `⊤ ᶜ ≤`, `Adj.symm`, `Adj.ne` | yes, from §3; the first use of a §1 theorem on a `SimpleGraph` is `(toGraph S).ne_of_adj`, in §3 P6 |
 | neighborhood (§3) [P: a definition, not a structure] | `neighborhood G v := univ.filter (G.Adj v)` | `neighborhood_eq_neighborFinset` (§3 P3); the degree `#(neighborhood G v)` is Mathlib's `G.degree v` by `card_neighborFinset_eq_degree`, shown in prose | `neighborFinset_eq_filter`, `card_neighborFinset_eq_degree` | yes |
 | bipartite (§5) | `IsBipartition G P` | §5 P8–P9: a proper two-coloring gives a bipartition; a bipartition with decidable sides gives a proper two-coloring | `Colorable`, `Coloring.mk` | as `Colorable 2`, in §5's prose |
-| coloring (§5) | `IsProperColoring G k c` | `toColoring` (§5 P6) | `Coloring.mk`, `Colorable` | yes, §10 |
-| isomorphism (§6) | `structure Iso G H` | `Iso.toRelIso` to Mathlib's `≃g`, given in §6 P3 (each field one term [R: STYLE.md]) and explained | `≃g`, `SimpleGraph.Iso.degree_eq` | yes, in §6 P3; the student proves the invariant for their own `Iso` in §12 |
+| coloring (§5) | `IsProperColoring G k c` | `toColoring` (§5 P6) | `Coloring.mk`, `Colorable` | yes, §11 |
+| isomorphism (§6) | `structure Iso G H` | `Iso.toRelIso` to Mathlib's `≃g`, given in §6 P3 (each field one term [R: STYLE.md]) and explained | `≃g`, `SimpleGraph.Iso.degree_eq` | yes, in §6 P3; the student proves the invariant for their own `Iso` in §13 |
+| tree (§8) | `IsAcyclic`, `IsTree`, `IsSpanningTree` | none: Mathlib's `IsAcyclic` and `IsTree` are in `Acyclic`, which the fence never loads (it imports `DegreeSum`) | `noCycle_of_rank` (library module); Mathlib's `Walk.IsCycle`, `IsCycle.mapLe` | no |
+| directed graph (§8) | `structure Digraph`, `inNeighborhood` | none: Mathlib's `Digraph` is not in the fence, and the brief topic needs no handoff | — | no |
 | edges (§14) | `pairs G`, `edges G` | none: Mathlib's `edgeFinset` is never used | — | no |
 | walk (§4) | — (see below) | — | `Walk`, `nil`, `cons`, `reverse`, `append`, `length`, `getVert`, `Reachable`, `Connected` | yes |
-| trail, path, circuit, cycle (§4, vocabulary; §8, problems) | — (see below) | — | the predicates, `isTrail_def`, `isCycle_def` | yes |
+| trail, path, circuit, cycle (§4, vocabulary; §9, problems) | — (see below) | — | the predicates, `isTrail_def`, `isCycle_def` | yes |
 
 **Walks** (decision 9). The rule's subject is *a structure*, and its examples, a topology, a group,
 a homomorphism, are structures: data with axioms. Mathlib's `G.Walk u v` is not a structure but an
@@ -222,7 +235,7 @@ problems and two new pieces of Lean (`inductive` families, recursion), neither i
 
 **Trails, paths, circuits, cycles**, assessed separately. Mathlib writes each as a `structure` of
 type `Prop`, so they are structures in Lean's sense, but properties of a walk rather than
-structures the subject teaches in the rule's sense; §4 explains them, with Rosen's names, and §8
+structures the subject teaches in the rule's sense; §4 explains them, with Rosen's names, and §9
 poses no problem whose answer is one of them except the Hamilton cycle, which unfolds
 `isCycle_def` and `isTrail_def`.
 - *Path* (no repeated vertex, `p.support.Nodup`): the cheapest to define, one problem plus
@@ -246,12 +259,12 @@ Everything a reference uses beyond `STUDENT_BACKGROUND.md`'s **Assumed** list [R
 columns: **shown**, a worked example in a problem's prose, the device on a parallel case [R: rule
 15]; **practised**, an exercise whose prose names the device; **required**, the first exercise
 whose prose does not. Pn is the section's nth problem below. A row whose practice comes after its
-first required use is a defect; there are none. No row of the first part (§1–§7) depends on the
+first required use is a defect; there are none. No row of the first part (§1–§8) depends on the
 second (decisions 18, 21).
 Each row is checked again against the Lean at the
 section's step 5 [R: section.md].
 
-The first part (§1–§7):
+The first part (§1–§8):
 
 | item | shown | practised | required |
 |---|---|---|---|
@@ -266,7 +279,7 @@ The first part (§1–§7):
 | `SimpleGraph`, the `Std.Symm`/`Std.Irrefl` fields (`class` blocks), a field of a field | §2 P1 (P2: `.irrefl`) | §2 P2 | §3 P3 |
 | `SimpleGraph.Adj.symm`, `.ne` (`h.symm`, `h.ne` on an adjacency) | §3 P6's preamble | §3 P6 | §3 P6 |
 | `⊤ ᶜ ≤` as Mathlib's names for §1's constructions | §2's introduction | §2 P1b (`≤`, `∀ ⦃u v⦄`), P1c (`ᶜ`, `SimpleGraph.compl_adj`), P3b (`⊤`, `SimpleGraph.top_adj`), E1 (`ᶜ`, `compl_adj`, decision 28) | §3 P4 (`≤`); §3 P8 (`⊤`) |
-| `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2 | §3 P6 | §11 P5; §14 P3 |
+| `toGraph G`, to use a §1 theorem on a `SimpleGraph` | §2 P2 | §3 P6 | §12 P5; §14 P3 |
 | `Finset`, `range`, `filter`, `mem_filter`, `#(s)` (the grader refuses `#` before a bare name) | §3 P1 | §3 P2 | §3 P5 |
 | `rw [d]` unfolding a definition | §3 P1 (on `atLeastThreeBelow`) | §3 P2–P5 | §3 P4 |
 | `univ`; `mem_univ` | §3 P2; §3 P5 | §3 P5 | §3 P6 |
@@ -283,51 +296,56 @@ The first part (§1–§7):
 | `Walk.reverse` | §4 P2 | §4 P2 | §4 P3 |
 | `Walk.append`, `length_append`, `length_reverse` | §4 P3 | §4 P3 | §7 P1 |
 | `getVert`, `getVert_zero`, `adj_getVert_succ` | §4 P4 | §4 P4 | §4 P5 |
-| `revert`, `generalize`, then `decide` over a vertex (moved from §4 P4, which uses §1's `path4_adj_zero_iff`) | §7, before P5 | §7 P5 | — |
+| `decide` on a statement about every vertex of `Fin 4` (`revert` and `generalize` never needed: §7 P5 decides `∀ m, …` directly) | §6 E1 (`define_iso_p4`, preamble) | §6 E1 | §7 P5 |
 | `Walk.eq_of_length_eq_zero` (supplied) | §4 P5, prose | §4 P5 | §7 P5 |
 | `Reachable.refl` (supplied) | §4 P5b, prose | §4 P5b | §4 E3 (`star_connected`) |
 | `Reachable.symm`, `.trans` (supplied) | §4 P6, prose | §4 P6 | §4 E3 (`star_connected`) |
-| `fin_cases` | §4 P5b | §8 P1 | §8 P2 |
+| `fin_cases` | §4 P5b | §9 P1 | §9 P2 |
 | `reachable_closed` (library module) | §4 P7 (prose, docstring) | §4 P7 | §4 P9 |
 | `connectedComponentMk`, `ConnectedComponent.eq` | §4 P8 | §4 P8 | §4 P9 |
-| trail, path, circuit, cycle, with Rosen's names (the words: §4's `walk` introduction); `IsTrail`, `IsPath`, `IsCircuit`, `IsCycle` (the Lean: a §8 preamble, decision 23) | §4, prose; §8 | §8 P2 | — |
+| trail, path, circuit, cycle, with Rosen's names (the words: §4's `walk` introduction); `IsTrail`, `IsPath`, `IsCircuit`, `IsCycle` (the Lean: a §9 preamble, decision 23) | §4, prose; §9 | §9 P2 | — |
 | `if … then … else`, `by_cases`, `if_pos`, `if_neg`, through `simp only` inside a `fun` applied to a vertex (where `rw` does not find the `if`) | §5 P7 (a parallel case in its preamble) | §5 P7 | §5 P9 |
 | `not_not` | §5 P4 (preamble) | §5 P4 | — |
-| `Colorable` (Mathlib's definition shown), `⟨col⟩` | §5 E3 (`p4_colorable_two`) | §5 E3 | §10 P1 |
-| `Fin.ext_iff`; `isLt` as a hypothesis | §11, before P1 (§5 does not need them: `omega` reads `Fin 2` directly, §5 round 1) | §11 P1 | §11 P1 |
-| `IsProperColoring`, `Coloring.mk` | §5 P5–P6 | §5 P6 (`Coloring.mk`), P9 (`IsProperColoring`) | §10 P1 |
-| `Coloring.valid` (`col.valid h`) | §5 P10b (`not_colorable_two_of_forall_not_is_bipartition`) | §5 P10b | §10 P1 |
+| `Colorable` (Mathlib's definition shown), `⟨col⟩` | §5 E3 (`p4_colorable_two`) | §5 E3 | §11 P1 |
+| `Fin.ext_iff`; `isLt` as a hypothesis | §12, before P1 (§5 does not need them: `omega` reads `Fin 2` directly, §5 round 1) | §12 P1 | §12 P1 |
+| `IsProperColoring`, `Coloring.mk` | §5 P5–P6 | §5 P6 (`Coloring.mk`), P9 (`IsProperColoring`) | §11 P1 |
+| `Coloring.valid` (`col.valid h`) | §5 P10b (`not_colorable_two_of_forall_not_is_bipartition`) | §5 P10b | §11 P1 |
 | `[DecidablePred P]` | §5 P9 (the `DecidableRel` of §3, for a predicate) | §5 P9 | — |
 | `Iff.trans` | §5 P10 (preamble) | §5 P10 | §6 P5 |
 | `Iso.toRelIso`, `≃g`, `SimpleGraph.Iso.degree_eq` (supplied) | §6 P3 preamble | §6 P3 | — |
-| `e.invFun`, `right_inv`, rewriting with `map_adj` | §6 P2 (the fields the student fills) | §6 P4 | §12 P2 |
+| `e.invFun`, `right_inv`, rewriting with `map_adj` | §6 P2 (the fields the student fills) | §6 P4 | §13 P2 |
 | `dist` and its supplied lemmas; `Walk.adj_of_length_eq_one` (supplied) | §7, prose | §7 P1–P2, P5 | §7 P6 |
+| `Walk.IsCycle`, `IsPath`; `cons_isCycle_iff`, `cons_isPath_iff` on a concrete walk | §8 P3 preamble | §8 P3 | §8 P4 |
+| `Walk.mapLe`, `IsCycle.mapLe` (a walk carried into a larger graph) | §8 P5 preamble | §8 P5 | — |
+| `noCycle_of_rank` (library module) | §8 P6 (prose, docstring) | §8 P6 | §8 P7 |
+| `Fin.ext` (two vertices equal by value) | §8 P7 preamble | §8 P7 | §12 P1 |
+| a one-field `structure` (`Digraph`), a filter on its relation | §8 P11–P12 (§1 `Graph`, §3 `neighborhood`) | §8 P12 | §8 P13 |
 
-The second part (§8–§14), which uses the rows above freely:
+The second part (§9–§14), which uses the rows above freely:
 
 | item | shown | practised | required |
 |---|---|---|---|
-| `IsHamiltonian`, `IsHamiltonianCycle`; `isCycle_def`, `isTrail_def` | §8 P1 | §8 P1, P2 | — |
-| `Even` | §8 P3 | §8 P3 | §14 P10 |
-| `IsEulerian`, `even_degree_iff`, `card_filter_odd_degree` (supplied) | §8, prose | §8 P3 | §8 P4 |
-| `Function.Injective` | §9 P1 | §9 P3 | §10 P1 |
-| `ext` on finite sets (shown on `filter` first), `rintro` with `rfl` | §9 P2 | §9 P4, P7 | §9 P10 |
-| `image`, `mem_image`, `refine` with `?_` | §9 P2 | §9 P4, P7 | §12 P2 |
-| `card_image_of_injective` | §9 P3 | §9 P8 | §12 P3; §14 P7 |
-| `Disjoint`, `disjoint_left` | §9 P5 | §9 P6 | §11 P4 |
-| `card_union_of_disjoint`, `mem_union` | §9 P6 | §13 P1 | §11 P6 |
-| pairs `V × V`, `.1`/`.2`, `Prod.mk.injEq`, `Prod.swap`, `Prod.swap_prod_mk`, `Prod.swap_injective` | §9 P7 | §9 P8, P10 | §14 P4 |
+| `IsHamiltonian`, `IsHamiltonianCycle`; `isCycle_def`, `isTrail_def` | §9 P1 | §9 P1, P2 | — |
+| `Even` | §9 P3 | §9 P3 | §14 P10 |
+| `IsEulerian`, `even_degree_iff`, `card_filter_odd_degree` (supplied) | §9, prose | §9 P3 | §9 P4 |
+| `Function.Injective` | §10 P1 | §10 P3 | §11 P1 |
+| `ext` on finite sets (shown on `filter` first), `rintro` with `rfl` | §10 P2 | §10 P4, P7 | §10 P10 |
+| `image`, `mem_image`, `refine` with `?_` | §10 P2 | §10 P4, P7 | §13 P2 |
+| `card_image_of_injective` | §10 P3 | §10 P8 | §13 P3; §14 P7 |
+| `Disjoint`, `disjoint_left` | §10 P5 | §10 P6 | §12 P4 |
+| `card_union_of_disjoint`, `mem_union` | §10 P6 | §14 S1 | §12 P6 |
+| pairs `V × V`, `.1`/`.2`, `Prod.mk.injEq`, `Prod.swap`, `Prod.swap_prod_mk`, `Prod.swap_injective` | §10 P7 | §10 P8, P10 | §14 P4 |
 | the case split `obtain h \| h : P ∨ Q := by omega` (on `u = v ∨ u ≠ v`, decision 28) | §4 E2 (`top_exists_walk_length_le_one`) | §4 E3 (`star_connected`) | — |
-| order case split: from `a ≠ b`, `obtain h \| h : a < b ∨ b < a := by omega` | §9 P9 | §9 P10 | §14 P3 |
-| `Or.inl`, `Or.inr` as terms | §9 P9 | §9 P10 | §14 P3 |
-| `Finset.Subset.antisymm` | §9, prose after P11 | §14 P9 | — |
-| `Fintype.card_le_of_injective` (supplied) | §10 P2 | §10 P2 | — |
-| `compl_adj` | §2 P1c (block) | §2 E1; §11 P4 | §11 P5 |
-| `calc` | §13 P1 | §13 P4 | §14 P6 |
-| `∑` over a `Finset` and over `Fin n`; `if … then 1 else 0`; `card_filter` | §13 P2 | §13 P4 | §14 P6 |
-| double sums: `Fintype.sum_prod_type` | §13 P3 | §13 P4 | §14 P6 |
-| `congr 1` and `ext` under a sum | §13 P4 | §13 P4 | §14 P6 |
-| sums of a constant (`simp [h]`) | §13, prose (closes by `simp`: never a problem) | §14 P11 | — |
+| order case split: from `a ≠ b`, `obtain h \| h : a < b ∨ b < a := by omega` | §10 P9 | §10 P10 | §14 P3 |
+| `Or.inl`, `Or.inr` as terms | §10 P9 | §10 P10 | §14 P3 |
+| `Finset.Subset.antisymm` | §10, prose after P11 | §14 P9 | — |
+| `Fintype.card_le_of_injective` (supplied) | §11 P2 | §11 P2 | — |
+| `compl_adj` | §2 P1c (block) | §2 E1; §12 P4 | §12 P5 |
+| `calc` | §14 S1 | §14 S4 | §14 P6 |
+| `∑` over a `Finset` and over `Fin n`; `if … then 1 else 0`; `card_filter` | §14 S2 | §14 S4 | §14 P6 |
+| double sums: `Fintype.sum_prod_type` | §14 S3 | §14 S4 | §14 P6 |
+| `congr 1` and `ext` under a sum | §14 S4 | §14 S4 | §14 P6 |
+| sums of a constant (`simp [h]`) | §14, prose (closes by `simp`: never a problem) | §14 P11 | — |
 
 Never used [P]: `classical` (§5's bipartition direction takes `[DecidablePred P]` instead),
 `Set` and set-builder notation (predicates `V → Prop` instead), `Fintype` or `LinearOrder` as
@@ -336,7 +354,7 @@ hypotheses, `lt_trichotomy`, `Sym2`, `match` on walks, `induction` (only inside 
 
 Hazards left for the section builds [P]: §3 P7 named four counting lemmas at once, on mathematics
 P6 gives (met by §3 P1b, decision 26); §5 P7 brings `if`, `by_cases` and `if_pos`/`if_neg` together (no new mathematics); §5 needs
-no `Fin.ext_iff` (`omega` reads `Fin 2`), so §11 P1 is its first use; §9 P2 meets `image` and
+no `Fin.ext_iff` (`omega` reads `Fin 2`), so §12 P1 is its first use; §10 P2 meets `image` and
 finite-set `ext` together (its preamble works an `ext` on `filter` first).
 
 ## The sections
@@ -351,16 +369,16 @@ for the reviews to test.
 (decision 21). The `@goal` concept's path is its prerequisites, read off the code, together with
 every concept declared before it (the syllabus rule), and the recommendation follows the
 declaration order wherever the edges leave a choice. So the `@goal` is the last concept of §14,
-every concept of the subject is on its path, and the student is led through §1–§7 before §8–§14:
+every concept of the subject is on its path, and the student is led through §1–§8 before §9–§14:
 the order is the priority. A concept declared after the goal would be extra credit, never
 recommended; there is none. While the sections are built in order, each section's build moves the
 `@goal` to its own last concept (section.md step 7), so the goal reaches §14 with the last
-build. No exercise of §1–§7 uses §8–§14 (the ledger, and the dependency notes of each entry).
+build. No exercise of §1–§8 uses §9–§14 (the ledger, and the dependency notes of each entry).
 
 **Decomposition and bridges** [P, decisions 18, 21]: where a proof is split into lemmas, the entry
 says so, and "Proofs split into lemmas", after §14, lists each with its dependencies and assembly;
 "Bridges between topics" lists the exercises that relate a new topic to earlier ones. **Status**:
-§1 is built (its **As built**); §2–§14 are planned. "Compiled" refers to `plans/probes/`;
+§1–§6 are built and published (their **As built**); §7–§14 are planned. "Compiled" refers to `plans/probes/`;
 "scratch-compiled" to the revision's checks of 2026-11-24 ("Evidence"); neither shows that a
 problem's starting code, its context in Polya, or its place in the order has been validated,
 which only the section's build and reviews do.
@@ -478,7 +496,7 @@ Mathlib's, and bounds a degree by an argument about neighborhoods, a bound the c
 §1 attains (decisions 18, 21). On `G : SimpleGraph (Fin n)` with `[DecidableRel G.Adj]`, which
 the prose explains: `filter` keeps the vertices for which it can decide adjacency. Only the
 finite-set tools that define and count neighbors are taught here; the rest of the counting
-preparation is §9 and §13, beside the proofs that use it.
+preparation is §10 and §14, beside the proofs that use it.
 
 Explained, never posed: `#(neighborhood G v)` is Mathlib's `G.degree v` (P3 with
 `card_neighborFinset_eq_degree`); and the **handshaking theorem**, `∑ v, G.degree v = 2 · (number
@@ -573,7 +591,7 @@ the remark after it) names it, since the two disagree on the word *path*:
 | cycle, `IsCycle` | a circuit repeating no vertex but its ends | no name in Definition 1 |
 
 So Rosen's "path" is the course's walk, and Rosen's "simple path" is a trail, not a path. These
-predicates are vocabulary here; §8 poses the problems that use them. No problem is posed on the
+predicates are vocabulary here; §9 poses the problems that use them. No problem is posed on the
 vocabulary itself [P]: whether a named walk of `P4` is a trail or a path is a check over a finite
 list, to be tested with `decide` at the build before any is posed.
 
@@ -672,7 +690,7 @@ on `cycle 2`.
   before (the coloring stated directly, compiled), which reached the same conclusion by a case
   check over the colors instead of the reason.
 
-10 problems. Gate 3: P2, P3, P10 (the first section to use the cycle encoding). In §11: the
+10 problems. Gate 3: P2, P3, P10 (the first section to use the cycle encoding). In §12: the
 complete bipartite graphs and the fact that every vertex of a cycle has two neighbors; neither is
 needed here. Hazards: P7 brings three pieces of Lean together, though no new mathematics; P8
 closes by `omega` on `Fin 2` (round 1), so §5 needs no `Fin.ext_iff`.
@@ -728,7 +746,7 @@ by two invariants, degree and bipartiteness, the second where every degree agree
     - **Supplied and explained**: Mathlib's `SimpleGraph.Iso.degree_eq`, "an isomorphism carries
       each vertex to one of the same degree", applied through the handoff. Degrees of named
       vertices by `decide`, shown in the preamble. The student proves the invariant for their own
-      `Iso` in §12.
+      `Iso` in §13.
     - Scratch-compiled through the handoff (compiled before with the student's own invariant).
   - P4 [ex, medium] a bipartition travels across an isomorphism: from `e : Iso G H` and a
     bipartition `P` of `G`, `fun w => P (e.invFun w)` is one of `H`, by `map_adj` and
@@ -739,7 +757,7 @@ by two invariants, degree and bipartiteness, the second where every degree agree
     carry its bipartition across, and a triangle, like §5 P10's cycle graph on five vertices, has none (§5 P4).
     Scratch-compiled. New, decision 21; it makes an exercise of what decision 18 left to prose.
 
-5 problems (§8 P1, P2 and P5 before, and two new; §8 P3–P4 there are now §12).
+5 problems (§8 P1, P2 and P5 before, and two new; §8 P3–P4 there are now §13).
 
 **As built** (2026-11-29). `MyContent/GraphTheory/Isomorphism.lean`, 5 problems in two concepts.
 `isomorphism` ("Isomorphism", `P4` above `otherPath` drawn with its vertices in order):
@@ -769,7 +787,8 @@ cannot match a given whose name ends in a prime (STYLE.md); "not isomorphic" is 
 
 ### §7. Distance
 
-Rosen 10.6, unweighted (decision 5); the last section of the course's first part. Outcome: the
+Rosen 10.6, unweighted (decision 5); the last section of the course's first part until decision 29
+put §8 Trees after it. Outcome: the
 student proves a distance exactly, with a route for the upper bound and an argument against every
 shorter walk for the lower.
 
@@ -799,7 +818,98 @@ Mathlib has both of the last two in the environment, so neither is posed [R: rul
 6 problems (§11 before had 4; its P4 is split in four, its P1 is prose). See "Proofs split into
 lemmas".
 
-### §8. Euler and Hamilton Paths
+**As built** (2026-11-29). `MyContent/GraphTheory/Distance.lean`, 6 problems in two concepts.
+`distance` ("Distance", the cycle graph on six vertices labeled with the distances from 0; the
+convention of 0 for unreachable pairs, and breadth-first search, in prose): P1
+`dist_le_dist_add_one_of_adj` (`G.Reachable u v → G.Adj v w → G.dist u w ≤ G.dist u v + 1`, by a
+shortest walk, `append` and `dist_le`), P2 `two_edges_dist_not_triangle` (`twoEdges.dist 0 2 +
+twoEdges.dist 2 1 < twoEdges.dist 0 1`, through §4's `twoEdges_component_zero_ne_two`);
+`shortest_walks` ("Shortest Walks", the same cycle graph with a walk of three steps; the `@goal`,
+moved from §6's `invariant`): E P3 `p4_dist_zero_three_le` (`P4.dist_zero_three_le`, the upper
+bound `P4.dist 0 3 ≤ 3` by `dist_le` on a walk written with its type; it was a walk of length 3,
+`p4_exists_walk_length_three`, until round 1, which never used distance),
+P4 `exists_adj_adj_of_length_eq_two`, E P5 `p4_three_le_length` (`P4.three_le_length`, by cases on
+the length and `decide` over every middle vertex), E P6 `p4_dist_zero_three` (`P4.dist_zero_three`).
+Departures: P1 and P2 replace the entry's triangle inequality and its failure, since Mathlib proves
+the triangle inequality outright (`Connected.dist_triangle`, and `Reachable.dist_triangle_left`
+for reachable pairs), so `exact?` would close it [R: rule 16]; the prose states it, and P2 shows the
+convention of 0 breaking it. Supplied in prose: `dist_le`, `Reachable.exists_walk_length_eq_dist`,
+`dist_eq_zero_of_not_reachable`, `dist_eq_one_iff_adj`, `Walk.adj_of_length_eq_one`,
+`Walk.getVert_length`. Graded alternatives and controls: `.lake/polya/reviews/graphtheory/dist7-alts/`
+(every control fails); the restated P3's alternatives, `dist7-alts/p4_dist_zero_three_le__a_*`, and P6's
+controls re-run on the current context, `Distance-72ce068e3ee5/scratch/editor/r04_*` (every one fails).
+
+### §8. Trees
+
+Rosen 11.1 (trees, rooted trees) and 11.4 (spanning trees), with directed graphs (Rosen 10.1) as
+a brief closing topic (decision 29); the last section of the course's first part, since every
+computer science curriculum puts trees in its core (CS2013 *Graphs and Trees*, Core-Tier1; CS2023
+MSF-Discrete, outcome 7a). Outcome: the student defines trees and spanning trees, shows that a
+graph with a triangle is no tree and that a subgraph of an acyclic graph is acyclic, proves that
+the path graph and the star are trees by giving each vertex at most one parent, and orients a
+rooted tree into a directed graph.
+
+**Why the student's own definitions.** Mathlib's `IsAcyclic` and `IsTree` live in
+`Mathlib.Combinatorics.SimpleGraph.Acyclic`, which imports `Bipartite` and `DegreeSum`, Mathlib's
+handshaking theorem, so the fence never loads it ("The environment"); the student proves that
+theorem in §14 (decision 7, kept by decision 29). So there is no handoff: the student defines
+`IsAcyclic` (no walk is a cycle, Mathlib's own form) and `IsTree` (connected and acyclic, Rosen's
+Definition 1 of 11.1), on Mathlib's walks and `IsCycle`, which the fence has (§4). A concrete
+graph's acyclicity needs an argument about every walk, which no exercise can give by cases; the
+library module supplies one criterion, `noCycle_of_rank`, a computer scientist's parent pointers:
+if every edge changes a rank `f : V → ℕ` by one and no vertex has two neighbors of smaller rank,
+no walk is a cycle. Its proof (16 lines: the cycle's vertex of greatest rank would have two
+lower neighbors, its predecessor and its successor) is the author's, in `MyContent.GraphLemmas`,
+named in the problem that first uses it [R: STYLE.md, library theorems].
+
+**Explained, not posed** (each needs induction or edge counting beyond this section, decision 10):
+a tree on n vertices has n − 1 edges (11.1, Theorem 2); between two vertices of a tree there is
+exactly one path (11.1, Theorem 1); every connected graph has a spanning tree, which breadth-first
+and depth-first search build (11.4, Theorem 1; the searches as algorithms stay out, decision 13);
+the level of a vertex of a rooted tree is its distance from the root (§7).
+
+- **trees**
+  - P1 [def, easy] `IsAcyclic G := ∀ v (c : G.Walk v v), ¬ c.IsCycle`.
+  - P2 [def, easy] `IsTree G := G.Connected ∧ IsAcyclic G`.
+  - P3 [ex, medium] a triangle rules out acyclicity: `G.Adj a b → G.Adj b c → G.Adj c a →
+    ¬ IsAcyclic G`, by the walk `a → b → c → a`, `cons_isCycle_iff` and `cons_isPath_iff`
+    (shown in the preamble). Compiled.
+  - P4 [ex, easy] (`@kind example`) the triangle, Mathlib's `⊤` on `Fin 3`, is not a tree, by P3
+    and `decide`. Compiled.
+  - P5 [ex, medium] a subgraph of an acyclic graph is acyclic: `G ≤ H → IsAcyclic H →
+    IsAcyclic G`, by `Walk.mapLe` and `IsCycle.mapLe` (shown in the preamble). Compiled.
+  - P6 [ex, medium] (`@kind example`) `P4` is a tree: §4's `P4.connected` and
+    `noCycle_of_rank` with the rank `v.val`, each condition by `omega`. Compiled.
+  - P7 [ex, medium] (`@kind example`) every `star n` is a tree: §4's `star_connected` and the
+    rank 0 at the hub, 1 at the leaves, by `by_cases` and `if_pos`/`if_neg` (§5 P7); two leaves
+    below no common vertex, by `Fin.ext` (new, said in the preamble). Compiled (through
+    `split_ifs`, which the student has not met; the build writes it with `by_cases`).
+- **spanning trees**
+  - P8 [def, easy] `IsSpanningTree T G := T ≤ G ∧ IsTree T` (Rosen 11.4, Definition 1).
+  - P9 [ex, easy] (`@kind example`) `P4` is a spanning tree of `⊤` on `Fin 4`: a network of four
+    machines stays connected through three of its six links. Compiled.
+- **rooted trees**: P10 [ex, medium] (`@kind example`) rooted at its hub, every leaf of `star n`
+  is at level 1: `(star n).dist 0 v = 1` for `v.val ≠ 0`, by §7's `dist_eq_one_iff_adj`.
+  Proposed (§7 is not built).
+- **directed graphs**, the brief topic (decision 29)
+  - P11 [def, easy] `structure Digraph (V : Type)` with one field `Adj : V → V → Prop`: §1's
+    `Graph` without its two axioms, so an arrow from `u` to `v` need not come back, and a vertex
+    may have a loop (Rosen 10.1). Mathlib's `Digraph` is not in the fence (checked);
+    the student's is §1's pattern. Weak (one field); the review may fold it into P12's block as a
+    `@given` [R: rule 16].
+  - P12 [def, easy] `inNeighborhood D v := univ.filter (fun u => D.Adj u v)`, the parallel of §3's
+    `neighborhood`; its size is the *in-degree* (Rosen 10.2), and `outNeighborhood`
+    is said in prose. Compiled.
+  - P13 [ex, medium] (`@kind example`) the directed path `dpath n : Digraph (Fin (n + 1))`, given,
+    with `i → i + 1`, the rooted path graph with each edge pointing away from the root (a linked
+    list, each node's parent pointer reversed): `u ∈ inNeighborhood (dpath n) v ↔ u.val + 1 =
+    v.val`, so every vertex but the root has in-degree 1. Compiled.
+
+13 problems, new (decision 29). Gate 3: P6, P7, P13 (the first section to use rank functions and
+the student's `Digraph`). Probe: `plans/probes/Trees.lean`, which compiles every statement and
+reference above except P10, and the library criterion's proof.
+
+### §9. Euler and Hamilton Paths
 
 Rosen 10.5, the first section of the course's second part (decision 21). Outcome: the student
 builds Hamilton walks and uses the parity of degrees (§3) against Euler trails. The vocabulary of
@@ -821,9 +931,9 @@ Ore (decision 10).
 
 4 problems (§10 before).
 
-### §9. Finite Sets and Counting
+### §10. Finite Sets and Counting
 
-The counting the later sections use: §10's coloring bound, §11's complements, §12's invariant and
+The counting the later sections use: §11's coloring bound, §12's complements, §13's invariant and
 §14's theorem (decisions 7, 18). On numbers, no graph [P, decision 7]. Outcome: the student counts
 a finite set by describing it as an image, a union or a filter. `evensBelow` is §3 P1.
 
@@ -847,11 +957,11 @@ a finite set by describing it as an image, a union or a filter. `evensBelow` is 
 11 problems (§3 P2–P11 before; its P11, 21 lines, is now P10–P11). P9–P11 are the parallel of §14
 P3–P5 [R: rule 15].
 
-### §10. Coloring
+### §11. Coloring
 
-Rosen 10.8, after §9 so that the counting it needs is there (decision 21). Outcome: the student
+Rosen 10.8, after §10 so that the counting it needs is there (decision 21). Outcome: the student
 proves that fewer colors cannot do, by relating a coloring of the complete graph to injectivity
-(§9).
+(§10).
 
 - **colors that cannot suffice**
   - P1 [warm-up, easy] a proper coloring of `⊤` is injective: two distinct vertices are adjacent
@@ -859,12 +969,12 @@ proves that fewer colors cannot do, by relating a coloring of the complete graph
     `simp_all [IsProperColoring, Function.Injective]` fail.
   - P2 [ex, medium] `⊤` on `n + 1` vertices has no proper `n`-coloring: an injective map from
     `Fin (n + 1)` to `Fin n` cannot exist (`Fintype.card_le_of_injective`, supplied, the counting
-    form of §9's injectivity). Scratch-compiled. Compiled before through the pigeonhole lemma
+    form of §10's injectivity). Scratch-compiled. Compiled before through the pigeonhole lemma
     `Fintype.exists_ne_map_eq_of_card_lt`, which the new route replaces.
 
 2 problems (§12 P7 before, and the warm-up, decision 21).
 
-### §11. Special Graphs
+### §12. Special Graphs
 
 Rosen 10.2. Outcome: the student proves the structure of the standard families for every size,
 and relates the degrees of a graph and its complement, returning to §1's complement and §3's
@@ -889,7 +999,7 @@ neighborhoods (decisions 18, 21). Explained: Mathlib's degrees in `⊤` are `n -
 
 7 problems.
 
-### §12. Isomorphism Invariants
+### §13. Isomorphism Invariants
 
 Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 took from Mathlib
 (decision 18).
@@ -897,7 +1007,7 @@ Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 to
 - **degree is an invariant** (§8 P3–P4 before, the second split)
   - P1 [warm-up, easy] an isomorphism's map is injective. Compiled.
   - P2 [ex, medium] the neighbors of `e v` are the image of the neighbors of `v`:
-    `neighborhood H (e.toFun v) = (neighborhood G v).image e.toFun` (§9 P2's method).
+    `neighborhood H (e.toFun v) = (neighborhood G v).image e.toFun` (§10 P2's method).
   - P3 [ex, easy] so the degrees agree, by `card_image_of_injective` with P1 and P2.
 
   The whole compiled as `Iso.degree_eq` (18 lines); the split statements are proposed. If the
@@ -905,37 +1015,33 @@ Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 to
 
 3 problems.
 
-### §13. Finite Sums
-
-The sums §14 uses (decision 18). Outcome: the student turns a count into a sum and a sum over
-pairs into a sum of sums. Explained: `∑` notation; the sum of a constant (closes by `simp [h]`);
-the rectangle `∑ q : Fin m × Fin n, 1 = m * n` (closes by `simp`); `card_filter`, supplied.
-
-- **calc**: P1 [warm-up, easy] §9's counts as a `calc` chain, `#(evensBelow (2n)) +
-  #(oddsBelow (2n)) = 2n`.
-- **indicators**: P2 [ex, easy] `∑ k ∈ range (2n), (if k % 2 = 0 then 1 else 0) = n`, from §9 P3.
-  Compiled.
-- **double sums**
-  - P3 [warm-up, easy] the diagonal of a square: `∑ q : Fin n × Fin n, (if q.1 = q.2 then 1
-    else 0) = n`, by `Fintype.sum_prod_type`. Compiled.
-  - P4 [ex, medium] counting rows: `#{q | q.1 ≤ q.2} = ∑ i, #{j | i ≤ j}`, a `calc` through
-    `card_filter`, `Fintype.sum_prod_type`, and `card_filter` under the sum. The parallel of §14 P6.
-
-4 problems (§4 before).
-
 ### §14. The Handshaking Theorem
 
-Rosen 10.2, proved by the student by double counting (decision 7). The last section: the
-`@goal` is its last concept (decision 21). Outcome: the student proves
+Rosen 10.2, proved by the student by double counting (decision 7). The last section, one long
+module that builds the lemmas and assembles the theorem from them (decision 29): the `@goal` is
+its last concept (decision 21). Outcome: the student turns counts into sums, then proves
 `∑ v, G.degree v = 2 · (number of edges)` and uses it. §3 states the theorem and its idea; here
-the student proves it, with §9's and §13's counting.
+the student proves it, with §10's counting and the sums of this section's first concept.
+
+**Finite sums**, the first three concepts, `calc`, indicators and double sums (a section of its
+own, §13, until decision 29 merged it here; §4 before). The student turns a count into a sum and a sum over pairs into a sum of sums.
+Explained: `∑` notation; the sum of a constant (closes by `simp [h]`); the rectangle
+`∑ q : Fin m × Fin n, 1 = m * n` (closes by `simp`); `card_filter`, supplied. Numbered S1–S4 so
+that the theorem's P1–P13, which the rest of this plan cites, keep their numbers.
+
+- S1 [warm-up, easy] §10's counts as a `calc` chain, `#(evensBelow (2n)) + #(oddsBelow (2n)) = 2n`.
+- S2 [ex, easy] `∑ k ∈ range (2n), (if k % 2 = 0 then 1 else 0) = n`, from §10 P3. Compiled.
+- S3 [warm-up, easy] the diagonal of a square: `∑ q : Fin n × Fin n, (if q.1 = q.2 then 1
+  else 0) = n`, by `Fintype.sum_prod_type`. Compiled.
+- S4 [ex, medium] counting rows: `#{q | q.1 ≤ q.2} = ∑ i, #{j | i ≤ j}`, a `calc` through
+  `card_filter`, `Fintype.sum_prod_type`, and `card_filter` under the sum. The parallel of P6.
 
 **Why the order picks one pair per edge.** An edge joins `u ≠ v` (looplessness) and gives two
 ordered pairs, `(u, v)` and `(v, u)`. Exactly one of `u < v`, `v < u` holds, so exactly one pair
 has its smaller end first: `edges G`, the adjacent pairs with `p.1 < p.2`, holds each edge once,
 and swapping gives the other orientation of each.
 
-**Supplied, general**, each practiced in §9 and §13: `card_filter`, `Fintype.sum_prod_type`,
+**Supplied, general**, each practiced in §10 and in S1–S4: `card_filter`, `Fintype.sum_prod_type`,
 `card_union_of_disjoint`, `card_image_of_injective`, `Prod.swap_injective`,
 `Finset.Subset.antisymm`, the membership lemmas. **Supplied, about graphs**: symmetry of `G.Adj`
 (`h.symm`); the student's own `neighborhood_eq_neighborFinset` (§3 P3, with
@@ -949,28 +1055,30 @@ before the split of P4 (`plans/probes/Course.lean`); P4–P5 below are its two i
 |---|---|---|---|---|
 | 1 | def | `pairs G := univ.filter (fun p => G.Adj p.1 p.2)` | — | easy |
 | 2 | def | `edges G := univ.filter (fun p => G.Adj p.1 p.2 ∧ p.1 < p.2)`; spec also accepts `(pairs G).filter (·.1 < ·.2)` (compiled) | — | easy |
-| 3 | ex | `G.Adj u v → (u, v) ∈ edges G ∨ (v, u) ∈ edges G` | `u ≠ v` by `ne_of_adj`; split by `omega`; the second case by `h.symm` (§9 P9) | easy |
-| 4 | ex | `pairs G ⊆ edges G ∪ (edges G).image Prod.swap` | a pair is an edge or a swapped edge, by P3 (§9 P10) | medium |
-| 5 | ex | `edges G ∪ (edges G).image Prod.swap ⊆ pairs G` | an edge is a pair, a swapped edge a pair by symmetry (§9 P11) | easy |
-| 6 | ex | `#(pairs G) = ∑ u, G.degree u` | `calc`: `card_filter`, `Fintype.sum_prod_type`, `card_filter` under the sum, §3 P3 with `card_neighborFinset_eq_degree` (§13 P4) | medium |
-| 7 | ex | `#((edges G).image Prod.swap) = #(edges G)` | `card_image_of_injective` (§9 P8) | easy |
+| 3 | ex | `G.Adj u v → (u, v) ∈ edges G ∨ (v, u) ∈ edges G` | `u ≠ v` by `ne_of_adj`; split by `omega`; the second case by `h.symm` (§10 P9) | easy |
+| 4 | ex | `pairs G ⊆ edges G ∪ (edges G).image Prod.swap` | a pair is an edge or a swapped edge, by P3 (§10 P10) | medium |
+| 5 | ex | `edges G ∪ (edges G).image Prod.swap ⊆ pairs G` | an edge is a pair, a swapped edge a pair by symmetry (§10 P11) | easy |
+| 6 | ex | `#(pairs G) = ∑ u, G.degree u` | `calc`: `card_filter`, `Fintype.sum_prod_type`, `card_filter` under the sum, §3 P3 with `card_neighborFinset_eq_degree` (S4) | medium |
+| 7 | ex | `#((edges G).image Prod.swap) = #(edges G)` | `card_image_of_injective` (§10 P8) | easy |
 | 8 | ex | `Disjoint (edges G) ((edges G).image Prod.swap)` | a pair in both has `u < v` and `v < u` | medium |
 | 9 | ex | `∑ u, G.degree u = 2 * #(edges G)` | `calc` through P6, the equality `Subset.antisymm P4 P5`, `card_union_of_disjoint` with P8, P7 | medium |
-| 10 | ex | `Even (∑ u, G.degree u)` | witness `#(edges G)` (`Even` from §8) | easy |
+| 10 | ex | `Even (∑ u, G.degree u)` | witness `#(edges G)` (`Even` from §9) | easy |
 | 11 | ex | `(∀ v, G.degree v = k) → 2 * #(edges G) = n * k` | rewrite by P9; the constant sum | easy |
 | 12 | ex | no graph on `Fin 5` has every degree 3 | P11 gives `2e = 15` | easy |
 | 13 | ex, the extension | `(∀ v, G.degree v = k) → #(edges G) = n * k / 2` | from P11 by `omega` | easy |
 
-13 problems (§6 before had 11 and one marked optional; its P4 is now P4–P5, and its division form
-is P13, the separately justified extension of decision 7's review). Concepts: **edges as pairs**
-(P1–P3), **the handshaking theorem** (P4–P9), and **consequences** (P10–P13), which is the last
-concept and carries the `@goal` [P: slugs and titles are §14's build's]. Gate 3: P4, P9, P12.
+17 problems: S1–S4 and P1–P13 (§6 before had 11 and one marked optional; its P4 is now P4–P5,
+and its division form is P13, the separately justified extension of decision 7's review; S1–S4
+were §13, decision 29). Concepts: **`calc`** (S1), **indicators** (S2), **double sums** (S3–S4),
+**edges as pairs** (P1–P3), **the
+handshaking theorem** (P4–P9), and **consequences** (P10–P13), which is the last concept and
+carries the `@goal` [P: slugs and titles are §14's build's]. Gate 3: P4, P9, P12.
 
 **Technical feasibility** (compiled, before the split): every statement and reference compiles in
 the environment, and none closes with one tactic. **Suitability for a beginner** [P], a separate
 question: P4 was the longest proof of the subject, about fifteen lines of membership bookkeeping,
-and is now two inclusions, each the parallel of one in §9. P6 and P9 are `calc` chains of links
-written in §9 and §13. The rest are short. The blind students judge it at the section's review
+and is now two inclusions, each the parallel of one in §10. P6 and P9 are `calc` chains of links
+written in §10 and in S1–S4. The rest are short. The blind students judge it at the section's review
 [R: reviews.md].
 
 **Fallback**, for the author to decide only if the students stall on P4 after the section's fixes:
@@ -992,19 +1100,19 @@ each lemma's dependencies:
 
 | theorem | lemmas, in order | each depends on | assembly |
 |---|---|---|---|
-| `P4.dist 0 3 = 3` (§7) | P3 a route of length 3; P4 a walk of length 2 has a middle vertex; P5 no walk from 0 to 3 is shorter than 3 | P3: §4 P1's construction. P4: §4 P4's `getVert`. P5: P4, the two supplied walk facts, `decide` over a vertex (§4 P4) | P6: `dist_le` on P3, and P5 on a walk of length `dist` (`exists_walk_length_eq_dist`) |
+| `P4.dist 0 3 = 3` (§7) | P3 the upper bound `P4.dist 0 3 ≤ 3` (`dist_le` on a walk written with its type); P4 a walk of length 2 has a middle vertex; P5 no walk from 0 to 3 is shorter than 3 | P3: §4 P1's construction. P4: §4 P4's `getVert`. P5: P4, the two supplied walk facts, `decide` over every middle vertex (§6 E1) | P6: P3, and P5 on a walk of length `dist` (`exists_walk_length_eq_dist`) |
 | the five-cycle is not bipartite (§5) | P4 two steps return to the same side | P4: the definition of a bipartition | P10: P4 twice and the closing edge |
 | the hexagon is not two triangles (§6) | P4 a bipartition travels across an isomorphism | P4: `map_adj`, `right_inv` | P5: §5 P3, P4, and §5 P4 on a triangle |
-| `⊤` needs `n + 1` colors (§10) | P1 a proper coloring of `⊤` is injective | P1: the adjacency of `⊤` | P2: `Fintype.card_le_of_injective` |
-| the pairs off the diagonal (§9) | P10 every off-diagonal pair is in the union; P11 every pair of the union is off the diagonal | P10: P9, §9 P7. P11: the definitions | prose: `Subset.antisymm`, one term |
-| the partition of adjacent pairs (§14) | P4 adjacent pairs are edges or swapped edges; P5 the converse | P4: P3 (§9 P10's parallel). P5: symmetry (§9 P11's) | inside P9's `calc`, as `Subset.antisymm P4 P5` |
-| the handshaking theorem (§14) | P1–P8 as listed | §9, §13, §3 P3, §1 `ne_of_adj` | P9, a `calc` of P6, the partition, P8 and P7 |
-| degrees of `G` and `Gᶜ` (§11) | P4 disjoint neighborhoods; P5 their union is `univ.erase v` | P4: `compl_adj`. P5: `by_cases`, `ne_of_adj` | P6: `card_union_of_disjoint` and §3 P7's count |
-| degree under isomorphism (§12) | P1 the map is injective; P2 neighbors go to neighbors, as an image | P1: `left_inv`. P2: `map_adj`, §9 P2's method | P3: `card_image_of_injective`, or prose if one step |
+| `⊤` needs `n + 1` colors (§11) | P1 a proper coloring of `⊤` is injective | P1: the adjacency of `⊤` | P2: `Fintype.card_le_of_injective` |
+| the pairs off the diagonal (§10) | P10 every off-diagonal pair is in the union; P11 every pair of the union is off the diagonal | P10: P9, §10 P7. P11: the definitions | prose: `Subset.antisymm`, one term |
+| the partition of adjacent pairs (§14) | P4 adjacent pairs are edges or swapped edges; P5 the converse | P4: P3 (§10 P10's parallel). P5: symmetry (§10 P11's) | inside P9's `calc`, as `Subset.antisymm P4 P5` |
+| the handshaking theorem (§14) | P1–P8 as listed | §10, §14, §3 P3, §1 `ne_of_adj` | P9, a `calc` of P6, the partition, P8 and P7 |
+| degrees of `G` and `Gᶜ` (§12) | P4 disjoint neighborhoods; P5 their union is `univ.erase v` | P4: `compl_adj`. P5: `by_cases`, `ne_of_adj` | P6: `card_union_of_disjoint` and §3 P7's count |
+| degree under isomorphism (§13) | P1 the map is injective; P2 neighbors go to neighbors, as an image | P1: `left_inv`. P2: `map_adj`, §10 P2's method | P3: `card_image_of_injective`, or prose if one step |
 | bipartite iff two-colorable (§5) | P8 colorings to bipartitions; P9 bipartitions with decidable sides to colorings | P8: `omega` on `Fin 2`. P9: `if`, `by_cases` (P7) | prose: Mathlib's `Colorable 2` through `toColoring` |
 | the degree bound and its sharpness (§3) | P6 no vertex is its own neighbor | P6: §1's `ne_of_adj` through `toGraph` | P7 the count; P8 the reverse inclusion in `⊤` |
 
-Not split [P]: every vertex of a cycle has two neighbors (§11 P1, 10 lines in three parallel
+Not split [P]: every vertex of a cycle has two neighbors (§12 P1, 10 lines in three parallel
 cases, each case a step of no interest alone); the triangle inequality (§7 P1, a 3-line `calc`).
 No helper lemma proves any of these theorems for the student: each lemma above is a step the
 student proves, and the supplied facts are the library's general ones, named in the prose.
@@ -1022,11 +1130,15 @@ Checked for each section against the ones before it; the bridges, with what they
 | §4 walks | §5 bipartitions | §5 P4, two steps return to the same side |
 | §5 bipartitions | §6 isomorphism | §6 P4–P5, bipartiteness as an invariant where degrees agree |
 | §4 walks | §7 distance | §7 P1 (§4 P3's joining), §7 P4–P5 (§4 P4's `getVert`) |
-| §3 degree | §8 Euler trails | §8 P4, the degrees of `⊤` against an Euler trail |
-| §9 injectivity | §10 coloring | §10 P1–P2, a coloring of `⊤` as an injective map |
-| §1 complement, §3 neighborhoods | §11 complements' degrees | §11 P4–P6 |
-| §6 isomorphism, §9 images | §12 the invariant proved | §12 P2 |
-| §9, §13 counting | §14 the theorem stated in §3 | §14 P6, P9 |
+| §3 degree | §9 Euler trails | §9 P4, the degrees of `⊤` against an Euler trail |
+| §10 injectivity | §11 coloring | §11 P1–P2, a coloring of `⊤` as an injective map |
+| §1 complement, §3 neighborhoods | §12 complements' degrees | §12 P4–P6 |
+| §6 isomorphism, §10 images | §13 the invariant proved | §13 P2 |
+| §4 walks, §5 the triangle | §8 trees | §8 P3, a triangle's walk is a cycle; §8 P5, walks carried into a larger graph |
+| §4 connectivity, §3 the star | §8 trees | §8 P6–P7, `P4.connected` and `star_connected` with a rank |
+| §7 distance | §8 rooted trees | §8 P10, a leaf's level as its distance from the root |
+| §1 `Graph`, §3 neighborhoods | §8 directed graphs | §8 P11–P13, a graph without its axioms, in-neighborhoods as filters |
+| §10 counting, §14's sums | §14 the theorem stated in §3 | §14 P6, P9 |
 
 No gap found without a bridge. §2 (7 problems) is a handoff whose `rfl` correspondences are prose
 (the author's first review: "Do not artificially lengthen a definitional proof"); its uses are §3
@@ -1043,22 +1155,26 @@ P3–P6 and §4 P1.
 | 5 | Bipartite Graphs and Two-Colorings | 14 | §7 P1, P4, P6; §12 P1–P6 | §12 P3 recast as the student's parity coloring; two steps on the same side (+1, decision 21); the five-cycle as a bipartition; three applications (+3, decision 28); the bridge from no bipartition to no two-coloring (+1, 2026-11-29) |
 | 6 | Isomorphism | 5 | §8 P1, P2, P5 | the invariant from Mathlib through the handoff; bipartiteness as an invariant (+2, decision 21) |
 | 7 | Distance | 6 | §11, 4 | the distance problem split in four (+3); `dist 0 2 = 0` to prose (−1) |
-| | **first part** | **69** | | |
-| 8 | Euler and Hamilton Paths | 4 | §10, 4 | — |
-| 9 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
-| 10 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
-| 11 | Special Graphs | 7 | §7 P2, P3, P5; §5 P3–P4 | the complement degrees in three (+2) |
-| 12 | Isomorphism Invariants | 3 | §8 P3–P4 | degree under isomorphism in two (+1) |
-| 13 | Finite Sums | 4 | §4, 4 | — |
-| 14 | The Handshaking Theorem | 13 | §6, 11 (+1 optional) | the partition in two (+1); the division form a problem (+1); the goal |
+| 8 | Trees | 13 | — | new (decision 29): trees, spanning trees, rooted trees; directed graphs, brief |
+| | **first part** | **82** | | |
+| 9 | Euler and Hamilton Paths | 4 | §10, 4 | — |
+| 10 | Finite Sets and Counting | 11 | §3 P2–P11 | the off-diagonal split in two (+1) |
+| 11 | Coloring | 2 | §12 P7 | after the counting; injectivity as a warm-up (+1, decision 21) |
+| 12 | Special Graphs | 7 | §7 P2, P3, P5; §5 P3–P4 | the complement degrees in three (+2) |
+| 13 | Isomorphism Invariants | 3 | §8 P3–P4 | degree under isomorphism in two (+1) |
+| 14 | The Handshaking Theorem | 17 | §6, 11 (+1 optional); §4, 4 | finite sums merged in as its first concept, S1–S4 (decision 29; §13 until then); the partition in two (+1); the division form a problem (+1); the goal |
 | | **second part** | **44** | | |
-| | **total** | **113** | **78 (+1)** | +35 (decision 28's applications among them, three of them §5's), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+| | **total** | **126** | **78 (+1)** | +48: §8 Trees (+13, decision 29), and +35 before it (decision 28's applications among them, three of them §5's), of which decisions 22, 25 and 26 give 5: the splits (+9, less one problem to prose), the neighborhood exercises (+4), the bridges (+6), the division form (+1) |
+
+§1–§6, 63 problems, are built and published (v19, 2026-11-29); 63 remain: §7 (6), §8 (13), and the
+second part (44).
 
 ## The goal
 
 The last concept of §14, the handshaking theorem's consequences (decision 21): every concept of
-the subject is on its path, §1–§7 first. Distance (§7) ends the first part. Before decision 21 the
-goal was Distance (decision 5).
+the subject is on its path, §1–§8 first. Trees (§8) ends the first part (decision 29; Distance, §7,
+ended it before). Before decision 21 the goal was Distance (decision 5). Decision 29 keeps the
+student's proof of the handshaking theorem as the last section and its goal.
 
 ## Evidence
 
@@ -1301,6 +1417,28 @@ graded from its starting code, and the prose's claims.
     tactic closed them (rule 16): Mathlib's `⊥` on two vertices (`not_connected_bot`) became the
     translation of §1's `emptyGraph`, and "`⊤` is connected" (`simp`) became "every two vertices of
     `⊤` are at most one step apart". Reviewed under `.lake/polya/reviews/graphtheory/vibeEx/`.
+29. 2026-11-29, **trees, directed graphs, and the order of the last part**, after a comparison with
+    undergraduate CS curricula (CS2013 *Graphs and Trees* and *Algorithms*, CS2023 MSF-Discrete and
+    AL-Foundational, Berkeley CS70, Stanford CS103, UW CSE 311 and 373), which found trees in every
+    core and absent from this plan: "add a trees section, leave out planarity, matching and
+    hypercubes. If possible directed graphs should be merged into another section as a brief topic.
+    Maybe have handshaking theorem proof as the final goal last section which is a long module
+    proving lemmas which help to reach proof of handshaking theorem at the end." So:
+    - **§8 Trees** is new, the last section of the first part (Rosen 11.1, 11.4): the student's
+      `IsAcyclic`, `IsTree`, `IsSpanningTree`, two trees proved by a rank (`noCycle_of_rank`, a
+      library lemma), rooted trees through §7's distance. Mathlib's trees (`Acyclic`) import its
+      handshaking theorem, which §14 has the student prove, so they stay outside the fence.
+    - **Directed graphs** are §8's last concept, brief: the student's one-field `Digraph`,
+      in-neighborhoods, and the directed path as a rooted path oriented away from its root.
+    - **Planarity, matching and hypercubes** stay out (decision 10 already omitted planarity).
+      Algorithms (traversals, representations, weighted shortest paths, minimum spanning trees)
+      stay out by decision 13, said in prose where they fit.
+    - **The handshaking theorem stays the last section and the goal**, now one long module:
+      §13 Finite Sums is merged into §14 as its first concept (S1–S4), before the lemmas P1–P13
+      and the theorem.
+    - **Renumbering**: §8–§12 became §9–§13, and §13 became §14's first concept; the subject keeps
+      14 sections and grows from 113 problems to 126. The section numbers in decisions 1–28, in
+      "Evidence", and in the entries' "(… before)" notes are those of their time.
 
 ## The prompts that produced this plan
 
@@ -1686,3 +1824,9 @@ The revision for a computer science undergraduate, 2026-11-24:
 > Complete the authorized planning work and stop with the revised plan ready for my review.
 >
 > Ask for my permission as needed
+
+The trees section, 2026-11-29:
+
+> As we had previously discussed, I want this polya tutorial to be a graph theory tutorial influenced by the material in rosen for computer scientists rather than mathematicians. What this means is that I want the first few modules to focus on topics that are most relevant to a student studying computer science rather than mathematics. Look through GRAPHTHEORY_PLAN.md and review the current plan. Look through past University Undergraduate CS Curricula and see the amount of graph theory they learn. Compare our current plan and what has been currently achieved by the current state of the polya tutorial (What has been published so far) to the expected knowledge after taking an undergraduate cs graph theory courses and report the following: what topics must be covered and what topics have been and have not been covered and which section they will be covered in. I want to gauge how much at minimum effort I have to put in.
+
+> add a trees section, leave out planarity, matching and hypercubes. If possible directed graphs should be merged into another section as a brief topic. Maybe have handshaking theorem proof as the final goal last section which is a long module proving lemmas which help to reach proof of handshaking theorem at the end. Use this decisions to update plan accordingly and tell me what has changed.

@@ -37,22 +37,27 @@ the sizes below no longer govern the introductions.
 | 6 | `invariants` | theorem | Standard | properties isomorphisms carry, and why agreeing invariants are not enough |
 | 7 | `distance` | theorem | Standard | distance as the least walk length, with its convention for unreachable pairs |
 | 7 | `shortest_walks` | theorem | Standard | the method of an upper bound by a route and a lower bound against every shorter walk |
-| 8 | `hamilton` | theorem | Standard | Hamilton paths and cycles, built from §4's paths and cycles |
-| 8 | `euler_trails` | theorem | Standard | Euler trails and circuits, and the parity of degrees they force |
-| 9 | `images` | theorem | Standard | the image of a finite set under a map, and injectivity |
-| 9 | `disjoint_unions` | theorem | Short | a fact: disjoint sets add their sizes |
-| 9 | `pairs_and_swapping` | theorem | Standard | ordered pairs and the swap, new to the student |
-| 9 | `splitting_by_order` | theorem | Short | a fact: distinct pairs split by which end is smaller |
-| 10 | `colors_that_cannot_suffice` | theorem | Short | a fact: the complete graph needs a color per vertex, by injectivity |
-| 11 | `cycles` | theorem | Short | a fact about the cycle family of §5: two neighbors at every vertex |
-| 11 | `complete_bipartite` | definition | Short | a variation on §5's bipartite graphs |
-| 11 | `complements_and_regular` | theorem | Standard | the degrees of a graph and its complement, and regular graphs |
-| 12 | `degree_invariant` | theorem | Short | a fact: degree is an isomorphism invariant, proved for the student's `Iso` |
-| 13 | `calc` | theorem | Short | a chain of equalities, a device on counts already proved |
-| 13 | `indicators` | theorem | Short | a count written as a sum of ones |
-| 13 | `double_sums` | theorem | Standard | sums over pairs as sums of sums, new to the student |
+| 8 | `trees` | definition | Major | acyclic graphs and trees, defined by the student; a chapter-opening notion (Rosen 11) and core in every CS curriculum |
+| 8 | `spanning_trees` | definition | Short | a tree inside a graph on all its vertices, a variation on `trees` and §1's subgraphs |
+| 8 | `rooted_trees` | theorem | Short | a tree with a chosen root, whose levels are §7's distances |
+| 8 | `directed_graphs` | definition | Standard | a new definition built from §1's `Graph` without its axioms; in-neighborhoods as §3's filters |
+| 9 | `hamilton` | theorem | Standard | Hamilton paths and cycles, built from §4's paths and cycles |
+| 9 | `euler_trails` | theorem | Standard | Euler trails and circuits, and the parity of degrees they force |
+| 10 | `images` | theorem | Standard | the image of a finite set under a map, and injectivity |
+| 10 | `disjoint_unions` | theorem | Short | a fact: disjoint sets add their sizes |
+| 10 | `pairs_and_swapping` | theorem | Standard | ordered pairs and the swap, new to the student |
+| 10 | `splitting_by_order` | theorem | Short | a fact: distinct pairs split by which end is smaller |
+| 11 | `colors_that_cannot_suffice` | theorem | Short | a fact: the complete graph needs a color per vertex, by injectivity |
+| 12 | `cycles` | theorem | Short | a fact about the cycle family of §5: two neighbors at every vertex |
+| 12 | `complete_bipartite` | definition | Short | a variation on §5's bipartite graphs |
+| 12 | `complements_and_regular` | theorem | Standard | the degrees of a graph and its complement, and regular graphs |
+| 13 | `degree_invariant` | theorem | Short | a fact: degree is an isomorphism invariant, proved for the student's `Iso` |
+| 14 | `calc` | theorem | Short | a chain of equalities, a device on counts already proved |
+| 14 | `indicators` | theorem | Short | a count written as a sum of ones |
+| 14 | `double_sums` | theorem | Standard | sums over pairs as sums of sums, new to the student |
 | 14 | `edges_as_pairs` | definition | Standard | an edge represented by an ordered pair with its smaller end first |
 | 14 | `handshaking` | theorem | Major | the handshaking theorem, proved by double counting; the subject's culminating proof |
 | 14 | `consequences` | theorem | Short | facts from the handshaking theorem: evenness and regular graphs; the `@goal` |
 
-37 concepts: 5 Major, 19 Standard, 13 Short; 12 asking mainly for definitions, 25 for theorems.
+41 concepts: 6 Major, 20 Standard, 15 Short; 15 asking mainly for definitions, 26 for theorems
+(§8's four added, and §13's three concepts moved into §14, by plan decision 29).
