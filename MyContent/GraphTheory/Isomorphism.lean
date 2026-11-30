@@ -29,7 +29,7 @@ figure, the upper row is `P4`, the path graph on four vertices, your `path4` tra
 Mathlib: its only edges join each vertex to the next. The lower row is a graph `otherPath` on the
 same four vertices, whose edges join 0 to 1, 0 to 2 and 1 to 3. Drawn differently, `otherPath` is
 a path graph too, and the two are isomorphic.
-```tikz Above, 0 to 3 in a row, each joined to the next. Below, 0 to 3 in a row: 0–1, 0–2, 1–3.
+```tikz Two rows of 0 to 3: above, each joined to the next; below, 0 joined to 1 and 2, 1 to 3.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \foreach \i in {0, 1, 2, 3} \node[v] (a\i) at (1.2*\i, 1.6) {\i};
 \draw (a0) -- (a1) -- (a2) -- (a3);
@@ -69,8 +69,8 @@ example {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (e : Iso G H) (u v 
     e.invFun (e.toFun v) = v ∧ e.toFun (e.invFun w) = w ∧
       (G.Adj u v ↔ H.Adj (e.toFun u) (e.toFun v)) := by
   refine ⟨?_, ?_, ?_⟩
-  · apply e.left_inv
-  · apply e.right_inv
+  · grind [e.left_inv, Function.LeftInverse]
+  · grind [e.right_inv, Function.RightInverse]
   · simp [e.map_adj]
 
 /-- @spec -/
@@ -153,9 +153,10 @@ image. Two graphs that differ in an invariant are not isomorphic. The star on fo
 @preamble
 Mathlib writes an isomorphism from `G` to `H` as `f : G ≃g H`, and applies it to a vertex like a
 function. It proves that `f` keeps degrees: the degree of `f v` in `H` is that of `v` in `G`, by
-`f.degree_eq v`. Your `Iso` becomes one by `Iso.toRelIso`, given below, whose fields are your own;
-`e.toRelIso v` is `e.toFun v`. On a small graph with its instance, `decide` computes the degree of
-a named vertex.
+`f.degree_eq v`. Your `Iso` becomes one by `Iso.toRelIso`, given below, whose fields are your own.
+Applied to a vertex, `e.toRelIso v` is `e.toFun v` by definition, but `omega` treats the two as
+different terms. On a small graph with its instance, `decide` computes the degree of a named
+vertex.
 @description
 Show that there is no isomorphism from `star 2` to `P4`: from one, derive `False`.
 -/
@@ -184,7 +185,8 @@ theorem star_two_not_iso_p4 (e : Iso (star 2) P4) : False := by
 @difficulty medium
 @preamble
 Being bipartite is an invariant, and this problem proves it. For a vertex `w` of `H`,
-`e.invFun w` is the vertex of `G` that `e` renames as `w`.
+`e.invFun w` is the vertex of `G` that `e` renames as `w`. We cite the theorem as
+`e.isBipartition hP`.
 @description
 Show that if `P` is a bipartition of `G` and `e` is an isomorphism from `G` to `H`, then placing
 each vertex `w` of `H` on the side of `e.invFun w` gives a bipartition of `H`.
@@ -213,8 +215,8 @@ on 3, 4, 5: two different vertices are adjacent when both are below 3 or neither
 ```
 Like the cycle graph on six vertices, `cycle 3`, it has six vertices and six edges, and every
 vertex has degree 2, so no degree tells the two apart. Being connected is an invariant too, and
-`twoTriangles` is in two pieces. This course, though, never carries a walk across an isomorphism.
-Lean reads `cycle (2 * 1 + 1)` as `cycle 3`.
+`twoTriangles` is in two pieces. We have no theorem, though, that carries a walk across an
+isomorphism. Lean reads `cycle (2 * 1 + 1)` as `cycle 3`.
 @description
 Show that there is no isomorphism from `cycle 3` to `twoTriangles`.
 -/

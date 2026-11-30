@@ -745,9 +745,10 @@ by two invariants, degree and bipartiteness, the second where every degree agree
 `isomorphism` ("Isomorphism", `P4` above `otherPath` drawn with its vertices in order):
 `define_iso` (`structure Iso {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W)` with `toFun`,
 `invFun`, `left_inv : ∀ v, invFun (toFun v) = v`, `right_inv : ∀ w, toFun (invFun w) = w`,
-`map_adj : ∀ u v, G.Adj u v ↔ H.Adj (toFun u) (toFun v)`, all explicit; specs: the fields by
-`apply` and `simp [e.map_adj]`, the two functions' types, and `Nonempty (Iso ⊤ ⊤)` on `Bool` by
-`grind`, accepting implicit binders, the `↔` either way, `Function.LeftInverse`, reordered fields;
+`map_adj : ∀ u v, G.Adj u v ↔ H.Adj (toFun u) (toFun v)`, all explicit; specs: the inverse laws
+by `grind` (vibe-proving review: `apply` rejected the laws written `v = invFun (toFun v)`), `map_adj` by
+`simp [e.map_adj]`, the two functions' types, and `Nonempty (Iso ⊤ ⊤)` on `Bool` by `grind`,
+accepting implicit binders, the `↔` either way, the laws either way, `Function.LeftInverse`, reordered fields;
 rejecting `→` for `↔` and a missing inverse), E1 `define_iso_p4` (`isoP4 : Iso P4 otherPath`,
 `@spec none`: any term of the type is right; `otherPath` given, adjacency
 `i.val + 2 = j.val ∨ j.val + 2 = i.val ∨ i.val + j.val = 1`, the path 2–0–1–3, with its instance;
@@ -761,9 +762,10 @@ accepted), E3 `cycle_three_not_iso_two_triangles` (`twoTriangles` given, adjacen
 from §5's `cycle_two_mul_add_one_isBipartition 1`, carried across, and the triangle 0, 1, 2 by
 §5's two-step lemma; a student's route pulls the triangle back into `cycle 3` by `map_adj`, "has a
 triangle" being an invariant too, and is accepted (the author, 2026-11-29: "Accept both solutions
-for problem 63"): no wording forces one route on concrete graphs, as in §5's triangle problem). Departures: the given path is `otherPath`, not `P4'`, since the grader
+for problem 63"): no wording forces one route on concrete graphs, as in §5's triangle problem; `@difficulty hard`, not the entry's medium: three earlier results combined with no route named). Departures: the given path is `otherPath`, not `P4'`, since the grader
 cannot match a given whose name ends in a prime (STYLE.md); "not isomorphic" is stated as
-`(e : Iso G H) : False`. Graded alternatives and controls: `.lake/polya/reviews/graphtheory/iso6-alts/`.
+`(e : Iso G H) : False`. Graded alternatives and controls: `.lake/polya/reviews/graphtheory/iso6-alts/`; the spec's,
+`.lake/polya/reviews/graphtheory/vibe6/alts/` (eight correct encodings PASS, four wrong FAIL).
 
 ### §7. Distance
 
