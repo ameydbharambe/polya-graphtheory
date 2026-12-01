@@ -65,6 +65,21 @@ example :
 
 /-! @end -/
 
+/--
+@problem succ_adj_seven_iff
+@title The Neighbors of 7
+@concept adjacency
+@kind example
+@difficulty easy
+@preamble
+In the figure, 3 is adjacent to 2 and to 4, and to no other number.
+@description
+Show that 7 is adjacent, for `SuccAdj`, to exactly the numbers 6 and 8.
+-/
+theorem succAdj_seven_iff (w : ℕ) : SuccAdj 7 w ↔ w = 6 ∨ w = 8 := by
+  simp only [SuccAdj]
+  omega
+
 /-!
 @concept graph
 @title Simple Graphs
@@ -445,6 +460,59 @@ example {V : Type} (G H : Graph V) : G.IsSubgraph H ↔ ∀ u v, G.Adj u v → H
 /-! @end -/
 
 /-!
+@problem succ_graph_subgraphs
+@title Subgraphs of the Natural Numbers
+@concept subgraph
+@kind example
+@difficulty medium
+@preamble
+`gapTwo`, given below, joins two natural numbers when they differ by 2, through the relation
+`GapTwo`, as `succGraph` does through `SuccAdj`:
+```tikz A row of circles 0 to 6, an arc from each to the one two places on, and dots after.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\foreach \i in {0, ..., 6} \node[v] (v\i) at (1.1*\i, 0) {\i};
+\draw (v0) to[bend left=40] (v2); \draw (v1) to[bend right=40] (v3);
+\draw (v2) to[bend left=40] (v4); \draw (v3) to[bend right=40] (v5);
+\draw (v4) to[bend left=40] (v6); \node at (7.9, 0) {…}; \end{tikzpicture}
+```
+A proof that one graph is not a subgraph of another names an edge of the first that the second
+lacks. `intro` sees through a definition: on a goal `G.IsSubgraph H` it introduces the two vertices
+and the hypothesis that they are adjacent in `G`. In the same way, a hypothesis
+`h : G.IsSubgraph H` is a function, and applies as one.
+@description
+Show that `succGraph` is a subgraph of `completeGraph ℕ`, and that `gapTwo` is not a subgraph
+of `succGraph`.
+-/
+
+/-- @given -/
+def GapTwo : ℕ → ℕ → Prop := fun m n => m + 2 = n ∨ n + 2 = m
+
+/-- @given -/
+def gapTwo : Graph ℕ where
+  Adj := GapTwo
+  symm h := by
+    simp only [GapTwo] at h ⊢
+    omega
+  loopless n h := by
+    simp only [GapTwo] at h
+    omega
+
+theorem succGraph_isSubgraph_and_not_gapTwo :
+    succGraph.IsSubgraph (completeGraph ℕ) ∧ ¬ gapTwo.IsSubgraph succGraph := by
+  have h1 : succGraph.IsSubgraph (completeGraph ℕ) := fun h => succGraph.ne_of_adj h
+  have h2 : ¬ gapTwo.IsSubgraph succGraph := by
+    intro h
+    have h02 : gapTwo.Adj 0 2 := by
+      left
+      rfl
+    have h' := h h02
+    simp only [succGraph, SuccAdj] at h'
+    omega
+  exact ⟨h1, h2⟩
+
+/-! @end -/
+
+/-!
 @concept complement
 @title The Complement of a Graph
 @kind definition
@@ -529,10 +597,6 @@ theorem Graph.compl_compl_adj {V : Type} (G : Graph V) (u v : V) :
 The subgraph relation compares two graphs by their edges, and the complement exchanges the edges
 of a graph with the pairs it leaves unjoined. So complementing turns the comparison around: the
 larger graph has the smaller complement.
-
-`intro` sees through a definition too: on a goal `G.IsSubgraph H` it introduces the two vertices
-and the hypothesis that they are adjacent in `G`. In the same way, a hypothesis
-`h : G.IsSubgraph H` is a function, and applies as one.
 @description
 Show that if `G` is a subgraph of `H`, then the complement of `H` is a subgraph of the
 complement of `G`.
@@ -541,5 +605,46 @@ theorem Graph.compl_isSubgraph_compl {V : Type} (G H : Graph V) (h : G.IsSubgrap
     H.compl.IsSubgraph G.compl := by
   intro u v huv
   exact ⟨huv.1, fun hG => huv.2 (h hG)⟩
+
+/-!
+@problem ring5_compl
+@title The Ring of Five and Its Complement
+@concept complement
+@kind example
+@difficulty medium
+@preamble
+This problem draws on the whole section. `ring5`, given below, is the ring drawn where complements
+were introduced: `RingAdj a b` says that `b` comes just after `a` round the ring of 0 to 4, or
+`a` just after `b`.
+@description
+Show that `ring5` is a subgraph of `completeGraph (Fin 5)`, that its complement joins 0 to 2, and
+that its complement does not join 0 to 1.
+-/
+
+/-- @given -/
+def RingAdj : ℕ → ℕ → Prop := fun a b => (a + 1) % 5 = b ∨ (b + 1) % 5 = a
+
+/-- @given -/
+def ring5 : Graph (Fin 5) where
+  Adj i j := RingAdj i.val j.val
+  symm h := by
+    simp only [RingAdj] at h ⊢
+    omega
+  loopless v h := by
+    simp only [RingAdj] at h
+    omega
+
+theorem ring5_compl : ring5.IsSubgraph (completeGraph (Fin 5)) ∧ ring5.compl.Adj 0 2 ∧
+    ¬ ring5.compl.Adj 0 1 := by
+  have hsub : ring5.IsSubgraph (completeGraph (Fin 5)) := fun h => ring5.ne_of_adj h
+  have h02 : ring5.compl.Adj 0 2 := by
+    simp only [Graph.compl, ring5, RingAdj]
+    omega
+  have h01 : ¬ ring5.compl.Adj 0 1 := by
+    simp only [Graph.compl, ring5, RingAdj]
+    omega
+  exact ⟨hsub, h02, h01⟩
+
+/-! @end -/
 
 end GraphTheory

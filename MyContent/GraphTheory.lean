@@ -7,6 +7,7 @@ import MyContent.GraphTheory.Isomorphism
 import MyContent.GraphTheory.Distance
 import MyContent.GraphTheory.Trees
 import MyContent.GraphTheory.Euler
+import MyContent.GraphTheory.Counting
 /-! @subject graphtheory
 @title Graph Theory
 

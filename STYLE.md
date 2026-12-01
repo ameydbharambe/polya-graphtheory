@@ -124,3 +124,17 @@ only this repository needs. Read both before writing.
   `⟨k, h⟩` inside an `omega` step are avoided too (name the vertex first, §4's
   `star_connected`). Specs, which the student never sees, may use anything (§8 round 2, four
   references).
+- A statement never leaves a course name that Lean also has at its root to be resolved without an
+  expected type: `star` is also `Star.star`, and with a numeral argument (`star 2`, not `star n`)
+  nothing rules the root one out, so `(star 2).Walk u v` elaborates in the build but
+  fails Polya's re-read of the statement ("failed to synthesize instance"); write
+  `SimpleGraph.Walk (star 2) u v`, where a graph is expected (§9's `star_two_not_is_eulerian`,
+  2026-11-30). `Iso (star 2) P4` and `(star 2).degree` inside a proof are safe.
+- A worked example in a preamble compiles in **that problem's context**, which holds only what its
+  reference uses, not the whole section: `ring4.IsEulerian` in `house_has_euler_trail`'s preamble
+  was "Unknown identifier" there (§9 re-read, 2026-11-30). Grade a preamble's `lean` block with
+  `check.py` against the problem, or build it from Mathlib and the problem's givens alone. The same
+  holds of a name the prose offers as a tool: §6's capstone pointed to `isoPentagram`, which its
+  context does not hold, and a student who used it failed (decision-30 batch, 2026-11-30). A name
+  outside the context may be mentioned only as a pattern to repeat, and `checks.py names` with its
+  `_ok.txt` reason is where that is decided.

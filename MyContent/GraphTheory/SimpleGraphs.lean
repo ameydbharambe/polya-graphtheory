@@ -226,4 +226,40 @@ theorem succGraph_compl_triangle :
   simp only [SimpleGraph.compl_adj, Graph.toSimpleGraph, succGraph, SuccAdj]
   omega
 
+/--
+@problem gap_two_in_mathlib
+@title The Gap-Two Graph in Mathlib
+@concept mathlib_graph
+@kind example
+@difficulty medium
+@preamble
+This problem draws on the whole section. `gapTwo`, from the subgraphs of the graphs section, joins
+two natural numbers when they differ by 2. `Graph.toSimpleGraph` unfolds with `simp only`, like
+any definition built with `where`.
+@description
+Show that the complement of `gapTwo.toSimpleGraph` joins 0 and 1, that `gapTwo.toSimpleGraph` is
+not `⊤`, and that it is not a subgraph of `succGraph.toSimpleGraph`.
+-/
+theorem gapTwo_in_mathlib : gapTwo.toSimpleGraphᶜ.Adj 0 1 ∧ gapTwo.toSimpleGraph ≠ ⊤ ∧
+    ¬ gapTwo.toSimpleGraph ≤ succGraph.toSimpleGraph := by
+  have hc : gapTwo.toSimpleGraphᶜ.Adj 0 1 := by
+    simp only [SimpleGraph.compl_adj, Graph.toSimpleGraph, gapTwo, GapTwo]
+    omega
+  have hne : gapTwo.toSimpleGraph ≠ ⊤ := by
+    intro h
+    have h01 : gapTwo.toSimpleGraph.Adj 0 1 := by
+      rw [h, SimpleGraph.top_adj]
+      omega
+    simp only [Graph.toSimpleGraph, gapTwo, GapTwo] at h01
+    omega
+  have hle : ¬ gapTwo.toSimpleGraph ≤ succGraph.toSimpleGraph := by
+    intro h
+    have h02 : gapTwo.toSimpleGraph.Adj 0 2 := by
+      left
+      rfl
+    have h' := h h02
+    simp only [Graph.toSimpleGraph, succGraph, SuccAdj] at h'
+    omega
+  exact ⟨hc, hne, hle⟩
+
 end GraphTheory

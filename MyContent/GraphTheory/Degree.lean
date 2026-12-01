@@ -361,4 +361,28 @@ theorem card_neighborhood_star_hub (n : ℕ) (u : Fin (n + 2)) (hu : u.val = 0) 
   rw [card_erase_of_mem (mem_univ u), card_fin] at h2
   omega
 
+/--
+@problem card_neighborhood_star_leaf
+@title Every Leaf of a Star Has Degree 1
+@concept degree
+@kind example
+@difficulty medium
+@preamble
+This problem draws on the whole section. Here `u` is the hub of the star, a vertex whose value is
+0, and `v` is a leaf, a vertex whose value is not 0. A finite set with one element has size 1:
+```lean
+#check Finset.card_singleton  -- #({a}) = 1
+#check Finset.mem_singleton  -- a ∈ {b} ↔ a = b
+```
+@description
+Show that every leaf `v` of `star n` has degree 1.
+-/
+theorem card_neighborhood_star_leaf {n : ℕ} (u v : Fin (n + 2)) (hu : u.val = 0)
+    (hv : v.val ≠ 0) : #(neighborhood (star n) v) = 1 := by
+  have h : neighborhood (star n) v = {u} := by
+    ext w
+    rw [mem_neighborhood_star_leaf hv, mem_singleton]
+    omega
+  rw [h, card_singleton]
+
 end GraphTheory

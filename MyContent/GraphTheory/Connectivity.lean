@@ -428,4 +428,77 @@ theorem twoEdges_component_zero_ne_two :
   have h2 := reachable_closed (fun v => v.val < 2) hS h (by omega)
   omega
 
+/--
+@problem star_component_eq
+@title The Vertices of a Star Lie in One Component
+@concept component
+@kind example
+@difficulty easy
+@preamble
+A graph is connected exactly when it has one component. The star network is connected.
+@description
+Show that any two vertices of `star n` lie in the same component.
+-/
+theorem star_component_eq {n : ℕ} (u v : Fin (n + 2)) :
+    (star n).connectedComponentMk u = (star n).connectedComponentMk v := by
+  rw [SimpleGraph.ConnectedComponent.eq]
+  exact (star_connected n).preconnected u v
+
+/-!
+@problem three_parts
+@title A Network in Three Parts
+@concept component
+@kind example
+@difficulty hard
+@preamble
+This problem draws on the whole section. `threeParts`, given below with its instance, is a network
+of six machines: 0, 1 and 2 in a row, a link from 3 to 4, and 5 on its own.
+```tikz Six circles: 0, 1, 2 joined in a row; 3 joined to 4; and 5 alone.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\node[v] (v0) at (0, 0) {0}; \node[v] (v1) at (1.1, 0) {1}; \node[v] (v2) at (2.2, 0) {2};
+\node[v] (v3) at (3.6, 0) {3}; \node[v] (v4) at (4.7, 0) {4}; \node[v] (v5) at (6.1, 0) {5};
+\draw (v0) -- (v1) -- (v2); \draw (v3) -- (v4); \end{tikzpicture}
+```
+@description
+Show that 0 reaches 2, that 0 and 3 lie in different components, that `threeParts` is not
+connected, and that 5 does not reach 0.
+-/
+
+/-- @given -/
+def threeParts : SimpleGraph (Fin 6) where
+  Adj i j := (i.val + 1 = j.val ∧ j.val ≤ 2) ∨ (j.val + 1 = i.val ∧ i.val ≤ 2) ∨
+    (i.val = 3 ∧ j.val = 4) ∨ (i.val = 4 ∧ j.val = 3)
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+instance : DecidableRel threeParts.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+theorem threeParts_parts : threeParts.Reachable 0 2 ∧
+    threeParts.connectedComponentMk 0 ≠ threeParts.connectedComponentMk 3 ∧
+    ¬ threeParts.Connected ∧ ¬ threeParts.Reachable 5 0 := by
+  have h02 : threeParts.Reachable 0 2 :=
+    ⟨.cons (by decide : threeParts.Adj 0 1) (.cons (by decide : threeParts.Adj 1 2) .nil)⟩
+  have hS : ∀ u v, threeParts.Adj u v → u.val < 3 → v.val < 3 := by
+    intro u v h hu
+    simp only [threeParts] at h
+    omega
+  have h03 : ¬ threeParts.Reachable 0 3 := by
+    intro h
+    have h3 := reachable_closed (fun v => v.val < 3) hS h (by omega)
+    omega
+  have hc : threeParts.connectedComponentMk 0 ≠ threeParts.connectedComponentMk 3 := by
+    intro h
+    rw [SimpleGraph.ConnectedComponent.eq] at h
+    exact h03 h
+  have hconn : ¬ threeParts.Connected := fun h => h03 (h.preconnected 0 3)
+  have hv5 : ∀ w, ¬ threeParts.Adj 5 w := by
+    intro w h
+    simp only [threeParts] at h
+    omega
+  have h50 : ¬ threeParts.Reachable 5 0 := not_reachable_of_forall_not_adj _ hv5 (by decide)
+  exact ⟨h02, hc, hconn, h50⟩
+
+/-! @end -/
+
 end GraphTheory

@@ -258,6 +258,49 @@ theorem P4.isSpanningTree_cycle_one : IsSpanningTree P4 (cycle 1) := by
   exact ⟨hle, P4.isTree⟩
 
 /-!
+@problem paw_spanning_tree
+@title The Star Spans the Paw, Which Is Not a Tree
+@concept spanning_tree
+@kind example
+@difficulty medium
+@preamble
+`paw`, given below with the instance that decides its adjacency, is a triangle 0, 1, 2 with one
+more edge, from 0 to 3. Its edges from 0 are those of the star `star 2`, and your theorem that
+`star n` is a tree is `star_isTree`:
+```tikz The paw: a triangle 0, 1, 2 and an edge from 0 to 3; the edges 0–1, 0–2, 0–3 thick.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\node[v] (v0) at (0, 0) {0}; \node[v] (v1) at (-1, -1.2) {1}; \node[v] (v2) at (1, -1.2) {2};
+\node[v] (v3) at (0, 1.3) {3}; \draw (v1) -- (v2);
+\draw[line width=1.6pt] (v0) -- (v1) (v0) -- (v2) (v0) -- (v3); \end{tikzpicture}
+```
+@description
+Show that `star 2` is a spanning tree of `paw`, and that `paw` itself is not a tree.
+-/
+
+/-- @given -/
+def paw : SimpleGraph (Fin 4) where
+  Adj i j := ((i.val = 0 ∨ j.val = 0) ∧ i.val ≠ j.val) ∨ (i.val = 1 ∧ j.val = 2) ∨
+    (i.val = 2 ∧ j.val = 1)
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+instance : DecidableRel paw.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+theorem star_two_isSpanningTree_paw : IsSpanningTree (star 2) paw ∧ ¬ IsTree paw := by
+  have hle : star 2 ≤ paw := by
+    intro u v h
+    simp only [star] at h
+    simp only [paw]
+    omega
+  have htri : ¬ IsAcyclic paw :=
+    not_isAcyclic_of_triangle (by decide : paw.Adj 0 1) (by decide : paw.Adj 1 2)
+      (by decide : paw.Adj 2 0)
+  exact ⟨⟨hle, star_isTree 2⟩, fun h => htri h.2⟩
+
+/-! @end -/
+
+/-!
 @concept rooted_tree
 @title Rooted Trees
 @kind theorem
@@ -292,6 +335,109 @@ theorem star_dist_hub_leaf {n : ℕ} (u v : Fin (n + 2)) (hu : u.val = 0) (hv : 
   rw [SimpleGraph.dist_eq_one_iff_adj]
   simp only [star]
   omega
+
+/--
+@problem star_two_dist_leaf_leaf
+@title Rooted at a Leaf, the Other Leaves Are on Level 2
+@concept rooted_tree
+@kind example
+@difficulty medium
+@preamble
+A level depends on the root. Rooted at the leaf 1, the star `star 2` hangs the hub 0 on level 1.
+Between two vertices joined by a walk, the distance is 0 exactly when they are equal:
+```lean
+#check SimpleGraph.Reachable.dist_eq_zero_iff  -- G.Reachable u v → (G.dist u v = 0 ↔ u = v)
+```
+Lean has a `star` of its own, so the statement writes `SimpleGraph.dist (star 2) 1 2`.
+@description
+Show that in `star 2` the distance from the leaf 1 to the leaf 2 is 2.
+-/
+theorem star_two_dist_leaf_leaf : SimpleGraph.dist (star 2) 1 2 = 2 := by
+  have hle : (star 2).dist 1 2 ≤ 2 := by
+    exact SimpleGraph.dist_le (.cons (by decide : (star 2).Adj 1 0)
+      (.cons (by decide : (star 2).Adj 0 2) .nil))
+  have hr : (star 2).Reachable 1 2 := (star_connected 2).preconnected 1 2
+  have h0 : (star 2).dist 1 2 ≠ 0 := by
+    rw [Ne, hr.dist_eq_zero_iff]
+    decide
+  have h1 : (star 2).dist 1 2 ≠ 1 := by
+    rw [Ne, SimpleGraph.dist_eq_one_iff_adj]
+    decide
+  omega
+
+/-!
+@problem routers_spanning_tree
+@title A Broadcast Tree of a Network of Routers
+@concept rooted_tree
+@kind example
+@difficulty hard
+@preamble
+This problem draws on the whole section. `routers`, given below, is a network of five routers,
+with the links 0–1, 0–2, 1–2, 1–3 and 2–4; `broadcast` keeps all of them but 1–2, so that a
+message sent from router 0 reaches each router once. Rooted at 0, the routers 1 and 2 are on level
+1 and the routers 3 and 4 on level 2. On `ℕ`, `/` is division with the remainder dropped, and
+`omega` reads it:
+```tikz Five routers: 0 on top, 1 and 2 below it, 3 below 1 and 4 below 2; the link 1–2 thin.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\node[v] (v0) at (0, 0) {0}; \node[v] (v1) at (-1, -1.2) {1}; \node[v] (v2) at (1, -1.2) {2};
+\node[v] (v3) at (-1, -2.4) {3}; \node[v] (v4) at (1, -2.4) {4}; \draw (v1) -- (v2);
+\draw[line width=1.6pt] (v0) -- (v1) (v0) -- (v2) (v1) -- (v3) (v2) -- (v4); \end{tikzpicture}
+```
+@description
+Show that `broadcast` is a spanning tree of `routers`, and that `routers` is not a tree.
+-/
+
+/-- @given -/
+def routers : SimpleGraph (Fin 5) where
+  Adj i j := (i.val = 0 ∧ (j.val = 1 ∨ j.val = 2)) ∨ (j.val = 0 ∧ (i.val = 1 ∨ i.val = 2)) ∨
+    (i.val + 2 = j.val ∧ 1 ≤ i.val) ∨ (j.val + 2 = i.val ∧ 1 ≤ j.val) ∨
+    (i.val + j.val = 3 ∧ 1 ≤ i.val ∧ 1 ≤ j.val)
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+def broadcast : SimpleGraph (Fin 5) where
+  Adj i j := (i.val = 0 ∧ (j.val = 1 ∨ j.val = 2)) ∨ (j.val = 0 ∧ (i.val = 1 ∨ i.val = 2)) ∨
+    (i.val + 2 = j.val ∧ 1 ≤ i.val) ∨ (j.val + 2 = i.val ∧ 1 ≤ j.val)
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+instance : DecidableRel routers.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+/-- @given -/
+instance : DecidableRel broadcast.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+theorem broadcast_isSpanningTree_routers :
+    IsSpanningTree broadcast routers ∧ ¬ IsTree routers := by
+  have hle : broadcast ≤ routers := by
+    intro u v h
+    simp only [broadcast] at h
+    simp only [routers]
+    omega
+  have h0 : ∀ v, broadcast.Reachable 0 v := by
+    intro v
+    fin_cases v
+    · exact SimpleGraph.Reachable.refl _
+    · exact ⟨.cons (by decide : broadcast.Adj 0 1) .nil⟩
+    · exact ⟨.cons (by decide : broadcast.Adj 0 2) .nil⟩
+    · exact ⟨.cons (by decide : broadcast.Adj 0 1) (.cons (by decide : broadcast.Adj 1 3) .nil)⟩
+    · exact ⟨.cons (by decide : broadcast.Adj 0 2) (.cons (by decide : broadcast.Adj 2 4) .nil)⟩
+  have hconn : broadcast.Connected := ⟨fun u v => (h0 u).symm.trans (h0 v)⟩
+  have hac : IsAcyclic broadcast := by
+    apply noCycle_of_rank (fun v => (v.val + 1) / 2)
+    · intro u v h
+      simp only [broadcast] at h
+      omega
+    · intro v a b ha hb hav hbv
+      simp only [broadcast] at ha hb
+      omega
+  have htri : ¬ IsAcyclic routers :=
+    not_isAcyclic_of_triangle (by decide : routers.Adj 0 1) (by decide : routers.Adj 1 2)
+      (by decide : routers.Adj 2 0)
+  exact ⟨⟨hle, hconn, hac⟩, fun h => htri h.2⟩
+
+/-! @end -/
 
 /-!
 @concept directed_graph
@@ -385,5 +531,23 @@ theorem dpath_exists_unique_inNeighbor {n : ℕ} (v : Fin (n + 1)) (hv : v.val �
   exact ⟨u, hmem, huniq⟩
 
 /-! @end -/
+
+/--
+@problem dpath_root_no_in_neighbor
+@title The Root of the Directed Path Graph Has No In-Neighbor
+@concept directed_graph
+@kind example
+@difficulty easy
+@preamble
+The last problem left the root aside. The root is the one vertex without a parent.
+@description
+Show that no vertex `u` of `dpath n` is an in-neighbor of the root `v`, the vertex of value 0.
+-/
+theorem dpath_not_mem_inNeighborhood_root {n : ℕ} (u v : Fin (n + 1)) (hv : v.val = 0) :
+    u ∉ inNeighborhood (dpath n) v := by
+  intro hu
+  rw [inNeighborhood, mem_filter] at hu
+  simp only [dpath] at hu
+  omega
 
 end GraphTheory

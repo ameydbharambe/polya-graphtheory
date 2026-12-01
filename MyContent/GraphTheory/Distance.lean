@@ -98,6 +98,24 @@ theorem twoEdges_dist_not_triangle :
     SimpleGraph.dist_eq_one_iff_adj.mpr (by decide)]
   omega
 
+/--
+@problem cycle_two_dist_zero_three_le
+@title The Short Way Round the Cycle Graph on Five Vertices
+@concept distance
+@kind example
+@difficulty easy
+@preamble
+In the cycle graph on five vertices, `cycle 2` of the bipartite section, two walks run from 0 to 3,
+one each way round, and they differ in length. A walk you build for `SimpleGraph.dist_le` goes
+inside its parentheses, written with its type, `(… : (cycle 2).Walk 0 3)`, in a proof that
+begins with `by`: named first by `have`, the walk's length is hidden from the theorem.
+@description
+Show that the distance from 0 to 3 in `cycle 2` is at most 2.
+-/
+theorem cycle_two_dist_zero_three_le : (cycle 2).dist 0 3 ≤ 2 := by
+  exact SimpleGraph.dist_le (.cons (by decide : (cycle 2).Adj 0 4)
+    (.cons (by decide : (cycle 2).Adj 4 3) .nil) : (cycle 2).Walk 0 3)
+
 /-!
 @concept shortest_walks
 @title Shortest Walks
@@ -127,8 +145,7 @@ and the distance is 3.
 The path graph `P4` joins 0 to 1, 1 to 2 and 2 to 3. We first bound the distance from 0 to 3 from
 above.
 @description
-Show that the distance from 0 to 3 in `P4` is at most 3. Write the walk with its type,
-`(… : P4.Walk 0 3)`, in a proof that begins with `by`: written straight after `:=`, it fails.
+Show that the distance from 0 to 3 in `P4` is at most 3.
 -/
 theorem P4.dist_zero_three_le : P4.dist 0 3 ≤ 3 := by
   exact SimpleGraph.dist_le (.cons (by decide : P4.Adj 0 1) (.cons (by decide : P4.Adj 1 2)
@@ -202,6 +219,33 @@ theorem P4.dist_zero_three : P4.dist 0 3 = 3 := by
   have h1 := P4.dist_zero_three_le
   obtain ⟨q, hq⟩ := P4.reachable_zero_three.exists_walk_length_eq_dist
   have h2 := P4.three_le_length q
+  omega
+
+/--
+@problem cycle_two_dist_zero_two
+@title The Distance from 0 to 2 in the Cycle Graph on Five Vertices
+@concept shortest_walks
+@kind example
+@difficulty hard
+@preamble
+This problem draws on the whole section.
+@description
+Show that the distance from 0 to 2 in `cycle 2`, the cycle graph on five vertices, is 2.
+-/
+theorem cycle_two_dist_zero_two : (cycle 2).dist 0 2 = 2 := by
+  have hle : (cycle 2).dist 0 2 ≤ 2 := by
+    exact SimpleGraph.dist_le (.cons (by decide : (cycle 2).Adj 0 1)
+      (.cons (by decide : (cycle 2).Adj 1 2) .nil) : (cycle 2).Walk 0 2)
+  have hlen : ∀ p : (cycle 2).Walk 0 2, 2 ≤ p.length := by
+    intro p
+    obtain h | h | h : p.length = 0 ∨ p.length = 1 ∨ 2 ≤ p.length := by omega
+    · exact absurd (p.eq_of_length_eq_zero h) (by decide)
+    · exact absurd (p.adj_of_length_eq_one h) (by decide)
+    · exact h
+  have hr : (cycle 2).Reachable 0 2 :=
+    ⟨.cons (by decide : (cycle 2).Adj 0 1) (.cons (by decide : (cycle 2).Adj 1 2) .nil)⟩
+  obtain ⟨q, hq⟩ := hr.exists_walk_length_eq_dist
+  have := hlen q
   omega
 
 end GraphTheory

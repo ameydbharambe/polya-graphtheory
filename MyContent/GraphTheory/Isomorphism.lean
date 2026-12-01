@@ -125,6 +125,44 @@ def isoP4 : Iso P4 otherPath where
 /-! @end -/
 
 /-!
+@problem define_iso_pentagram
+@title The Pentagram Is the Pentagon
+@concept isomorphism
+@kind example
+@difficulty medium
+@spec none
+@preamble
+`pentagram`, given below with its instance, joins each vertex of `Fin 5` to the two vertices two
+steps round from it, as the lines of a five-pointed star do. It looks nothing like the pentagon
+`cycle 2` of the bipartite section. On `Fin 5`, arithmetic wraps round: `4 + 3` is `2`.
+```tikz The pentagram: five vertices 0 to 4 round a circle, each joined to those two steps round.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\foreach \i in {0, 1, 2, 3, 4} \node[v] (v\i) at (90 - 72*\i:1.3) {\i};
+\draw (v0) -- (v2) -- (v4) -- (v1) -- (v3) -- (v0); \end{tikzpicture}
+```
+@description
+Define `isoPentagram`, an isomorphism from `cycle 2` to `pentagram`.
+-/
+
+/-- @given -/
+def pentagram : SimpleGraph (Fin 5) where
+  Adj i j := (i.val + 2) % 5 = j.val ∨ (j.val + 2) % 5 = i.val
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+/-- @given -/
+instance : DecidableRel pentagram.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+def isoPentagram : Iso (cycle 2) pentagram where
+  toFun v := 2 * v
+  invFun w := 3 * w
+  left_inv := by decide
+  right_inv := by decide
+  map_adj := by decide
+
+/-! @end -/
+
+/-!
 @concept invariant
 @title Invariants
 @kind theorem
@@ -239,5 +277,23 @@ theorem cycle_three_not_iso_twoTriangles (e : Iso (cycle 3) twoTriangles) : Fals
   · exact h0 (h02.mpr (h20.mpr h0))
 
 /-! @end -/
+
+/--
+@problem pentagram_not_is_bipartition
+@title The Pentagram Has No Bipartition
+@concept invariant
+@kind example
+@difficulty hard
+@preamble
+This problem draws on the whole section. The isomorphism of the last concept ran from the
+pentagon to the pentagram; a bipartition of the pentagram would have to travel the other way.
+@description
+Show that no `P` is a bipartition of `pentagram`.
+-/
+theorem pentagram_not_isBipartition (P : Fin 5 → Prop) : ¬ IsBipartition pentagram P := by
+  intro hP
+  have e : Iso pentagram (cycle 2) :=
+    ⟨fun v => 3 * v, fun w => 2 * w, by decide, by decide, by decide⟩
+  exact cycle_two_not_bipartite _ (e.isBipartition hP)
 
 end GraphTheory

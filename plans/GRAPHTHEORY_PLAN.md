@@ -988,17 +988,42 @@ a finite set by describing it as an image, a union or a filter. `evensBelow` is 
     `2n` (its domain here) onto the odds below `2n`: `oddsBelow (2 * n) = (evensBelow (2 *
     n)).image (· + 1)`.
 - **disjoint unions**: P5 [ex, easy] the evens and odds below `n` are disjoint; P6 [ex, medium]
-  `#(evensBelow (2n) ∪ oddsBelow (2n)) = 2n`.
-- **pairs and swapping**, on `Fin n × Fin n`, with `below n` (`a < b`) and `above n` (`b < a`)
-  given: P7 [ex, medium] `Prod.swap` carries `below n` onto `above n`; P8 [ex, easy]
-  `#(above n) = #(below n)`.
-- **splitting by order**: P9 [warm-up, easy] for `a ≠ b`, `(a, b) ∈ below n ∨ (b, a) ∈ below n`;
-  P10 [ex, medium] every pair with `a ≠ b` lies in `below n ∪ (below n).image Prod.swap`; P11
-  [ex, easy] every pair of that union has `a ≠ b`. Explained after P11: the two inclusions give
-  the equality, by `Finset.Subset.antisymm` (one term: prose).
+  `#(range n) = #(evensBelow n) + #(oddsBelow n)` (at the build: the entry's
+  `#(evensBelow (2n) ∪ oddsBelow (2n)) = 2n` falls to `union = range (2n)` without disjointness).
+- **pairs and swapping**, on `Fin n × Fin n`, with `above n` (`a < b`) and `below n` (`b < a`)
+  given: P7 [ex, medium] `Prod.swap` carries `above n` onto `below n`; P8 [ex, easy]
+  `#(below n) = #(above n)`.
+- **splitting by order**: P9 [warm-up, easy] for `a ≠ b`, `(a, b) ∈ above n ∨ (b, a) ∈ above n`;
+  P10 [ex, medium] every pair with `a ≠ b` lies in `above n ∪ (above n).image Prod.swap`; P11
+  [ex, medium] the equality, by `Finset.Subset.antisymm` of P10 and the converse (every pair of
+  that union has `a ≠ b`), proved in the problem (at the build: the entry's converse alone, with
+  `antisymm` in prose, offered a lemma no problem used).
 
 11 problems (§3 P2–P11 before; its P11, 21 lines, is now P10–P11). P9–P11 are the parallel of §14
 P3–P5 [R: rule 15].
+
+**As built** (2026-11-30). `MyContent/GraphTheory/Counting.lean`, 11 problems in four concepts, no
+graph. `images` ("Images", tripling drawn from 0, 1, 2 onto 0, 3, 6): `double_injective`
+(`double_injective`, `intro`, `simp only at h`, `omega`), `evens_below_eq_image`
+(`evensBelow_eq_image`, `ext` shown on two filters, `rintro ⟨j, hj, rfl⟩` said in the preamble),
+`card_evens_below` (`card_evensBelow`, by `card_image_of_injective` and §3's `card_range`), E
+`odds_below_eq_image` (`oddsBelow_eq_image`; `oddsBelow` given); `disjoint_unions` ("Disjoint
+Unions", the numbers below 6 boxed, the multiples of 3 above the others): `disjoint_evens_odds`, `card_range_eq_evens_add_odds`
+(`card_range_eq_card_evensBelow_add_card_oddsBelow`, `range n` split by `ext` and `omega`, then
+`card_union_of_disjoint`; `∪` and `mem_union` introduced); `pairs_and_swapping` ("Pairs and Swapping", swapping on the 2 by 2 grid of the pairs below
+2): E `image_swap_above` (`above n`, `a < b`, and `below n`, `b < a`, given;
+the *diagonal* defined there), `card_below_eq_card_above`; `splitting_by_order` ("Splitting by
+Order", the 3 by 3 grid, the pairs above the diagonal filled and their swaps marked x; the `@goal`, moved from §9's `euler_trails`):
+`mem_above_or_swap`, `off_diagonal_subset` (`offDiagonal_subset`), `off_diagonal_eq`
+(`offDiagonal_eq`, by `Subset.antisymm` of `offDiagonal_subset` and the converse). Departures: the chosen pairs
+(`a < b`, the smaller end first, as §14's `edges G`) are `above n`, renamed at the build from
+the entry's `below n` (the entry now says `above n`), since in the grid and in a matrix they lie above the diagonal [R: rule 9]; references
+use `have` and `⟨…⟩`, never `refine` (STYLE.md), and `left`/`right`, never `Or.inl`/`Or.inr` (not
+assumed); P6 and P11 restated (the entry above says how) [R: rule 16]; the concepts' examples
+(tripling, the multiples of 3) preview no problem [R: style.md]. Known routes, not one tactic:
+`simp [above]` with `omega` for P7, P9, P10; Mathlib's `card_filter_add_card_filter_not` for P6.
+Reviews: `.lake/polya/reviews/graphtheory/Counting-*`. Graded controls:
+`.lake/polya/reviews/graphtheory/count10-alts/`.
 
 ### §11. Coloring
 
@@ -1147,7 +1172,7 @@ each lemma's dependencies:
 | the five-cycle is not bipartite (§5) | P4 two steps return to the same side | P4: the definition of a bipartition | P10: P4 twice and the closing edge |
 | the hexagon is not two triangles (§6) | P4 a bipartition travels across an isomorphism | P4: `map_adj`, `right_inv` | P5: §5 P3, P4, and §5 P4 on a triangle |
 | `⊤` needs `n + 1` colors (§11) | P1 a proper coloring of `⊤` is injective | P1: the adjacency of `⊤` | P2: `Fintype.card_le_of_injective` |
-| the pairs off the diagonal (§10) | P10 every off-diagonal pair is in the union; P11 every pair of the union is off the diagonal | P10: P9, §10 P7. P11: the definitions | prose: `Subset.antisymm`, one term |
+| the pairs off the diagonal (§10) | P10 every off-diagonal pair is in the union; P11 the equality, with the converse inside | P10: P9, §10 P7. P11: P10 and the definitions | `Subset.antisymm`, in P11 |
 | the partition of adjacent pairs (§14) | P4 adjacent pairs are edges or swapped edges; P5 the converse | P4: P3 (§10 P10's parallel). P5: symmetry (§10 P11's) | inside P9's `calc`, as `Subset.antisymm P4 P5` |
 | the handshaking theorem (§14) | P1–P8 as listed | §10, §14, §3 P3, §1 `ne_of_adj` | P9, a `calc` of P6, the partition, P8 and P7 |
 | degrees of `G` and `Gᶜ` (§12) | P4 disjoint neighborhoods; P5 their union is `univ.erase v` | P4: `compl_adj`. P5: `by_cases`, `ne_of_adj` | P6: `card_union_of_disjoint` and §3 P7's count |
@@ -1482,6 +1507,40 @@ graded from its starting code, and the prose's claims.
     - **Renumbering**: §8–§12 became §9–§13, and §13 became §14's first concept; the subject keeps
       14 sections and grows from 113 problems to 126. The section numbers in decisions 1–28, in
       "Evidence", and in the entries' "(… before)" notes are those of their time.
+30. 2026-11-30, **a capstone per section, and examples for thin concepts**. The author: "Try having
+    a capstone example combining what you learned for each section", and add example problems
+    "especially in smaller subsections" (§9's Euler trails had one problem), after gauging with
+    student agents whether each section has enough. Four gauges (`.lake/polya/reviews/graphtheory/
+    gauge/reports/`, one per group of sections, each solving the last problem of every concept
+    blind; all passed) found thin: §1's adjacency, complete and empty graphs, subgraphs (one
+    problem each, none applied); §3's neighborhoods (none concrete); §4's components and walks
+    (one graph each); §5's two-colorings; §6–§8's concepts with one application; §9's Euler
+    trails; §10's disjoint unions and pairs. So, built section by section from §9, each problem
+    with its controls, the checks, a blind student solve and a per-problem vibe-rubric editor:
+    - **a capstone** (`@kind example`) closing each of §1–§10: one concrete graph, network or set,
+      one problem whose proof uses several of the section's concepts;
+    - **one example** for each thin concept (about 18), concrete, never closed by one tactic.
+    - **§10's capstone is §14's counting step** (the author: move it, rather than keep it in
+      §14): the ordered pairs off the diagonal number `2 * #(above n)`. Correction at the build:
+      §14's P7–P8 count `edges G` and its swaps, not `above n`, so they cannot cite it; they
+      become its parallel on a graph (the help fades: §10 works the count once on all pairs,
+      §14 repeats it on the adjacent ones), and §14 keeps its length.
+    About 28 problems; published slugs are unchanged, the new ones are added after the problems
+    they practise. **As built** (2026-12-01): 23 problems, 96 → 119. §1: `succ_adj_seven_iff`,
+    `succ_graph_subgraphs`, `ring5_compl` (capstone); §2: `gap_two_in_mathlib` (capstone); §3:
+    `card_neighborhood_star_leaf` (capstone; general in `n`, since `decide` closes a concrete
+    neighborhood); §4: `star_component_eq`, `three_parts` (capstone); §5: `servers_colorable_two`,
+    `exam_rings` (capstone); §6: `define_iso_pentagram`, `pentagram_not_is_bipartition` (capstone);
+    §7: `cycle_two_dist_zero_three_le`, `cycle_two_dist_zero_two` (capstone); §8: `paw_spanning_tree`,
+    `star_two_dist_leaf_leaf`, `routers_spanning_tree` (capstone), `dpath_root_no_in_neighbor`;
+    §9: `star_two_not_is_eulerian`, `house_has_euler_trail`, `house_hamilton_not_euler` (capstone);
+    §10: `card_range_eq_three_residues`, `image_swap_adj_pairs`, `card_off_diagonal` (capstone).
+    Thin concepts left as they were: §1's complete and empty graphs (a separate example falls to
+    `simp` with the definitions; the concept enters §1's capstone and `succ_graph_subgraphs`), §3's
+    concrete neighborhoods (`decide` closes any once an instance is given). Each problem: the five
+    one-tactic controls (all fail), graded alternatives, a blind haiku student, an isolated
+    vibe-rubric editor (all 11/11 or 10/10 after edits); reviews in
+    `.lake/polya/reviews/graphtheory/batch{5,67,8,9,10,14}/`.
 
 ## The prompts that produced this plan
 

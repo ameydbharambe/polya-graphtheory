@@ -14,3 +14,5 @@ define_cycle: path4  # §1's definition, named as the Lean the student looks bac
 exists_adj_adj_of_length_eq_two: getVert, getVert_zero, adj_getVert_succ  # Mathlib's, met in §4's p4_get_vert_one; the reference uses them by dot notation
 define_in_neighborhood: Graph  # §1's structure, named as the model a directed graph drops two properties from
 ring4_is_hamiltonian_cycle: P4.exists_isHamiltonian  # problem 82's theorem, named as the pattern to check the tail by (help that fades), not a route
+house_has_euler_trail: P4.exists_isHamiltonian  # problem 82's theorem, named for the form of a built walk (written inside the claim), not a route
+image_swap_adj_pairs: Graph  # §1's structure, named only to say SimpleGraph's fields are not named as its were (a pattern, not a route)

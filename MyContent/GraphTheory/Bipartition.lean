@@ -319,6 +319,40 @@ theorem P4.colorable_two : P4.Colorable 2 := by
   exact ⟨toColoring _ (isProperColoring_of_isBipartition hP)⟩
 
 /-!
+@problem servers_colorable_two
+@title A Network of Servers and Clients Is Two-Colorable
+@concept two_coloring
+@kind example
+@difficulty medium
+@preamble
+`servers`, given below, links each of two servers, 0 and 1, to each of three clients, 2, 3 and 4,
+and links no two servers and no two clients:
+```tikz Two servers 0, 1 on top and three clients 2, 3, 4 below, each server joined to each client.
+\begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
+\node[v] (v0) at (0.6, 1.2) {0}; \node[v] (v1) at (1.8, 1.2) {1};
+\node[v] (v2) at (0, 0) {2}; \node[v] (v3) at (1.2, 0) {3}; \node[v] (v4) at (2.4, 0) {4};
+\foreach \s in {0, 1} \foreach \c in {2, 3, 4} \draw (v\s) -- (v\c); \end{tikzpicture}
+```
+@description
+Show that `servers` is colorable with two colors, in Mathlib's sense.
+-/
+
+/-- @given -/
+def servers : SimpleGraph (Fin 5) where
+  Adj i j := (i.val < 2 ∧ 2 ≤ j.val) ∨ (j.val < 2 ∧ 2 ≤ i.val)
+  symm := ⟨fun _ _ h => by omega⟩
+  loopless := ⟨fun _ h => by omega⟩
+
+theorem servers_colorable_two : servers.Colorable 2 := by
+  have hP : IsBipartition servers (fun v => v.val < 2) := by
+    intro u v h
+    simp only [servers] at h
+    omega
+  exact ⟨toColoring _ (isProperColoring_of_isBipartition hP)⟩
+
+/-! @end -/
+
+/-!
 @concept odd_cycle
 @title Odd Cycles
 @kind theorem
@@ -406,5 +440,38 @@ theorem top_three_not_colorable_two : ¬ (⊤ : SimpleGraph (Fin 3)).Colorable 2
   by_cases h0 : P 0
   · exact h00.mp h0 h0
   · exact h0 (h00.mpr h0)
+
+/-!
+@problem exam_rings
+@title Scheduling Exams Around a Ring
+@concept odd_cycle
+@kind example
+@difficulty hard
+@preamble
+This problem draws on the whole section. Two exams that share a student cannot share a time slot.
+When the exams sit in a ring, each sharing a student with the next, the conflicts form a cycle
+graph, and a schedule with two slots is a proper two-coloring. The instance given below decides
+adjacency in `cycle 3`, and Lean reads `cycle (2 * 1 + 1)` as `cycle 3`.
+@description
+Show that six exams in a ring, `cycle 3`, fit in two slots; that five, `cycle 2`, do not; and that
+in every proper two-coloring of `cycle 3`, the exams 0 and 2 get the same color.
+-/
+
+/-- @given -/
+instance : DecidableRel (cycle 3).Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+theorem exam_rings : (cycle 3).Colorable 2 ∧ ¬ (cycle 2).Colorable 2 ∧
+    ∀ c : Fin 6 → Fin 2, IsProperColoring (cycle 3) 2 c → c 0 = c 2 := by
+  have h6 : (cycle 3).Colorable 2 := ⟨toColoring _ (cycle_two_mul_add_one_isProperColoring 1)⟩
+  have h5 : ¬ (cycle 2).Colorable 2 :=
+    not_colorable_two_of_forall_not_isBipartition cycle_two_not_bipartite
+  have h02 : ∀ c : Fin 6 → Fin 2, IsProperColoring (cycle 3) 2 c → c 0 = c 2 := by
+    intro c hc
+    have e1 : c 0 ≠ c 1 := hc 0 1 (by decide)
+    have e2 : c 1 ≠ c 2 := hc 1 2 (by decide)
+    omega
+  exact ⟨h6, h5, h02⟩
+
+/-! @end -/
 
 end GraphTheory
