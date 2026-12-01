@@ -306,8 +306,8 @@ def Colorable (G : SimpleGraph V) (n : ℕ) : Prop := Nonempty (G.Coloring (Fin 
 ```
 so `⟨col⟩` proves `G.Colorable 2` from `col : G.Coloring (Fin 2)`. Here your theorems about
 bipartitions and colorings meet Mathlib's notion. An argument `[DecidablePred P]` asks Lean to
-decide `P v`; it does so by itself when `P v` is an equation between natural numbers, such as
-`v.val = 0`.
+decide `P v`; it does so by itself when `P v` is an equation or an inequality between natural
+numbers, such as `v.val = 0` or `v.val < 2`.
 @description
 Show that `P4` is colorable with two colors, in Mathlib's sense.
 -/

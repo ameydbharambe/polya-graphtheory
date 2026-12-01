@@ -108,7 +108,7 @@ theorem twoEdges_dist_not_triangle :
 In the cycle graph on five vertices, `cycle 2` of the bipartite section, two walks run from 0 to 3,
 one each way round, and they differ in length. A walk you build for `SimpleGraph.dist_le` goes
 inside its parentheses, written with its type, `(… : (cycle 2).Walk 0 3)`, in a proof that
-begins with `by`: named first by `have`, the walk's length is hidden from the theorem.
+begins with `by`. A walk named first by `have` hides its length from the theorem.
 @description
 Show that the distance from 0 to 3 in `cycle 2` is at most 2.
 -/

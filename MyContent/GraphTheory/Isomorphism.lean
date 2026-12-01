@@ -285,7 +285,7 @@ theorem cycle_three_not_iso_twoTriangles (e : Iso (cycle 3) twoTriangles) : Fals
 @kind example
 @difficulty hard
 @preamble
-This problem draws on the whole section. The isomorphism of the last concept ran from the
+This problem draws on the whole section. The isomorphism of the first concept ran from the
 pentagon to the pentagram; a bipartition of the pentagram would have to travel the other way.
 @description
 Show that no `P` is a bipartition of `pentagram`.
