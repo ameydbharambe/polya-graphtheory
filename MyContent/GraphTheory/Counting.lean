@@ -362,7 +362,6 @@ theorem image_swap_adjPairs {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.
 @concept splitting_by_order
 @title Splitting by Order
 @kind theorem
-@goal
 An edge joins two different vertices `u` and `v`, and gives two ordered pairs, `(u, v)` and
 `(v, u)`. We split the pairs `(a, b)` with `a ≠ b` by which entry is smaller: those above the
 diagonal, and their swaps. In the figure the first are filled and the second marked x:

@@ -1042,6 +1042,22 @@ proves that fewer colors cannot do, by relating a coloring of the complete graph
 
 2 problems (§12 P7 before, and the warm-up, decision 21).
 
+**As built** (2026-12-01). `MyContent/GraphTheory/Coloring.lean`, 3 problems in one concept,
+`too_few_colors` ("Colors That Cannot Suffice", the complete graph on four vertices with four
+colors, each written beside its vertex; the `@goal`, moved from §10's `splitting_by_order`):
+`card_le_of_is_proper_coloring_top` (`card_le_of_isProperColoring_top`: a proper coloring of `⊤` on
+`Fin n` with `k` colors has `n ≤ k`, by injectivity, from `by_contra` and `⊤.Adj` unfolding as
+`top_adj` states, and `Fintype.card_le_of_injective`, supplied), `top_fin_succ_chromatic`
+(`top_fin_succ_colorable_and_not_colorable`: the complete graph on `n + 1` vertices is colorable
+with `n + 1` colors, the identity being proper, and not with `n`, by the bound and `col.valid`;
+round 2 replaced its first form, the bound applied alone), and, by plan decision 30, the capstone
+`cycle_two_chromatic_three` (`cycle_two_colorable_three_not_two`: the five-cycle's chromatic number
+is 3, a 3-coloring checked by `rw [IsProperColoring]` and `decide` over every pair, and §5's
+odd-cycle results for two colors). Departure: the plan's warm-up P1 (a proper coloring of `⊤` is
+injective) closes by `exact?` alone (`Function.injective_iff_pairwise_ne`) [R: rule 16], so it
+became the bound `n ≤ k`, with the injectivity inside. Graded controls and alternatives:
+`.lake/polya/reviews/graphtheory/coloring11-alts/` (the `r2_` lines are on the restated problems).
+
 ### §12. Special Graphs
 
 Rosen 10.2. Outcome: the student proves the structure of the standard families for every size,

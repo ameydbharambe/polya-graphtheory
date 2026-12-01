@@ -16,3 +16,4 @@ define_in_neighborhood: Graph  # §1's structure, named as the model a directed 
 ring4_is_hamiltonian_cycle: P4.exists_isHamiltonian  # problem 82's theorem, named as the pattern to check the tail by (help that fades), not a route
 house_has_euler_trail: P4.exists_isHamiltonian  # problem 82's theorem, named for the form of a built walk (written inside the claim), not a route
 image_swap_adj_pairs: Graph  # §1's structure, named only to say SimpleGraph's fields are not named as its were (a pattern, not a route)
+top_fin_succ_chromatic: col, col.valid  # a coloring variable the preamble names, and Mathlib's field met in §5 (not_colorable_two_of_forall_not_is_bipartition)

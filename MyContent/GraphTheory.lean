@@ -8,6 +8,7 @@ import MyContent.GraphTheory.Distance
 import MyContent.GraphTheory.Trees
 import MyContent.GraphTheory.Euler
 import MyContent.GraphTheory.Counting
+import MyContent.GraphTheory.Coloring
 /-! @subject graphtheory
 @title Graph Theory
 
