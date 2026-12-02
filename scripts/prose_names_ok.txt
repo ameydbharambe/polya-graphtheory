@@ -17,3 +17,6 @@ ring4_is_hamiltonian_cycle: P4.exists_isHamiltonian  # problem 82's theorem, nam
 house_has_euler_trail: P4.exists_isHamiltonian  # problem 82's theorem, named for the form of a built walk (written inside the claim), not a route
 image_swap_adj_pairs: Graph  # §1's structure, named only to say SimpleGraph's fields are not named as its were (a pattern, not a route)
 top_fin_succ_chromatic: col, col.valid  # a coloring variable the preamble names, and Mathlib's field met in §5 (not_colorable_two_of_forall_not_is_bipartition)
+neighborhood_union_compl: ne_of_adj  # §1's Graph.ne_of_adj, named for the student's own fact, through toGraph
+cycle_two_neighbors: star_connected  # §4's theorem, named for the vertex-naming device its reference shows, not a route
+define_iso_cycle_one_complete_bipartite: ring4_is_cycle  # §9's problem, named for where cycle 1's instance was given

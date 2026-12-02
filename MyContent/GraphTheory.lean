@@ -9,6 +9,7 @@ import MyContent.GraphTheory.Trees
 import MyContent.GraphTheory.Euler
 import MyContent.GraphTheory.Counting
 import MyContent.GraphTheory.Coloring
+import MyContent.GraphTheory.SpecialGraphs
 /-! @subject graphtheory
 @title Graph Theory
 

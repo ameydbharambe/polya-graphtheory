@@ -1080,8 +1080,37 @@ neighborhoods (decisions 18, 21). Explained: Mathlib's degrees in `⊤` are `n -
 
   P6 and P7 compiled whole (`degree_add_degree_compl`, `compl_regular`); the split statements P4
   and P5 are proposed.
+- Added by decision 31: P1b [ex, medium] every vertex of `cycle n` has degree 2 (from P1, its
+  neighborhood the pair of its two neighbors); E [ex, medium, `@spec none`] an isomorphism from the
+  cycle graph on four vertices to `completeBipartite 2 2` (§6's `Iso`; the generic instance for
+  `completeBipartite`'s adjacency given); capstone [ex, medium] the complement of `cycle n` is
+  `n`-regular, for every `n`, from P1b and P7.
 
-7 problems.
+10 problems (7, and 3 by decision 31).
+
+**As built** (2026-12-01). `MyContent/GraphTheory/SpecialGraphs.lean`, 15 problems in three
+concepts (the `@goal` moved here from §11's `too_few_colors`). `cycle_family` ("The Cycle Graphs as
+a Family", the six-cycle): `cycle_adj_last_first` (warm-up, added at review: `simp only [cycle]` and
+`omega` on values), `cycle_two_neighbors` (P1; vertices named by `obtain … := ⟨⟨k, by omega⟩, rfl⟩`,
+three cases), `cycle_degree` (P1b, `#(neighborhood (cycle n) v) = 2` by `card_pair`; the generic
+instance for `(cycle n).Adj` given). `complete_bipartite` ("Complete Bipartite Graphs", the graph on
+3 + 2 vertices): `define_complete_bipartite` (P2; spec by `grind`, accepting `¬ (u < m ↔ v < m)` and
+the swapped order), `complete_bipartite_is_bipartition` (P3), `define_iso_cycle_one_complete_bipartite`
+(E; the instance for `completeBipartite`'s adjacency given), `define_iso_star_complete_bipartite`
+(added at review: `star n` is `completeBipartite 1 (n + 1)` for every `n`, fields through values),
+`card_neighborhood_complete_bipartite` (added at the gate, the author: every vertex of
+`completeBipartite n n` has degree n, by `Fin.card_filter_val_lt` and
+`card_filter_add_card_filter_not`; the section imports `Mathlib.Data.Fintype.Fin` for the first).
+`compl_regular` ("Complements and Regular Graphs", the six-cycle and its complement):
+`disjoint_neighborhood_compl` (P4), `neighborhood_union_compl` (P5, by §1's `ne_of_adj` through
+`toGraph`), `card_neighborhood_add_compl` (P6), `card_neighborhood_compl_star_hub` (added at review:
+the hub of a star is alone in the complement), `compl_regular` (P7),
+`complete_bipartite_compl_regular` (added at the gate: the complement of `completeBipartite n n` is
+(n - 1)-regular, from the last and P7, so that complete bipartite graphs feed the goal), and the
+capstone `cycle_compl_regular` (the complement of `cycle n` is `n`-regular; its preamble says it
+emphasizes the cycle graphs and complements). Degrees are sizes of the
+student's `neighborhood`, as in §3, not Mathlib's `degree`. Reviews:
+`.lake/polya/reviews/graphtheory/SpecialGraphs-*`; controls `special12-alts/`.
 
 ### §13. Isomorphism Invariants
 
@@ -1096,8 +1125,10 @@ Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 to
 
   The whole compiled as `Iso.degree_eq` (18 lines); the split statements are proposed. If the
   review finds P3 is one step, it becomes the prose after P2.
+- Added by decision 31, the capstone [ex, medium]: `star 2` is not isomorphic to `P4`, by the
+  student's own P3 (§6's `star_two_not_iso_p4` used Mathlib's `degree_eq`).
 
-3 problems.
+4 problems (3, and the capstone by decision 31).
 
 ### §14. The Handshaking Theorem
 
@@ -1156,7 +1187,11 @@ and its division form is P13, the separately justified extension of decision 7's
 were §13, decision 29). Concepts: **`calc`** (S1), **indicators** (S2), **double sums** (S3–S4),
 **edges as pairs** (P1–P3), **the
 handshaking theorem** (P4–P9), and **consequences** (P10–P13), which is the last concept and
-carries the `@goal` [P: slugs and titles are §14's build's]. Gate 3: P4, P9, P12.
+carries the `@goal` [P: slugs and titles are §14's build's]. Gate 3: P4, P9, P12. Added by decision 31:
+an indicator example (S2b: the multiples of 3 below `n` counted as a sum, through §10's
+`mod3Below` and `card_filter`), and an edges example (P3b: `#(edges (star n)) = n + 1`). No
+capstone: the section's lemmas build up to the handshaking theorem, which is its end (the author,
+2026-12-01).
 
 **Technical feasibility** (compiled, before the split): every statement and reference compiles in
 the environment, and none closes with one tactic. **Suitability for a beginner** [P], a separate
@@ -1557,6 +1592,23 @@ graded from its starting code, and the prose's claims.
     one-tactic controls (all fail), graded alternatives, a blind haiku student, an isolated
     vibe-rubric editor (all 11/11 or 10/10 after edits); reviews in
     `.lake/polya/reviews/graphtheory/batch{5,67,8,9,10,14}/`.
+31. 2026-12-01, **an example in every concept of §12–§14, checked before each is built**. The
+    author: "ensure … at least one example per subsection if there are no examples and only
+    definitions and theorems", then build, review with students, gauge the gaps, and add problems
+    where a gap shows, repeating. An example applies the concept to a concrete graph or family; a
+    concrete fact about a graph with its instance falls to `decide` (rule 16), so an example is
+    stated for a family, or asks the student to build something. The review of the plan found:
+    - **§12**: complete bipartite graphs (a definition and a general bipartition) and complements
+      and regular graphs (four general theorems) have no example. Added: the four-cycle is the
+      complete bipartite graph on 2 + 2 vertices, by an isomorphism the student builds (§6), and the
+      capstone, the complement of `cycle n` is `n`-regular, for every `n`, from P7 and a new cycle
+      problem, every vertex of `cycle n` has degree 2 (from P1's two neighbors).
+    - **§13**: degree is an invariant (three general steps) has no example. Added, as the capstone:
+      the star is not the path graph, by the student's own invariant (§6 took Mathlib's).
+    - **§14**: indicators (one problem) and edges as pairs (two definitions and a general fact) are
+      thin. Added: a concrete indicator count (the multiples of 3 below `n`, through §10's
+      `mod3Below`), and the edges of `star n` number `n + 1`. No capstone: the author (2026-12-01)
+      — the section's problems are lemmas building up to the handshaking theorem, which is its end.
 
 ## The prompts that produced this plan
 

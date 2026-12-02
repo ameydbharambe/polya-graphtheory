@@ -26,7 +26,6 @@ namespace GraphTheory
 @concept too_few_colors
 @title Colors That Cannot Suffice
 @kind theorem
-@goal
 A timetable gives each exam a slot, and two exams that share a student need different slots. Make
 the exams vertices and join two that share a student; a slot is then a color, and a timetable is a
 proper coloring. The fewest colors a graph needs is its *chromatic number*. One coloring shows that
