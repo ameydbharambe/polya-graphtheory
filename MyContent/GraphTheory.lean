@@ -10,6 +10,7 @@ import MyContent.GraphTheory.Euler
 import MyContent.GraphTheory.Counting
 import MyContent.GraphTheory.Coloring
 import MyContent.GraphTheory.SpecialGraphs
+import MyContent.GraphTheory.Invariants
 /-! @subject graphtheory
 @title Graph Theory
 

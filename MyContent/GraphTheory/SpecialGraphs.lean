@@ -301,7 +301,6 @@ theorem card_neighborhood_completeBipartite (n : ℕ) (v : Fin (n + n)) :
 @concept compl_regular
 @title Complements and Regular Graphs
 @kind theorem
-@goal
 A graph is *k-regular* when every vertex has degree k: in a ring network every machine has two
 links. The complement of a graph has the same vertices and joins a vertex to exactly the other
 vertices it was not joined to.

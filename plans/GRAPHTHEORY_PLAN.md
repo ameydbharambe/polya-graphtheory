@@ -1130,6 +1130,21 @@ Rosen 10.3. Outcome: the student proves for their own `Iso` the invariant §6 to
 
 4 problems (3, and the capstone by decision 31).
 
+**As built** (2026-12-01). `MyContent/GraphTheory/Invariants.lean`, 5 problems in one concept,
+`degree_invariant` ("Degree as an Invariant", carrying the `@goal`, moved from §12's
+`compl_regular`): `iso_injective` (P1, `Iso.injective`, by rewriting with `left_inv`),
+`iso_neighborhood_eq` (P2, `Iso.neighborhood_eq`, for `G` on `Fin m` and `H` on `Fin n`; the witness
+`e.invFun w`), `iso_card_neighborhood_eq` (P3, `Iso.card_neighborhood_eq`, §10's
+`card_image_of_injective` with P1 and P2), `star_two_not_iso_p4_neighborhoods` (the entry's
+capstone, `star 2` against `P4` by P3, now practice: added at review, when both students found the
+family the only application), and the capstone `star_succ_not_iso_cycle`. A departure: the capstone
+is `star (n + 1)` against `cycle n` for every `n`, both on n + 3 vertices: a leaf of degree 1 (§3's
+`card_neighborhood_star_leaf`) against §12's `cycle_degree`, where `decide` cannot try the
+renamings. A first draft of the practice problem, `P4` against `cycle 1`, met two instances for
+`cycle 1` (§9's and §12's generic one), which `omega` treats as different terms: the class is in
+STYLE.md. `Function.LeftInverse.injective` closes P1, but the student has not met it; kept as the
+warm-up. Reviews: `.lake/polya/reviews/graphtheory/Invariants-*`.
+
 ### §14. The Handshaking Theorem
 
 Rosen 10.2, proved by the student by double counting (decision 7). The last section, one long

@@ -130,6 +130,14 @@ only this repository needs. Read both before writing.
   fails Polya's re-read of the statement ("failed to synthesize instance"); write
   `SimpleGraph.Walk (star 2) u v`, where a graph is expected (§9's `star_two_not_is_eulerian`,
   2026-11-30). `Iso (star 2) P4` and `(star 2).degree` inside a proof are safe.
+- A concrete member of a family that has its own `DecidableRel` instance from an earlier section
+  and the family's generic one (`cycle 1`, `cycle 2` and `cycle 3`, given in §5 and §9, and
+  `cycle n` in §12) has two instances. A theorem stated with the generic one (`cycle_degree 1 v`)
+  and a term the student elaborates with the specific one (`e.card_neighborhood_eq 0` for
+  `e : Iso P4 (cycle 1)`) give two `#(neighborhood (cycle 1) _)` that `omega` and `rw` treat as
+  different, with no message a student can read. No problem combines the two: state it for the
+  variable `n`, or pick a graph with one instance (§13's draft `p4_not_iso_cycle_one`,
+  2026-12-01, replaced by `star_two_not_iso_p4_neighborhoods`).
 - A worked example in a preamble compiles in **that problem's context**, which holds only what its
   reference uses, not the whole section: `ring4.IsEulerian` in `house_has_euler_trail`'s preamble
   was "Unknown identifier" there (§9 re-read, 2026-11-30). Grade a preamble's `lean` block with
