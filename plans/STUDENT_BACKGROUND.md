@@ -34,5 +34,5 @@ and where it is first required. In short:
   is introduced in a problem's prose before a statement uses it.
 
 Never used, so never taught: `Set` and set-builder notation (the subject uses predicates
-`V → Prop`), `Fintype` or `LinearOrder` as hypotheses, `lt_trichotomy`, `Sym2`, `induction`,
+`V → Prop`), `LinearOrder` as a hypothesis, `lt_trichotomy`, `Sym2`, `induction`,
 `match` on walks, `classical`, `Function.Bijective`, `≃`.

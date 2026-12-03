@@ -22,8 +22,9 @@ namespace GraphTheory
 @concept distance
 @title Distance
 @kind theorem
-A message between two routers travels along links, and the fewest links it can take is the number
-of hops between them. The *distance* between two vertices `u` and `v` is the least length of a walk
+The connectivity section asked whether a walk joins two vertices; here we ask how short one can be.
+A message between two routers travels along links, and the fewest links it can take is the number of
+hops between them. The *distance* between two vertices `u` and `v` is the least length of a walk
 from `u` to `v`. In the cycle graph on six vertices drawn here, each vertex is labeled with its
 distance from 0: the vertex opposite 0 is three steps away, whichever way round a walk goes.
 ```tikz The cycle graph on six vertices, labeled with their distances from 0: 0, 1, 2, 3, 2, 1.
@@ -44,8 +45,8 @@ the distances from a vertex by exploring its neighbors, then theirs, layer by la
 @concept distance
 @difficulty medium
 @preamble
-A neighbor of a vertex at distance `k` from `u` is at distance at most `k + 1` from `u`. So no edge
-skips a layer of breadth-first search.
+A neighbor of a vertex at distance `k` from `u` is at distance at most `k + 1` from `u`. The
+connectivity section joined two walks with `append`, and `length_append` added their lengths.
 
 Mathlib writes the distance from `u` to `v` in `G` as `G.dist u v`. Two of its theorems connect it
 with walks: every walk is at least as long as the distance, and when `v` can be reached from `u`,
@@ -77,7 +78,9 @@ theorem dist_le_dist_add_one_of_adj {V : Type} {G : SimpleGraph V} {u v w : V}
 A detour through a third vertex is never shorter than the direct way. In a connected graph, the
 distance from `u` to `w` is at most the distance from `u` to `v` plus that from `v` to `w`. This is
 the *triangle inequality*. Without connectedness, the convention of 0 can break it.
-`twoEdges` has the edges 0–1 and 2–3 only. Two more theorems of Mathlib:
+`twoEdges` has the edges 0–1 and 2–3 only; its instance lets `decide` prove an adjacency, and your
+`twoEdges_component_zero_ne_two`, from the connectivity section, puts 0 and 2 in different
+components. Two more theorems of Mathlib:
 ```lean
 #check SimpleGraph.dist_eq_zero_of_not_reachable
   -- ¬ G.Reachable u v → G.dist u v = 0
@@ -189,6 +192,8 @@ length 1 is a single edge:
 ```lean
 #check SimpleGraph.Walk.adj_of_length_eq_one  -- p.length = 1 → G.Adj u v
 ```
+Your `exists_adj_adj_of_length_eq_two` is in the context, and `decide` settles a statement about
+the adjacencies of `P4`, even one about every vertex, as in the connectivity section.
 @description
 Show that every walk from 0 to 3 in `P4` has length at least 3.
 -/

@@ -184,7 +184,9 @@ theorem P4.isTree : IsTree P4 := by
 @kind example
 @difficulty medium
 @preamble
-A star network is a tree: its hub links every machine, and no link can be spared.
+A star network is a tree: its hub links every machine, and no link can be spared. `min a b` is
+the smaller of the numbers `a` and `b`. Your `star_connected`, from the connectivity section, is
+in the context.
 @description
 Show that `star n` is a tree.
 -/
@@ -306,8 +308,8 @@ theorem star_two_isSpanningTree_paw : IsSpanningTree (star 2) paw ∧ ¬ IsTree 
 @kind theorem
 A tree with one vertex chosen as its *root* hangs down from it, as the folders of a file system hang
 from the top folder. The *level* of a vertex is its distance from the root, and the *parent* of a
-vertex other than the root is its one neighbor one level up. Rooted at 0, the tree of six vertices
-has 0 on level 0, 1 and 2 on level 1, and 3, 4 and 5 on level 2:
+vertex other than the root is its one neighbor one level up; the vertex is its *child*. Rooted at 0,
+the tree of six vertices has 0 on level 0, 1 and 2 on level 1, and 3, 4 and 5 on level 2:
 ```tikz The tree on six vertices rooted at 0, drawn in levels: 0; then 1 and 2; then 3, 4 and 5.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \node[v] (v0) at (0, 0) {0}; \node[v] (v1) at (-1.2, -1) {1}; \node[v] (v2) at (1.2, -1) {2};
@@ -348,7 +350,8 @@ Between two vertices joined by a walk, the distance is 0 exactly when they are e
 ```lean
 #check SimpleGraph.Reachable.dist_eq_zero_iff  -- G.Reachable u v → (G.dist u v = 0 ↔ u = v)
 ```
-Lean has a `star` of its own, so the statement writes `SimpleGraph.dist (star 2) 1 2`.
+Lean has a `star` of its own, so the statement writes `SimpleGraph.dist (star 2) 1 2`. `a ≠ b` is
+`Ne a b`, and `rw [Ne]` turns it into `¬ a = b`.
 @description
 Show that in `star 2` the distance from the leaf 1 to the leaf 2 is 2.
 -/
@@ -372,10 +375,12 @@ theorem star_two_dist_leaf_leaf : SimpleGraph.dist (star 2) 1 2 = 2 := by
 @kind example
 @difficulty hard
 @preamble
-This problem draws on the whole section. `routers`, given below, is a network of five routers,
-with the links 0–1, 0–2, 1–2, 1–3 and 2–4; `broadcast` keeps all of them but 1–2, so that a
-message sent from router 0 reaches each router once. Rooted at 0, the routers 1 and 2 are on level
-1 and the routers 3 and 4 on level 2. On `ℕ`, `/` is division with the remainder dropped, and
+This problem draws on the whole section. `routers`, given below, is a network of five routers, with
+the links 0–1, 0–2, 1–2, 1–3 and 2–4; `broadcast` keeps all of them but 1–2, so that a message sent
+from router 0 reaches each router once. Rooted at 0, the routers 1 and 2 are on level 1 and the
+routers 3 and 4 on level 2. Connectedness is the connectivity section's work: there, `fin_cases`
+split a vertex into its values, walks were built from `.cons` and `.nil`, and `Reachable.refl`,
+`.symm` and `.trans` gave reachability. On `ℕ`, `/` is division with the remainder dropped, and
 `omega` reads it:
 ```tikz Five routers: 0 on top, 1 and 2 below it, 3 below 1 and 4 below 2; the link 1–2 thin.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
@@ -443,7 +448,8 @@ theorem broadcast_isSpanningTree_routers :
 @concept directed_graph
 @title Directed Graphs
 @kind definition
-A link from one web page to another runs one way: the second page need not link back. A *directed
+In a rooted tree each edge has a direction, from parent to child, and a link in a network may run
+one way only: a link from one web page to another does not mean the second links back. A *directed
 graph* has arrows in place of edges, and an arrow from `u` to `v` says nothing of one from `v` to
 `u`; an arrow may also run from a vertex to itself. The *in-degree* of a vertex is the number of
 arrows into it, and its *out-degree* the number out of it. Here the arrows run from 0 to 1, from 1
@@ -493,10 +499,11 @@ example {V : Type} [Fintype V] (D : Digraph V) [DecidableRel D.Adj] (u v : V) :
 @kind example
 @difficulty medium
 @preamble
-A rooted tree becomes a directed graph when each edge points away from the root, from parent
-to child. `dpath n`, given below, does this to the path graph on the vertices 0, …, n rooted
-at 0: an arrow runs from `i` to `j` when `j` is one more than `i`. Its instance, like
-`star`'s, lets Lean decide the arrows. Here is `dpath 3`, on the four vertices 0 to 3:
+`dpath n`, given below, points each edge of the path graph on the vertices 0, …, n, rooted at 0,
+away from the root: an arrow runs from `i` to `j` when `j` is one more than `i`. Its instance, like
+`star`'s, lets Lean decide the arrows. `inNeighborhood` is a filter of `univ`, so `mem_filter` and
+`mem_univ` take it apart, as they did `neighborhood`. Here is `dpath 3`, on the four vertices 0 to
+3:
 ```tikz Four circles 0, 1, 2, 3 in a row, with an arrow from each to the next.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}, >=stealth]
 \node[v] (v0) at (0, 0) {0}; \node[v] (v1) at (1.4, 0) {1};

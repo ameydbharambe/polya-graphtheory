@@ -32,12 +32,12 @@ open Finset
 @concept finite_sums
 @title Finite Sums
 @kind definition
-To count the handshakes at a party, each guest reports how many hands they shook, and we add the
-reports. We write `∑ k ∈ s, f k` for the sum of `f k` over the elements `k` of a finite set `s`,
-and `∑ v, f v` when `v` runs over a whole type such as `Fin n`. A count is a sum of ones and
-zeros: 1 for each element with the property, 0 for each without. In the figure, the value under
-each number below 6 is 1 if the number is even and 0 if it is odd; the values add up to 3, the
-count of the even numbers.
+The finite sets section counted with images, unions and swaps. To prove the handshaking theorem we
+must also add the degrees of all the vertices, a sum over a finite set. We write `∑ k ∈ s, f k` for
+the sum of `f k` over the elements `k` of a finite set `s`, and `∑ v, f v` when `v` runs over a
+whole type such as `Fin n`. A count is a sum of ones and zeros: 1 for each element with the
+property, 0 for each without. In the figure, the value under each number below 6 is 1 if the number
+is even and 0 if it is odd; the values add up to 3, the count of the even numbers.
 ```tikz The numbers 0 to 5 in a row, and under them the values 1, 0, 1, 0, 1, 0.
 \begin{tikzpicture}
 \foreach \k/\b in {0/1, 1/0, 2/1, 3/0, 4/1, 5/0} {
@@ -56,7 +56,8 @@ Mathlib turns the count of a filter into a sum of ones and zeros:
 ```lean
 #check Finset.card_filter  -- #(s.filter p) = ∑ a ∈ s, if p a then 1 else 0
 ```
-`evensBelow n` is `(range n).filter (fun k => k % 2 = 0)`, from the degree section.
+`evensBelow n` is `(range n).filter (fun k => k % 2 = 0)`, from the degree section, and the
+finite sets section counted it in `card_evensBelow`.
 @description
 Show that the sum, over the numbers below `2 * n`, of 1 for each even number and 0 for each odd
 one is n.
@@ -82,7 +83,8 @@ example (a b : ℕ) (ha : a = 2) (hb : b = 3) : a + b = 5 := by
 ```
 A step whose reason is a theorem may give it as a term, after `:=`, in place of `by`. From the
 finite sets section, `oddsBelow n` holds the odd numbers below `n`, and
-`card_range_eq_card_evensBelow_add_card_oddsBelow` counts the numbers below `n` in two parts.
+`card_range_eq_card_evensBelow_add_card_oddsBelow` counts the numbers below `n` in two parts;
+`card_range n` counts them all.
 @description
 Take two sums over the numbers below `2 * n`: the first has 1 for each even number and 0 for each
 odd one, the second the reverse. Show, with a `calc` chain, that they add up to `2 * n`.
@@ -105,7 +107,8 @@ theorem card_evens_add_odds (n : ℕ) :
 @difficulty easy
 @preamble
 A neighborhood is a filter of `univ`, so a degree is a sum of ones and zeros too: 1 for each
-vertex adjacent to `u`, 0 for each other. Here `u` is the hub of `star n`, of value 0.
+vertex adjacent to `u`, 0 for each other. Here `u` is the hub of `star n`, of value 0, whose degree
+your `card_neighborhood_star_hub` gave in the degree section.
 @description
 Show that the sum, over the vertices `w` of `star n`, of 1 where `u` is adjacent to `w` and 0
 elsewhere, is n + 1.
@@ -151,7 +154,7 @@ theorem sum_diagonal (n : ℕ) : ∑ q : Fin n × Fin n, (if q.1 = q.2 then 1 el
 
 /--
 @problem card_le_pairs
-@title Counting a Triangle Row by Row
+@title Counting the Pairs with i ≤ j Row by Row
 @concept double_sums
 @kind example
 @difficulty medium
@@ -173,12 +176,12 @@ theorem card_le_pairs (n : ℕ) :
 @concept edges_as_pairs
 @title Edges as Pairs
 @kind definition
-An edge joins two different vertices `u` and `v` and gives two ordered pairs, `(u, v)` and
-`(v, u)`. The *adjacent pairs* of a graph are all the pairs `(u, v)` with `u` adjacent to `v`. Its
-*edges*, as pairs, are the adjacent pairs whose first vertex is the smaller: one pair for each
-edge. For the path graph 0, 1, 2, take the grid of pairs with `u` up and `v` across, the other way
-from the finite sets section's grid. The edges are filled, the other adjacent pairs marked x, the
-pairs that are not adjacent left open:
+The finite sets section split the ordered pairs of different elements into those above the diagonal
+and their swaps. The adjacent pairs of a graph, the pairs `(u, v)` with `u` adjacent to `v`, split
+the same way. Its *edges*, as pairs, are the adjacent pairs whose first vertex is the smaller: one
+pair for each edge. For the path graph 0, 1, 2, take the grid of pairs with `u` up and `v` across,
+the other way from the finite sets section's grid. The edges are filled, the other adjacent pairs
+marked x, the pairs that are not adjacent left open:
 ```tikz The path 0, 1, 2 beside a grid of its pairs: edges filled, other adjacent pairs marked x.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt},
   f/.style={circle, fill, inner sep=1.6pt}, o/.style={circle, draw, inner sep=1.6pt}]
@@ -348,7 +351,7 @@ theorem edges_union_swap_subset_adjPairs {n : ℕ} (G : SimpleGraph (Fin n)) [De
 @concept handshaking
 @difficulty medium
 @preamble
-`card_le_pairs` counted a triangle of pairs row by row; here a row is a vertex.
+`card_le_pairs` counted the pairs `(i, j)` with `i ≤ j` row by row; here a row is a vertex.
 @description
 Show that the number of adjacent pairs of `G` is the sum of the degrees of its vertices.
 -/
@@ -365,7 +368,8 @@ theorem card_adjPairs {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
 @concept handshaking
 @difficulty medium
 @preamble
-The finite sets section needed the same of `above n`, in `card_offDiagonal_eq_two_mul`.
+The finite sets section needed the same of `above n`, in `card_offDiagonal_eq_two_mul`;
+`disjoint_left` states disjointness element by element.
 @description
 Show that `edges G` and its image under swapping are disjoint.
 -/
@@ -387,8 +391,9 @@ theorem disjoint_edges_swap {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.
 @difficulty hard
 @preamble
 This is the theorem of the section; the four problems before it are its lemmas. From the finite
-sets section, `Finset.Subset.antisymm` makes two inclusions an equality, and `Prod.swap_injective`
-says that swapping is injective.
+sets section, `Finset.Subset.antisymm` makes two inclusions an equality, `Prod.swap_injective`
+says that swapping is injective, and `card_union_of_disjoint` and `card_image_of_injective` count
+a disjoint union and an image.
 @description
 Show that the degrees of the vertices of `G` add up to twice the number of its edges.
 -/

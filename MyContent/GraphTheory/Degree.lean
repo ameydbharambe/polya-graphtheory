@@ -234,7 +234,7 @@ over everyone, is twice the number of handshakes. We prove the theorem in a late
 To count the neighbors of `v`, we first put them inside a set whose size we know: all the
 vertices but `v`. `s.erase a` is the finite set `s` without `a`, and `mem_erase` says that `b`
 is in `s.erase a` exactly when `b ≠ a` and `b ∈ s`. For `h : G.Adj u v`, Mathlib proves
-`h.symm : G.Adj v u` and `h.ne : u ≠ v`. Your `Graph.ne_of_adj` holds of `toGraph G` as well,
+`h.symm : G.Adj v u`. Your `Graph.ne_of_adj` holds of `toGraph G` as well,
 since Lean sees through `toGraph`: `(toGraph G).Adj u v` is `G.Adj u v`.
 @description
 Show that the neighborhood of `v` is a subset of `univ.erase v`, the set of all the vertices but
@@ -374,6 +374,8 @@ This problem draws on the whole section. Here `u` is the hub of the star, a vert
 #check Finset.card_singleton  -- #({a}) = 1
 #check Finset.mem_singleton  -- a ∈ {b} ↔ a = b
 ```
+Two finite sets are equal when they have the same elements: `ext w` turns `s = t` into
+`w ∈ s ↔ w ∈ t`, for an arbitrary `w`.
 @description
 Show that every leaf `v` of `star n` has degree 1.
 -/

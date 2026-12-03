@@ -27,3 +27,6 @@ card_adj_pairs: card_le_pairs  # this section's problem, named as the parallel t
 disjoint_edges_swap: card_offDiagonal_eq_two_mul  # §10's capstone, named as where the student proved the same of above n
 edges_top: card_neighborhood_top  # §3's theorem, named as where Lean found the instance on ⊤ by itself, not a lemma to cite
 define_adj_pairs: neighborhood  # §3's definition, named as the parallel filter the student wrote, not a lemma to cite
+dist_le_dist_add_one_of_adj: append, length_append  # SimpleGraph.Walk.append and .length_append, in the fence and the reference, named short as the connectivity section showed them (final pass reminder)
+routers_spanning_tree: fin_cases, Reachable.refl  # a tactic, and SimpleGraph.Reachable.refl in the fence, both in the reference; named as the connectivity section's tools (final pass reminder)
+dpath_unique_in_neighbor: neighborhood  # §3's definition, named as the parallel filter the student took apart, not a lemma to cite

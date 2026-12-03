@@ -24,14 +24,13 @@ namespace GraphTheory
 
 /-!
 @concept too_few_colors
-@title Colors That Cannot Suffice
+@title The Chromatic Number
 @kind theorem
-A timetable gives each exam a slot, and two exams that share a student need different slots. Make
-the exams vertices and join two that share a student; a slot is then a color, and a timetable is a
-proper coloring. The fewest colors a graph needs is its *chromatic number*. One coloring shows that
-its colors suffice; to show that fewer do not, we must argue about every coloring. In the complete
-graph on four vertices every two vertices are adjacent, and four colors color it properly, one for
-each vertex. The figure writes each vertex's color, `0` to `3`, beside it:
+In the bipartite section, two time slots were two colors. Often more are needed, and the question
+becomes how few suffice. The fewest colors a graph needs is its *chromatic number*. One coloring
+shows that its colors suffice; to show that fewer do not, we must argue about every coloring. In the
+complete graph on four vertices every two vertices are adjacent, and four colors color it properly,
+one for each vertex. The figure writes each vertex's color, `0` to `3`, beside it:
 ```tikz The complete graph on four vertices: four circles, each with its color 0 to 3 beside it.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=3pt}]
 \node[v, label=left:0] (v0) at (0, 1.4) {}; \node[v, label=right:1] (v1) at (1.4, 1.4) {};
@@ -47,8 +46,9 @@ each vertex. The figure writes each vertex's color, `0` to `3`, beside it:
 @difficulty medium
 @preamble
 In Mathlib's complete graph `⊤`, two vertices are adjacent exactly when they differ:
-`⊤.Adj a b` unfolds to `a ≠ b`, as `SimpleGraph.top_adj a b` states. An injective map from `α` to
-`β` shows that `β` has at least as many elements as `α`. Mathlib states this for finite types,
+`⊤.Adj a b` unfolds to `a ≠ b`. Your `IsProperColoring G k c`, from the bipartite section, says
+that `c u ≠ c v` whenever `G.Adj u v`. An injective map from `α` to `β` shows that `β` has at
+least as many elements as `α`. Mathlib states this for finite types,
 where `Fintype.card α` is the number of elements of `α`, as `#s` is for a finite set:
 ```lean
 #check Fintype.card_le_of_injective
@@ -76,8 +76,8 @@ theorem card_le_of_isProperColoring_top {n k : ℕ} {c : Fin n → Fin k}
 @difficulty medium
 @preamble
 Here fewer colors cannot do: n + 1 exams that all conflict need n + 1 slots. A coloring `col` in
-Mathlib's sense is a proper coloring in yours, by
-`col.valid`, as in the bipartite section.
+Mathlib's sense is a proper coloring in yours, by `col.valid`, and your `toColoring` turns one of
+yours into Mathlib's, both as in the bipartite section.
 @description
 Show that the complete graph on `Fin (n + 1)` is colorable with `n + 1` colors and not with `n`,
 in Mathlib's sense.
@@ -103,8 +103,9 @@ theorem top_fin_succ_colorable_and_not_colorable (n : ℕ) :
 @preamble
 This problem draws on the whole section. Five exams sit in a ring, each sharing a student with the
 next: their conflicts form `cycle 2`. Its chromatic number is 3: three colors suffice and two do
-not. `decide` checks a proposed `IsProperColoring` of `cycle 2` only once the definition is
-unfolded.
+not. That two do not, the bipartite section proved, in `cycle_two_not_bipartite` and
+`not_colorable_two_of_forall_not_isBipartition`. `decide` checks a proposed `IsProperColoring` of
+`cycle 2` only once the definition is unfolded.
 @description
 Show that `cycle 2` is colorable with three colors and not with two, in Mathlib's sense.
 -/

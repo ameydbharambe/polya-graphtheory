@@ -21,14 +21,14 @@ namespace GraphTheory
 @concept isomorphism
 @title Isomorphism
 @kind definition
-Two networks may be wired the same way and differ only in the names of their machines. Graphs
-`G` and `H` are *isomorphic* when the vertices of `G` can be renamed as those of `H`, each vertex
-of `H` used exactly once. The renaming must keep adjacency: two vertices are adjacent in `G`
-exactly when their new names are adjacent in `H`. Such a renaming is an *isomorphism*. In the
-figure, the upper row is `P4`, the path graph on four vertices, your `path4` translated to
-Mathlib: its only edges join each vertex to the next. The lower row is a graph `otherPath` on the
-same four vertices, whose edges join 0 to 1, 0 to 2 and 1 to 3. Drawn differently, `otherPath` is
-a path graph too, and the two are isomorphic.
+Two networks may be wired the same way and differ only in the names of their machines. Graphs `G`
+and `H` are *isomorphic* when the vertices of `G` can be renamed as those of `H`, each vertex of `H`
+used exactly once. The renaming must keep adjacency: two vertices are adjacent in `G` exactly when
+their new names are adjacent in `H`. Such a renaming is an *isomorphism*. In the figure, the upper
+drawing is `P4`, the path graph on four vertices, your `path4` translated to Mathlib: its only edges
+join each vertex to the next. The lower drawing is a graph `otherPath` on the same four vertices,
+whose edges join 0 to 1, 0 to 2 and 1 to 3. Drawn differently, `otherPath` is a path graph too, and
+the two are isomorphic.
 ```tikz Two rows of 0 to 3: above, each joined to the next; below, 0 joined to 1 and 2, 1 to 3.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \foreach \i in {0, 1, 2, 3} \node[v] (a\i) at (1.2*\i, 1.6) {\i};
@@ -133,8 +133,9 @@ def isoP4 : Iso P4 otherPath where
 @spec none
 @preamble
 `pentagram`, given below with its instance, joins each vertex of `Fin 5` to the two vertices two
-steps round from it, as the lines of a five-pointed star do. It looks nothing like the pentagon
-`cycle 2` of the bipartite section. On `Fin 5`, arithmetic wraps round: `4 + 3` is `2`.
+steps round from it, as the lines of a five-pointed star do. It looks nothing like the cycle graph
+on five vertices, `cycle 2`, of the bipartite section. On `Fin 5`, arithmetic wraps round: `4 + 3`
+is `2`.
 ```tikz The pentagram: five vertices 0 to 4 round a circle, each joined to those two steps round.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \foreach \i in {0, 1, 2, 3, 4} \node[v] (v\i) at (90 - 72*\i:1.3) {\i};
@@ -252,7 +253,7 @@ on 3, 4, 5: two different vertices are adjacent when both are below 3 or neither
 ```
 Like the cycle graph on six vertices, `cycle 3`, it has six vertices and six edges, and every
 vertex has degree 2, so no degree tells the two apart. Being connected is an invariant too, and
-`twoTriangles` is in two pieces. We have no theorem, though, that carries a walk across an
+`twoTriangles` has two components. We have no theorem, though, that carries a walk across an
 isomorphism. Lean reads `cycle (2 * 1 + 1)` as `cycle 3`.
 @description
 Show that there is no isomorphism from `cycle 3` to `twoTriangles`.
@@ -285,8 +286,8 @@ theorem cycle_three_not_iso_twoTriangles (e : Iso (cycle 3) twoTriangles) : Fals
 @kind example
 @difficulty hard
 @preamble
-This problem draws on the whole section. The isomorphism of the first concept ran from the
-pentagon to the pentagram; a bipartition of the pentagram would have to travel the other way.
+This problem draws on the whole section. The isomorphism of the first concept ran from
+`cycle 2` to the pentagram; a bipartition of the pentagram would have to travel the other way.
 @description
 Show that no `P` is a bipartition of `pentagram`.
 -/

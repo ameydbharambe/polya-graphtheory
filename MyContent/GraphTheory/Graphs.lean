@@ -104,7 +104,7 @@ drawings that are not simple graphs:
 ```
 Looplessness excludes the first. Multiple edges need no condition: a relation says only whether two
 vertices are joined, never how many times. The successor relation, joining two numbers that differ
-by one, is symmetric and loopless, so the row of the natural numbers is a graph.
+by one, is symmetric and loopless, so the natural numbers with this relation form a graph.
 -/
 
 /-!

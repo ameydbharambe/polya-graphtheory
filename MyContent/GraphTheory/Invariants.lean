@@ -146,7 +146,8 @@ theorem star_two_not_iso_p4_neighborhoods (e : Iso (star 2) P4) : False := by
 `star (n + 1)` and `cycle n` both have n + 3 vertices; for n = 1 they are `star 2` and the
 cycle graph on four vertices. Equal numbers of vertices do not separate them, so we look at
 degrees. The hub does not separate them for every `n`: for n = 0 the hub of `star 1` has degree 2,
-as every vertex of `cycle 0` does.
+as every vertex of `cycle 0` does. Your `card_neighborhood_star_leaf`, from the degree section, and
+`cycle_degree`, from the special graphs section, are in the context.
 @description
 Show that there is no isomorphism from `star (n + 1)` to `cycle n`: from one, derive `False`.
 -/

@@ -16,7 +16,7 @@ import MyContent.GraphTheory.Bipartition
 import MyContent.GraphTheory.Isomorphism
 import MyContent.GraphTheory.Distance
 import MyContent.GraphTheory.Trees
-/-! @section Euler and Hamilton Paths -/
+/-! @section Euler Trails and Hamilton Paths -/
 
 namespace GraphTheory
 
@@ -24,12 +24,12 @@ namespace GraphTheory
 @concept hamilton
 @title Hamilton Paths and Cycles
 @kind theorem
-A technician who must visit every server of a data center once, and only once, needs a route
-through all the vertices of the network. A *Hamilton path* is a path that visits every vertex of
-the graph, each exactly once; a *Hamilton cycle* is a cycle that does, returning to where it began.
-Not every graph has one, and no quick test says which do: deciding it is one of the hard problems
-of computer science. In this graph, a square with a roof, the thick edges form a Hamilton cycle,
-4, 0, 3, 2, 1 and back to 4:
+A technician who must visit every server of a data center once, and only once, needs a route through
+all the vertices of the network. A *Hamilton path* is a path, a walk that repeats no vertex, that
+visits every vertex of the graph, each exactly once; a *Hamilton cycle* is a cycle that does,
+returning to where it began. Not every graph has one, and no quick test says which do: deciding it
+is one of the hard problems of computer science. In this graph, a square with a roof, the thick
+edges form a Hamilton cycle, 4, 0, 3, 2, 1 and back to 4:
 ```tikz A square 0, 1, 2, 3 with a roof 4 joined to 0 and 1; the cycle 4, 0, 3, 2, 1, 4 thick.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \node[v] (v0) at (0, 1.4) {0}; \node[v] (v1) at (1.4, 1.4) {1};
@@ -75,9 +75,10 @@ and back to 0 around the cycle graph on four vertices. Mathlib unfolds a cycle i
 #check SimpleGraph.Walk.isTrail_def
   -- p.IsTrail ↔ p.edges.Nodup
 ```
-`p.edges` lists the edges `p` takes, `l.tail` is the list `l` without its first entry, and
-`l.Nodup` says that the list `l` repeats nothing. `p ≠ nil` says that `p` is not the walk that stays
-at its first vertex. `decide` checks each of these for a walk of named vertices.
+`p.edges` lists the edges `p` takes, each written `s(u, v)`, its ends in no order; `l.tail` is the
+list `l` without its first entry, and `l.Nodup` says that the list `l` repeats nothing. `p ≠ nil`
+says that `p` is not the walk that stays at its first vertex. `decide` checks each of these for a
+walk of named vertices.
 @description
 Show that `ring4` is a cycle.
 -/
@@ -120,7 +121,8 @@ theorem ring4_isHamiltonianCycle : ring4.IsHamiltonianCycle := by
 @title Euler Trails
 @kind theorem
 A snowplow that must clear every street of a town once, and only once, needs a route through all
-the edges. An *Euler trail* is a trail that takes every edge of the graph, each exactly once; an
+the edges. An *Euler trail* is a walk that takes every edge of the graph exactly once, so a
+trail in the sense of the connectivity section; an
 *Euler circuit* is a closed one. Degrees rule many graphs out. A trail enters and leaves each
 vertex it passes through, using two of its edges each time. So every vertex other than the
 two ends has even degree, and along an Euler circuit every vertex does. In the square with a roof,

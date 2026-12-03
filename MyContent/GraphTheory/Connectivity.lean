@@ -19,7 +19,8 @@ namespace GraphTheory
 @concept walk
 @title Walks
 @kind theorem
-To travel through a network is to go from machine to machine along links. A *walk* in a graph is
+A neighborhood is where a vertex reaches in one step; to go further, we step again. To travel
+through a network is to go from machine to machine along links. A *walk* in a graph is
 such a journey: a list of vertices, each adjacent to the next. It goes *from* its first vertex
 *to* its last, and its *length* is its number of steps, the edges it takes. A walk may take an
 edge or visit a vertex more than once, and a walk of length 0 stays at its one vertex. A vertex
@@ -35,7 +36,8 @@ to `a`, `b` and `c`, and `c` to `d`, the arrows mark a walk from `a` to `d` of l
 \end{tikzpicture}
 ```
 A walk is *closed* when it ends where it began. A walk that repeats no edge, or no vertex, has a
-name of its own, and books disagree on the names. We follow Mathlib:
+name of its own, and books disagree on the names. We follow Mathlib, whose names differ from those
+of Rosen's *Discrete Mathematics and Its Applications*, a standard textbook:
 
 | here | a walk that | Rosen |
 |---|---|---|
@@ -44,8 +46,8 @@ name of its own, and books disagree on the names. We follow Mathlib:
 | path | repeats no vertex | (no name) |
 | cycle | is a circuit repeating no vertex but its ends | (no name) |
 
-Rosen's *Discrete Mathematics and Its Applications* calls every walk a path, so its "simple path"
-is a trail here, not a path. Since a path is now a walk, the graph `path4` of the first section
+Rosen calls every walk a path, so its "simple path"
+is a trail here, not a path. Since a path is now a walk, the graph `path4` of the graphs section
 and `P4`, its translation to Mathlib below, keep the name *path graph*: their edges form one path
 through all their vertices.
 -/
@@ -252,9 +254,9 @@ theorem P4.connected : P4.Connected := by
 @difficulty medium
 @preamble
 `twoEdges`, given below, is the graph on 0, 1, 2, 3 with the edges 0–1 and 2–3: two vertices are
-adjacent when their values add up to 1 or to 5. This subject's library proves the theorem
-`reachable_closed`, which you use and never prove. It says that a property `S` of vertices passes
-along walks when every edge carries it over:
+adjacent when their values add up to 1 or to 5. Besides Mathlib, this subject comes with a small
+library of its own. It proves the theorem `reachable_closed`, which you use and never prove. It says
+that a property `S` of vertices passes along walks when every edge carries it over:
 ```lean
 theorem reachable_closed (S : V → Prop) (hS : ∀ u v, G.Adj u v → S u → S v)
     (h : G.Reachable u v) (hu : S u) : S v
@@ -289,7 +291,8 @@ theorem twoEdges_not_connected : ¬ twoEdges.Connected := by
 @preamble
 Two machines with no link between them cannot reach each other. The empty graph `emptyGraph V`
 has no edges at all, and neither has its translation: Lean sees through both definitions, so an
-adjacency `(emptyGraph V).toSimpleGraph.Adj u v` is `False`.
+adjacency `(emptyGraph V).toSimpleGraph.Adj u v` is `False`. Your `not_reachable_of_forall_not_adj`,
+from earlier in this section, is in the context.
 @description
 Show that the translation of the empty graph on the two vertices of `Fin 2` is not connected.
 -/
@@ -446,7 +449,7 @@ theorem star_component_eq {n : ℕ} (u v : Fin (n + 2)) :
 
 /-!
 @problem three_parts
-@title A Network in Three Parts
+@title A Network in Three Components
 @concept component
 @kind example
 @difficulty hard

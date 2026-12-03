@@ -137,8 +137,8 @@ theorem cycle_degree (n : ℕ) (v : Fin (n + 3)) : #(neighborhood (cycle n) v) =
 @title Complete Bipartite Graphs
 @kind definition
 In a network of servers and clients, every server serves every client and no two servers or two
-clients are linked. The *complete bipartite graph* on m + n vertices has a part of m vertices and
-a part of n. Two vertices are adjacent exactly when they lie in different parts. Here m is 3 and n
+clients are linked. The *complete bipartite graph* on m + n vertices has a side of m vertices and
+a side of n. Two vertices are adjacent exactly when they lie on different sides. Here m is 3 and n
 is 2:
 ```tikz Three vertices 0, 1, 2 above and two vertices 3, 4 below, each above joined to each below.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
@@ -154,7 +154,7 @@ is 2:
 @concept complete_bipartite
 @difficulty easy
 @preamble
-In the figure, the first part is the vertices of value below 3. Build the graph as you built
+In the figure, the first side is the vertices of value below 3. Build the graph as you built
 `cycle n`.
 @description
 Define `completeBipartite m n`, Mathlib's simple graph on `Fin (m + n)` in which two vertices are
@@ -197,7 +197,7 @@ theorem completeBipartite_isBipartition (m n : ℕ) :
 @difficulty medium
 @spec none
 @preamble
-Here is `completeBipartite 2 2`, with the vertices 0 and 1 in one part and 2 and 3 in the other:
+Here is `completeBipartite 2 2`, with the vertices 0 and 1 on one side and 2 and 3 on the other:
 ```tikz Two vertices 0, 1 above and two vertices 2, 3 below, each above joined to each below.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=2pt}]
 \node[v] (v0) at (0, 1.2) {0}; \node[v] (v1) at (1.4, 1.2) {1};
@@ -205,7 +205,8 @@ Here is `completeBipartite 2 2`, with the vertices 0 and 1 in one part and 2 and
 \draw (v0) -- (v2) (v0) -- (v3) (v1) -- (v2) (v1) -- (v3); \end{tikzpicture}
 ```
 The instance given below decides adjacency in every complete bipartite graph. The one for
-`cycle 1` was given with `ring4_is_cycle`.
+`cycle 1` was given with `ring4_is_cycle`. As in the isomorphism section, an `Iso` is built field
+by field, and on vertices of `Fin 4` `decide` settles each field about every vertex.
 @description
 Define `isoCycleOneCompleteBipartite`, an isomorphism from `cycle 1` to `completeBipartite 2 2`.
 -/
@@ -249,12 +250,12 @@ def isoStarCompleteBipartite (n : ℕ) : Iso (star n) (completeBipartite 1 (n + 
 
 /--
 @problem card_neighborhood_complete_bipartite
-@title Every Vertex of completeBipartite n n Has Degree n
+@title Every Vertex of a Complete Bipartite Graph with Equal Sides Has Degree n
 @concept complete_bipartite
 @kind example
 @difficulty hard
 @preamble
-In `completeBipartite n n` the two parts have n vertices each. Mathlib counts the vertices of
+In `completeBipartite n n` the two sides have n vertices each. Mathlib counts the vertices of
 value below `m`, and counts a finite set as the part where a property holds and the part where it
 fails:
 ```lean
@@ -301,9 +302,9 @@ theorem card_neighborhood_completeBipartite (n : ℕ) (v : Fin (n + n)) :
 @concept compl_regular
 @title Complements and Regular Graphs
 @kind theorem
-A graph is *k-regular* when every vertex has degree k: in a ring network every machine has two
-links. The complement of a graph has the same vertices and joins a vertex to exactly the other
-vertices it was not joined to.
+Complementing a graph, as in the graphs section, turns a vertex's neighbors into the other
+vertices, so degrees change in a simple way. A graph is *k-regular* when every vertex has degree
+k: in a ring network every machine has two links.
 The cycle graph on six vertices is 2-regular; its complement is drawn beside it:
 ```tikz Left, the six-cycle. Right, its complement: each vertex joined to the others not beside it.
 \begin{tikzpicture}[v/.style={circle, draw, inner sep=1.5pt}]
@@ -327,6 +328,7 @@ complement:
 #check SimpleGraph.compl_adj  -- Gᶜ.Adj u v ↔ u ≠ v ∧ ¬ G.Adj u v
 ```
 Lean decides adjacency in `Gᶜ` from the instance for `G`, so `neighborhood Gᶜ v` is defined.
+`disjoint_left`, from the finite sets section, says what disjointness asks of each element.
 @description
 Show that the neighborhoods of `v` in `G` and in `Gᶜ` are disjoint.
 -/
@@ -345,7 +347,8 @@ theorem disjoint_neighborhood_compl {n : ℕ} (G : SimpleGraph (Fin n)) [Decidab
 @difficulty medium
 @preamble
 Your `ne_of_adj` from the graphs section, through `toGraph G`, says that adjacent vertices
-differ.
+differ. `mem_union`, from the finite sets section, and `mem_erase`, from the degree section, take
+a union and an erased set apart.
 @description
 Show that the neighborhoods of `v` in `G` and in `Gᶜ` together are `univ.erase v`.
 -/
@@ -373,7 +376,8 @@ theorem neighborhood_union_compl {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableR
 @difficulty medium
 @preamble
 Your `disjoint_neighborhood_compl` and `neighborhood_union_compl` are facts about the
-neighborhoods of `v` in `G` and in `Gᶜ`.
+neighborhoods of `v` in `G` and in `Gᶜ`. The finite sets section counted a disjoint union with
+`card_union_of_disjoint`, and the degree section counted `univ.erase v` with `card_erase_of_mem`.
 @description
 Show that the degree of `v` in `G` and its degree in `Gᶜ` add up to `n - 1`.
 -/
@@ -398,7 +402,7 @@ are joined to one another.
 \draw (v1) -- (v2) -- (v3) -- (v4) -- (v1) (v1) -- (v3) (v2) -- (v4); \end{tikzpicture}
 ```
 Your `card_neighborhood_star_hub` gives the hub of `star n`, a vertex of value 0, the degree
-n + 1.
+n + 1, and your `card_neighborhood_add_compl` is in the context too.
 @description
 Show that the hub has no neighbor in the complement of `star n`.
 -/
@@ -427,13 +431,13 @@ theorem compl_regular {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 
 /--
 @problem complete_bipartite_compl_regular
-@title The Complement of completeBipartite n n Is Regular
+@title The Complement of a Complete Bipartite Graph with Equal Sides Is Regular
 @concept compl_regular
 @kind example
 @difficulty easy
 @preamble
 In the complement of `completeBipartite n n`, a vertex is joined to the other vertices of its own
-part. Your `compl_regular` turns a degree that every vertex of a graph has into one for its
+side. Your `compl_regular` turns a degree that every vertex of a graph has into one for its
 complement, and `completeBipartite n n` has 2n vertices.
 @description
 Show that the complement of `completeBipartite n n` is (n - 1)-regular.

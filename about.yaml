@@ -3,6 +3,6 @@
 # @subject block says otherwise — each subject's directory holds the text in a LICENSE file.
 # An optional `subjects:` list of slugs is the order the library lists the subjects in; any
 # not named follow, by title.
-title: polya-graphtheory
-description: "An introduction to Graph Theory based on the curriculum from Chapter 10 of the book 'Discrete Mathematics and Its Applications' by Kenneth H. Rosen."
+title: Graph Theory
+description: "An introduction to graph theory for computer science students, following Chapter 10 of Kenneth H. Rosen's 'Discrete Mathematics and Its Applications', and ending with the student's own proof of the handshaking theorem."
 license: CC-BY-4.0

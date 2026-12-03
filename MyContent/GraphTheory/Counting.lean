@@ -117,6 +117,7 @@ An injective map changes no count. Mathlib's theorem says so:
 #check Finset.card_image_of_injective
   -- (s : Finset α) : Function.Injective f → #(s.image f) = #s
 ```
+`card_range n` says that `range n` has `n` elements, as in the degree section.
 @description
 Show that there are exactly `n` even numbers below `2 * n`.
 -/
@@ -277,8 +278,8 @@ grid, `a` runs across and `b` up:
 @preamble
 `above n` and `below n`, given below, are the finite sets of the pairs `(a, b)` of elements of
 `Fin n` with `a < b` and with `b < a`. In the grid of pairs, `a` across and `b` up, the pairs
-`(a, a)` form the *diagonal*; those with `a < b` lie above it. Two pairs are equal when their
-entries are:
+`(a, a)` form the *diagonal*; those with `a < b` lie above it. `mem_filter` and `mem_univ`, from
+the degree section, take apart a filter of `univ`. Two pairs are equal when their entries are:
 ```lean
 #check Prod.mk.injEq  -- ((a, b) = (c, d)) = (a = c ∧ b = d)
 #check Prod.swap_prod_mk  -- Prod.swap (a, b) = (b, a)
@@ -334,9 +335,9 @@ theorem card_below_eq_card_above (n : ℕ) : #(below n) = #(above n) := by
 @kind example
 @difficulty medium
 @preamble
-For a simple graph `G` on `Fin n`, the ordered pairs `(a, b)` with `G.Adj a b` are its edges, each
-written both ways: an edge between `u` and `v` gives `(u, v)` and `(v, u)`. As in the simple
-graphs section, `h.symm` turns `h : G.Adj u v` around; `SimpleGraph`'s fields are not named as
+For a simple graph `G` on `Fin n`, the ordered pairs `(a, b)` with `G.Adj a b` are the *adjacent
+pairs* of `G`: an edge between `u` and `v` gives two of them, `(u, v)` and `(v, u)`. As in the
+degree section, `h.symm` turns `h : G.Adj u v` around; `SimpleGraph`'s fields are not named as
 those of your `Graph` were.
 @description
 Show that swapping carries the adjacent pairs of `G` onto themselves.
@@ -380,6 +381,9 @@ diagonal, and their swaps. In the figure the first are filled and the second mar
 @title One of a Pair and Its Swap Lies Above the Diagonal
 @concept splitting_by_order
 @difficulty easy
+@preamble
+`above n`, from the problems on swapping, is the finite set of the pairs `(a, b)` of `Fin n`
+with `a < b`.
 @description
 Show that for elements `a ≠ b` of `Fin n`, the pair `(a, b)` or the pair `(b, a)` lies in
 `above n`.

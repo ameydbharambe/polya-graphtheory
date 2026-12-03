@@ -346,10 +346,11 @@ The second part (§9–§14), which uses the rows above freely:
 | double sums: `Fintype.sum_prod_type` | §14 S3 | §14 S4 | §14 P6 |
 | `congr 1` and `ext` under a sum | §14 S4 | §14 S4 | §14 P6 |
 | sums of a constant (`simp [h]`) | §14, prose (closes by `simp`: never a problem) | §14 P11 | — |
+| `[Fintype V]`, `Fintype.card` | §8 `define_in_neighborhood` preamble; §11 `card_le_of_is_proper_coloring_top` preamble | — | the same problems |
 
 Never used [P]: `classical` (§5's bipartition direction takes `[DecidablePred P]` instead),
 `Set` and set-builder notation (predicates `V → Prop` instead), `Fintype` or `LinearOrder` as
-hypotheses, `lt_trichotomy`, `Sym2`, `match` on walks, `induction` (only inside the supplied
+hypotheses (except `[Fintype V]`, above), `lt_trichotomy`, `Sym2`, `match` on walks, `induction` (only inside the supplied
 `reachable_closed`), `interval_cases`, `push_neg`.
 
 Hazards left for the section builds [P]: §3 P7 named four counting lemmas at once, on mathematics
@@ -935,7 +936,7 @@ Departures: P3's cycle check is the library's `isCycle_triangle`, since proving 
 is `min v.val 1`, which `omega` reads, where an `if` left `True ∨ …` goals `omega` cannot close.
 Graded alternatives and controls: `.lake/polya/reviews/graphtheory/trees8-alts/`.
 
-### §9. Euler and Hamilton Paths
+### §9. Euler Trails and Hamilton Paths
 
 Rosen 10.5, the first section of the course's second part (decision 21). Outcome: the student
 builds Hamilton walks and uses the parity of degrees (§3) against Euler trails. The vocabulary of

@@ -21,11 +21,12 @@ namespace GraphTheory
 @title Bipartite Graphs
 @kind definition
 Some networks join two kinds of machine: every link runs from a server to a client, never between
-two servers or two clients. A graph is *bipartite* when its vertices can be split into two sides
-so that every edge joins a vertex of one side to a vertex of the other. Such a split is a
-*bipartition*. The *cycle graph* on six vertices is a ring of them, each joined to the next and
-the last to the first; a walk once around it is a cycle of length six. It is bipartite: the even
-vertices form one side, drawn filled, and the odd ones the other, drawn open.
+two servers or two clients. A graph is *bipartite* when its vertices can be split into two sides so
+that every edge joins a vertex of one side to a vertex of the other. Such a split is a
+*bipartition*. The *cycle graph* on six vertices is a ring of them (a *ring*, in the pictures of the
+earlier sections), each joined to the next and the last to the first; a walk once around it is a
+cycle of length six. It is bipartite: the even vertices form one side, drawn filled, and the odd
+ones the other, drawn open.
 ```tikz Six dots in a ring, 0 to 5, each joined to the next, the even ones filled and the odd open.
 \begin{tikzpicture}[f/.style={circle, fill, inner sep=2pt}, o/.style={circle, draw, inner sep=2pt}]
 \node[f, label=above:0] (v0) at (90:1.2) {}; \node[o, label=right:1] (v1) at (30:1.2) {};
