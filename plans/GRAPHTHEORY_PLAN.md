@@ -219,7 +219,7 @@ of it [P, at the author's request].
 | isomorphism (§6) | `structure Iso G H` | `Iso.toRelIso` to Mathlib's `≃g`, given in §6 P3 (each field one term [R: STYLE.md]) and explained | `≃g`, `SimpleGraph.Iso.degree_eq` | yes, in §6 P3; the student proves the invariant for their own `Iso` in §13 |
 | tree (§8) | `IsAcyclic`, `IsTree`, `IsSpanningTree` | none: Mathlib's `IsAcyclic` and `IsTree` are in `Acyclic`, which the fence never loads (it imports `DegreeSum`) | `noCycle_of_rank` (library module); Mathlib's `Walk.IsCycle`, `IsCycle.mapLe` | no |
 | directed graph (§8) | `structure Digraph`, `inNeighborhood` | none: Mathlib's `Digraph` is not in the fence, and the brief topic needs no handoff | — | no |
-| edges (§14) | `pairs G`, `edges G` | none: Mathlib's `edgeFinset` is never used | — | no |
+| edges (§14) | `adjPairs G`, `edges G` | none: Mathlib's `edgeFinset` is never used | — | no |
 | walk (§4) | — (see below) | — | `Walk`, `nil`, `cons`, `reverse`, `append`, `length`, `getVert`, `Reachable`, `Connected` | yes |
 | trail, path, circuit, cycle (§4, vocabulary; §9, problems) | — (see below) | — | the predicates, `isTrail_def`, `isCycle_def` | yes |
 
@@ -1207,6 +1207,28 @@ an indicator example (S2b: the multiples of 3 below `n` counted as a sum, throug
 `mod3Below` and `card_filter`), and an edges example (P3b: `#(edges (star n)) = n + 1`). No
 capstone: the section's lemmas build up to the handshaking theorem, which is its end (the author,
 2026-12-01).
+
+**As built** (2026-12-02). `MyContent/GraphTheory/Handshaking.lean`, 14 problems in four concepts.
+The author (2026-12-02): the section is a final project, lemmas that build up to the handshaking
+theorem, which is its last problem and carries the `@goal` (moved from §13); **P10–P13 are cut**.
+Departures from the entry: `calc` and indicators are one concept, `finite_sums` ("Finite Sums";
+each concept has a figure, and `calc` alone had nothing to draw); P7 is folded into P9, being one
+rewrite by §10's `card_image_of_injective` and `Prod.swap_injective`; P3b is `edges_top`, the
+edges of `⊤` are §10's `above n`, in place of `#(edges (star n)) = n + 1`, a bridge to §10 where the
+star count was fifteen lines of bookkeeping; S2b is `sum_adj_star_hub`, a degree as a sum, which
+prepares P6, in place of a `mod3Below` sum that `simp` with its definition closes. Degrees are
+`#(neighborhood G v)`, as in §3, §12 and §13, so P6 and P9 need no `G.degree`.
+`finite_sums`: `sum_indicator_evens` (S2, `card_filter`), `card_evens_add_odds` (S1, after S2
+at the editor's review, stated as two sums of indicators: the `calc` warm-up, through `card_filter`
+and §10's `card_range_eq_card_evensBelow_add_card_oddsBelow`), `sum_adj_star_hub` (S2b).
+`double_sums`: `sum_diagonal` (S3, `Fintype.sum_prod_type` then `simp`), `card_le_pairs` (S4, a
+`calc` with `simp only [card_filter]` under the sum). `edges_as_pairs`: `define_adj_pairs` (P1,
+`adjPairs G`), `define_edges` (P2; its spec accepts the filter of `adjPairs` and either order of
+the conditions, and rejects `≤`), `mem_edges_or_swap` (P3), `edges_top` (P3b). `handshaking`:
+`adjPairs_subset` (P4, slug `adj_pairs_subset`), `edges_union_swap_subset_adjPairs` (P5, slug
+`edges_union_swap_subset_adj_pairs`), `card_adjPairs` (P6, slug `card_adj_pairs`),
+`disjoint_edges_swap` (P8), `handshake` (P9, the theorem: `∑ v, #(neighborhood G v) =
+2 * #(edges G)`). Reviews: `.lake/polya/reviews/graphtheory/Handshaking-*`.
 
 **Technical feasibility** (compiled, before the split): every statement and reference compiles in
 the environment, and none closes with one tactic. **Suitability for a beginner** [P], a separate

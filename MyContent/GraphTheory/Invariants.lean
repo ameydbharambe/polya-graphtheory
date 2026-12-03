@@ -31,7 +31,6 @@ open Finset
 @concept degree_invariant
 @title Degree as an Invariant
 @kind theorem
-@goal
 Isomorphic graphs have the same degrees: each vertex has the degree of its image. The isomorphism
 section cited this from Mathlib. Here we prove it for your own `Iso`, from neighborhoods, since the
 degree of a vertex is the size of its neighborhood. Two graphs are not isomorphic when one has a

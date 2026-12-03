@@ -16,4 +16,4 @@ After following the steps above, you can remove this section from the README fil
 
 | subject | slug | sections |
 |---|---|---|
-| Graph Theory | `graphtheory` | §1 Graphs, §2 Simple Graphs in Mathlib, §3 Neighborhoods and Degree, §4 Connectivity, §5 Bipartite Graphs and Two-Colorings, §6 Isomorphism, §7 Distance, §8 Trees, §9 Euler and Hamilton Paths, §10 Finite Sets and Counting, §11 Coloring, §12 Special Graphs, §13 Isomorphism Invariants |
+| Graph Theory | `graphtheory` | §1 Graphs, §2 Simple Graphs in Mathlib, §3 Neighborhoods and Degree, §4 Connectivity, §5 Bipartite Graphs and Two-Colorings, §6 Isomorphism, §7 Distance, §8 Trees, §9 Euler and Hamilton Paths, §10 Finite Sets and Counting, §11 Coloring, §12 Special Graphs, §13 Isomorphism Invariants, §14 The Handshaking Theorem |

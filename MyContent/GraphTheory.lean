@@ -11,6 +11,7 @@ import MyContent.GraphTheory.Counting
 import MyContent.GraphTheory.Coloring
 import MyContent.GraphTheory.SpecialGraphs
 import MyContent.GraphTheory.Invariants
+import MyContent.GraphTheory.Handshaking
 /-! @subject graphtheory
 @title Graph Theory
 

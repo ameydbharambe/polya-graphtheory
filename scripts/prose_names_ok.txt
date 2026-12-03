@@ -20,3 +20,10 @@ top_fin_succ_chromatic: col, col.valid  # a coloring variable the preamble names
 neighborhood_union_compl: ne_of_adj  # §1's Graph.ne_of_adj, named for the student's own fact, through toGraph
 cycle_two_neighbors: star_connected  # §4's theorem, named for the vertex-naming device its reference shows, not a route
 define_iso_cycle_one_complete_bipartite: ring4_is_cycle  # §9's problem, named for where cycle 1's instance was given
+mem_edges_or_swap: mem_above_or_swap, ne_of_adj  # §10's problem named as the parallel the student solved; §1's Graph.ne_of_adj, through toGraph, as in §12
+adj_pairs_subset: offDiagonal_subset  # §10's problem, named as the parallel the student solved (help that fades), not a lemma to cite
+edges_union_swap_subset_adj_pairs: offDiagonal_eq  # §10's problem, named as the parallel of the second inclusion, not a lemma to cite
+card_adj_pairs: card_le_pairs  # this section's problem, named as the parallel the student solved, not a lemma to cite
+disjoint_edges_swap: card_offDiagonal_eq_two_mul  # §10's capstone, named as where the student proved the same of above n
+edges_top: card_neighborhood_top  # §3's theorem, named as where Lean found the instance on ⊤ by itself, not a lemma to cite
+define_adj_pairs: neighborhood  # §3's definition, named as the parallel filter the student wrote, not a lemma to cite
