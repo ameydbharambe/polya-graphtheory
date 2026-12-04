@@ -340,7 +340,7 @@ theorem star_dist_hub_leaf {n : ℕ} (u v : Fin (n + 2)) (hu : u.val = 0) (hv : 
 
 /--
 @problem star_two_dist_leaf_leaf
-@title Rooted at a Leaf, the Other Leaves Are on Level 2
+@title Rooted at a Leaf, Another Leaf Is on Level 2
 @concept rooted_tree
 @kind example
 @difficulty medium
@@ -469,9 +469,10 @@ to 2, from 2 to 0 and from 2 to itself, so vertex 2 has in-degree 2 and out-degr
 @difficulty easy
 @preamble
 Your `Graph` held its adjacency relation together with two properties, symmetry and looplessness.
-A directed graph, `Digraph V` below, keeps the relation and drops both. The vertices with an arrow
-into `v` are its *in-neighbors*; there are as many as its in-degree. They form a finite set, as a
-neighborhood did, with `univ.filter`. A neighborhood's vertices were `Fin n`. Here `V` is any type,
+A directed graph, `Digraph V` below, keeps the relation and drops both; a relation holds or not, so
+at most one arrow runs from `u` to `v`. The vertices with an arrow into `v` are its *in-neighbors*;
+there are as many as its in-degree. They form a finite set, as a neighborhood did, with
+`univ.filter`. A neighborhood's vertices were `Fin n`. Here `V` is any type,
 and `[Fintype V]` says that it is finite, so that `univ` is the finite set of all its elements.
 `[DecidableRel D.Adj]` decides each arrow, as `[DecidableRel G.Adj]` decided each edge.
 @description

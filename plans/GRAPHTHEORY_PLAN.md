@@ -714,7 +714,7 @@ by `omega`), `is_proper_coloring_of_is_bipartition` (P9, `[DecidablePred P]`),
 SimpleGraph.Coloring.mk c (fun hadj => h _ _ hadj)`, spec `rfl` on a vertex), E3 `p4_colorable_two`
 (`P4.colorable_two`, Mathlib's `Colorable 2` through `toColoring` and P9, `@kind example`);
 `odd_cycle` ("Odd Cycles", the five-cycle), which carries the `@goal` (moved from §4's
-`component`): `cycle_two_not_bipartite` (a block whose `@given` is `cycle 2`'s `DecidableRel`
+`component`): `cycle_two_not_bipartite` (`cycle_two_not_isBipartition` since the 2026-12-03 vibe review; a block whose `@given` is `cycle 2`'s `DecidableRel`
 instance), P10b `not_colorable_two_of_forall_not_is_bipartition` (a graph with no bipartition is
 not `Colorable 2`, through `col.valid` and P8; added 2026-11-29 at the author's request so that every
 student proves the bipartition argument: on a concrete graph counting colors with `omega` proves
@@ -774,7 +774,7 @@ rejecting `→` for `↔` and a missing inverse), E1 `define_iso_p4` (`isoP4 : I
 the functions by `if … then … else`, the fields by `decide`). `invariant` ("Invariants", the
 `@goal`, moved from §5's `odd_cycle`; `star 2` beside `P4`, without degrees, which would preview E2): E2
 `star_two_not_iso_p4` (the plan's `K_{1,3}` is §3's `star 2`; `Iso.toRelIso` given in its block;
-`e.toRelIso.degree_eq 0` and `decide` on degrees), `iso_is_bipartition` (`Iso.isBipartition`,
+`e.toRelIso.degree_eq 0` and `decide` on degrees), `iso_is_bipartition` (`IsBipartition.of_iso`, cited `hP.of_iso e`; `Iso.isBipartition` until the 2026-12-03 vibe review;
 P4: by `apply`, `rw [e.map_adj, e.right_inv, e.right_inv]`; also `grind` given the definitions,
 accepted), E3 `cycle_three_not_iso_two_triangles` (`twoTriangles` given, adjacency
 `i.val ≠ j.val ∧ (i.val < 3 ↔ j.val < 3)`, drawn in the preamble; the hexagon's parity bipartition
@@ -1219,13 +1219,13 @@ edges of `⊤` are §10's `above n`, in place of `#(edges (star n)) = n + 1`, a 
 star count was fifteen lines of bookkeeping; S2b is `sum_adj_star_hub`, a degree as a sum, which
 prepares P6, in place of a `mod3Below` sum that `simp` with its definition closes. Degrees are
 `#(neighborhood G v)`, as in §3, §12 and §13, so P6 and P9 need no `G.degree`.
-`finite_sums`: `sum_indicator_evens` (S2, `card_filter`), `card_evens_add_odds` (S1, after S2
+`finite_sums`: `sum_indicator_evens` (S2, `card_filter`), `card_evens_add_odds` (`sum_indicator_evens_add_odds` since the 2026-12-03 vibe review; S1, after S2
 at the editor's review, stated as two sums of indicators: the `calc` warm-up, through `card_filter`
 and §10's `card_range_eq_card_evensBelow_add_card_oddsBelow`), `sum_adj_star_hub` (S2b).
 `double_sums`: `sum_diagonal` (S3, `Fintype.sum_prod_type` then `simp`), `card_le_pairs` (S4, a
 `calc` with `simp only [card_filter]` under the sum). `edges_as_pairs`: `define_adj_pairs` (P1,
 `adjPairs G`), `define_edges` (P2; its spec accepts the filter of `adjPairs` and either order of
-the conditions, and rejects `≤`), `mem_edges_or_swap` (P3), `edges_top` (P3b). `handshaking`:
+the conditions, and `≤` for `<`, which adjacency makes the same set; vibe review, 2026-12-03), `mem_edges_or_swap` (P3), `edges_top` (P3b). `handshaking`:
 `adjPairs_subset` (P4, slug `adj_pairs_subset`), `edges_union_swap_subset_adjPairs` (P5, slug
 `edges_union_swap_subset_adj_pairs`), `card_adjPairs` (P6, slug `card_adj_pairs`),
 `disjoint_edges_swap` (P8), `handshake` (P9, the theorem: `∑ v, #(neighborhood G v) =

@@ -224,13 +224,13 @@ theorem star_two_not_iso_p4 (e : Iso (star 2) P4) : False := by
 @preamble
 Being bipartite is an invariant, and this problem proves it. For a vertex `w` of `H`,
 `e.invFun w` is the vertex of `G` that `e` renames as `w`. We cite the theorem as
-`e.isBipartition hP`.
+`hP.of_iso e`.
 @description
 Show that if `P` is a bipartition of `G` and `e` is an isomorphism from `G` to `H`, then placing
 each vertex `w` of `H` on the side of `e.invFun w` gives a bipartition of `H`.
 -/
-theorem Iso.isBipartition {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (e : Iso G H)
-    {P : V → Prop} (hP : IsBipartition G P) : IsBipartition H (fun w => P (e.invFun w)) := by
+theorem IsBipartition.of_iso {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} {P : V → Prop}
+    (hP : IsBipartition G P) (e : Iso G H) : IsBipartition H (fun w => P (e.invFun w)) := by
   intro u v h
   apply hP
   rw [e.map_adj, e.right_inv, e.right_inv]
@@ -269,7 +269,7 @@ def twoTriangles : SimpleGraph (Fin 6) where
 instance : DecidableRel twoTriangles.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∧ _))
 
 theorem cycle_three_not_iso_twoTriangles (e : Iso (cycle 3) twoTriangles) : False := by
-  have hP := e.isBipartition (cycle_two_mul_add_one_isBipartition 1)
+  have hP := (cycle_two_mul_add_one_isBipartition 1).of_iso e
   have h02 := hP.iff_of_adj_of_adj (by decide : twoTriangles.Adj 0 1)
     (by decide : twoTriangles.Adj 1 2)
   have h20 := hP 2 0 (by decide)
@@ -295,6 +295,6 @@ theorem pentagram_not_isBipartition (P : Fin 5 → Prop) : ¬ IsBipartition pent
   intro hP
   have e : Iso pentagram (cycle 2) :=
     ⟨fun v => 3 * v, fun w => 2 * w, by decide, by decide, by decide⟩
-  exact cycle_two_not_bipartite _ (e.isBipartition hP)
+  exact cycle_two_not_isBipartition _ (hP.of_iso e)
 
 end GraphTheory

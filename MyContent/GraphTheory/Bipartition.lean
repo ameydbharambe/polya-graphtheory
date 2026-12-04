@@ -388,7 +388,7 @@ Show that no property `P` of the vertices of `cycle 2` is a bipartition of it.
 /-- @given -/
 instance : DecidableRel (cycle 2).Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
 
-theorem cycle_two_not_bipartite (P : Fin 5 → Prop) : ¬ IsBipartition (cycle 2) P := by
+theorem cycle_two_not_isBipartition (P : Fin 5 → Prop) : ¬ IsBipartition (cycle 2) P := by
   intro h
   have h02 := h.iff_of_adj_of_adj (by decide : (cycle 2).Adj 0 1) (by decide : (cycle 2).Adj 1 2)
   have h24 := h.iff_of_adj_of_adj (by decide : (cycle 2).Adj 2 3) (by decide : (cycle 2).Adj 3 4)
@@ -465,7 +465,7 @@ theorem exam_rings : (cycle 3).Colorable 2 ∧ ¬ (cycle 2).Colorable 2 ∧
     ∀ c : Fin 6 → Fin 2, IsProperColoring (cycle 3) 2 c → c 0 = c 2 := by
   have h6 : (cycle 3).Colorable 2 := ⟨toColoring _ (cycle_two_mul_add_one_isProperColoring 1)⟩
   have h5 : ¬ (cycle 2).Colorable 2 :=
-    not_colorable_two_of_forall_not_isBipartition cycle_two_not_bipartite
+    not_colorable_two_of_forall_not_isBipartition cycle_two_not_isBipartition
   have h02 : ∀ c : Fin 6 → Fin 2, IsProperColoring (cycle 3) 2 c → c 0 = c 2 := by
     intro c hc
     have e1 : c 0 ≠ c 1 := hc 0 1 (by decide)

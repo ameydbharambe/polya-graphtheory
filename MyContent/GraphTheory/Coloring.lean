@@ -101,11 +101,15 @@ theorem top_fin_succ_colorable_and_not_colorable (n : ℕ) :
 @kind example
 @difficulty medium
 @preamble
-This problem draws on the whole section. Five exams sit in a ring, each sharing a student with the
-next: their conflicts form `cycle 2`. Its chromatic number is 3: three colors suffice and two do
-not. That two do not, the bipartite section proved, in `cycle_two_not_bipartite` and
-`not_colorable_two_of_forall_not_isBipartition`. `decide` checks a proposed `IsProperColoring` of
-`cycle 2` only once the definition is unfolded.
+Five exams sit in a ring, each sharing a student with the next: their conflicts form `cycle 2`. Its
+chromatic number is 3: three colors suffice and two do not. That two do not, the bipartite section
+proved, in `cycle_two_not_isBipartition` and `not_colorable_two_of_forall_not_isBipartition`.
+`decide` checks a proposed `IsProperColoring` of `cycle 2` only once the definition is unfolded.
+
+Mathlib writes the chromatic number of `G` as `G.chromaticNumber`. Its theorem
+`SimpleGraph.chromaticNumber_eq_iff_colorable_not_colorable` says that `G.chromaticNumber = n + 1`
+exactly when `G.Colorable (n + 1)` and `¬ G.Colorable n`: what your last theorem proved for the
+complete graph, and what this one proves for `cycle 2`.
 @description
 Show that `cycle 2` is colorable with three colors and not with two, in Mathlib's sense.
 -/
@@ -116,7 +120,7 @@ theorem cycle_two_colorable_three_not_two :
     rw [IsProperColoring]
     decide
   have h2 : ¬ (cycle 2).Colorable 2 :=
-    not_colorable_two_of_forall_not_isBipartition cycle_two_not_bipartite
+    not_colorable_two_of_forall_not_isBipartition cycle_two_not_isBipartition
   exact ⟨⟨toColoring _ hc⟩, h2⟩
 
 end GraphTheory

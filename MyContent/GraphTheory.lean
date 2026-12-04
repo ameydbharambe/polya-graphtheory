@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Amey Bharambe. All rights reserved.
+Released under CC-BY-4.0 license as described in the file MyContent/GraphTheory/LICENSE.
+Authors: Amey Bharambe
+-/
 import MyContent.GraphTheory.Graphs
 import MyContent.GraphTheory.SimpleGraphs
 import MyContent.GraphTheory.Degree

@@ -449,7 +449,7 @@ theorem star_component_eq {n : ℕ} (u v : Fin (n + 2)) :
 
 /-!
 @problem three_parts
-@title A Network in Three Components
+@title A Network That Is Not Connected
 @concept component
 @kind example
 @difficulty hard

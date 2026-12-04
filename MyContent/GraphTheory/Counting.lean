@@ -330,7 +330,7 @@ theorem card_below_eq_card_above (n : ℕ) : #(below n) = #(above n) := by
 
 /--
 @problem image_swap_adj_pairs
-@title Swapping Fixes the Adjacent Pairs of a Graph
+@title Swapping Maps the Adjacent Pairs of a Graph onto Themselves
 @concept pairs_and_swapping
 @kind example
 @difficulty medium

@@ -89,7 +89,7 @@ finite sets section, `oddsBelow n` holds the odd numbers below `n`, and
 Take two sums over the numbers below `2 * n`: the first has 1 for each even number and 0 for each
 odd one, the second the reverse. Show, with a `calc` chain, that they add up to `2 * n`.
 -/
-theorem card_evens_add_odds (n : ℕ) :
+theorem sum_indicator_evens_add_odds (n : ℕ) :
     ∑ k ∈ range (2 * n), (if k % 2 = 0 then 1 else 0) +
       ∑ k ∈ range (2 * n), (if k % 2 = 1 then 1 else 0) = 2 * n := by
   calc ∑ k ∈ range (2 * n), (if k % 2 = 0 then 1 else 0) +
@@ -229,7 +229,8 @@ def edges {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : Finset (Fin
 /-- @spec -/
 example {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (p : Fin n × Fin n) :
     p ∈ edges G ↔ G.Adj p.1 p.2 ∧ p.1 < p.2 := by
-  simp only [edges, adjPairs, mem_filter, mem_univ, true_and] <;> tauto
+  have hne : G.Adj p.1 p.2 → p.1 ≠ p.2 := fun h => h.ne
+  grind [edges, adjPairs]
 
 /-! @end -/
 

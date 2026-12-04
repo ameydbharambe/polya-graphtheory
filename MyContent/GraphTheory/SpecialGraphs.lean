@@ -204,9 +204,9 @@ Here is `completeBipartite 2 2`, with the vertices 0 and 1 on one side and 2 and
 \node[v] (v2) at (0, 0) {2}; \node[v] (v3) at (1.4, 0) {3};
 \draw (v0) -- (v2) (v0) -- (v3) (v1) -- (v2) (v1) -- (v3); \end{tikzpicture}
 ```
-The instance given below decides adjacency in every complete bipartite graph. The one for
-`cycle 1` was given with `ring4_is_cycle`. As in the isomorphism section, an `Iso` is built field
-by field, and on vertices of `Fin 4` `decide` settles each field about every vertex.
+The instance given below decides adjacency in every complete bipartite graph. The one for every
+`cycle n` was given with `cycle_degree`. As in the isomorphism section, an `Iso` is built field by
+field, and on vertices of `Fin 4` `decide` settles each field about every vertex.
 @description
 Define `isoCycleOneCompleteBipartite`, an isomorphism from `cycle 1` to `completeBipartite 2 2`.
 -/
@@ -418,7 +418,10 @@ theorem card_neighborhood_compl_star_hub (n : ℕ) (u : Fin (n + 2)) (hu : u.val
 @concept compl_regular
 @difficulty easy
 @preamble
-Here `h` says that `G` is k-regular.
+Here `h` says that `G` is k-regular. Mathlib writes this `G.IsRegularOfDegree k`, with its
+`G.degree v` for your `#(neighborhood G v)`. It proves this theorem as
+`SimpleGraph.IsRegularOfDegree.compl`, and your `card_neighborhood_add_compl` as
+`SimpleGraph.degree_compl`.
 @description
 Show that the complement of a k-regular graph on `n` vertices is (n - 1 - k)-regular.
 -/

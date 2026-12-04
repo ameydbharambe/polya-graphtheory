@@ -311,7 +311,7 @@ structure Fin (n : ℕ) where
 A numeral below `n`, such as `2 : Fin 4`, is the element with that value. In a goal, Lean writes
 `i.val` as `↑i`.
 @description
-Define `path4`, the graph on `Fin 4` in which `i` and `j` are adjacent when
+Define `path4`, the graph on `Fin 4` in which `i` and `j` are adjacent exactly when
 `SuccAdj i.val j.val` holds.
 -/
 
@@ -437,8 +437,9 @@ graph.
 @concept subgraph
 @difficulty easy
 @preamble
-We name the proposition `Graph.IsSubgraph` and write `G.IsSubgraph H`, by the same dot notation as
-`G.ne_of_adj h`.
+Textbooks also let a subgraph leave out some vertices of `H`; ours keep every vertex, so a subgraph
+is a choice of edges. We name the proposition `Graph.IsSubgraph` and write `G.IsSubgraph H`, by the
+same dot notation as `G.ne_of_adj h`.
 @description
 Define `G.IsSubgraph H`, the proposition that `G` is a subgraph of `H`. Quantify over the two
 vertices in the body of the definition, and make them implicit, as in `symm`.
@@ -497,7 +498,7 @@ def gapTwo : Graph ℕ where
     simp only [GapTwo] at h
     omega
 
-theorem succGraph_isSubgraph_and_not_gapTwo :
+theorem succGraph_isSubgraph_completeGraph_and_not_gapTwo_isSubgraph :
     succGraph.IsSubgraph (completeGraph ℕ) ∧ ¬ gapTwo.IsSubgraph succGraph := by
   have h1 : succGraph.IsSubgraph (completeGraph ℕ) := fun h => succGraph.ne_of_adj h
   have h2 : ¬ gapTwo.IsSubgraph succGraph := by
